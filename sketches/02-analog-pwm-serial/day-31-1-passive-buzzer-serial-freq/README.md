@@ -1,6 +1,6 @@
 # 32. Serial Frequency Genie (Function with Return)
 
-> Part of [Arduino Zero to Hero](../../../README.md) — Stage 2 — Analog Input, PWM & Serial
+> Part of [Arduino Zero to Hero](../../../README.md) · Stage 2 — Analog Input, PWM & Serial
 > Original source: `Day_31.1_Passive_Buzzer/Day_31.1_Passive_Buzzer.ino` · Day 31.1 · Difficulty **2/5**
 
 ## What it does
@@ -30,7 +30,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/02-analog-pwm-serial/day-31-1-passive-buzzer-serial-freq/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-31-1-passive-buzzer-serial-freq).
 
-> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing; see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

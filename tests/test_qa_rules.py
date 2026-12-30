@@ -107,3 +107,49 @@ def test_line_claims_match_the_sketches():
     rep = qa.Report()
     qa.check_line_claims(rep)
     assert rep.errors() == [], "\n".join(r["message"] for r in rep.errors())
+
+
+# ---------------------------------------------------------------- prose rules
+def _report():
+    return qa.Report()
+
+
+def test_marketing_vocabulary_fails_the_prose_rule():
+    rep = _report()
+    qa.check_prose(rep, [("README.md", "A bulletproof and seamless curriculum.")])
+    assert any(r["rule"] == "docs.tone" for r in rep.errors())
+
+
+def test_plain_prose_passes_the_prose_rule():
+    rep = _report()
+    qa.check_prose(rep, [("README.md", "Seventy-one sketches, each with a pin map and a netlist.")])
+    assert rep.errors() == []
+
+
+def test_too_many_em_dashes_fails_the_prose_rule():
+    rep = _report()
+    sentence = "The sketch reads a pin — then writes one — and the loop repeats. "
+    qa.check_prose(rep, [("README.md", sentence * 30)])
+    assert any("em dashes" in r["message"] for r in rep.errors())
+
+
+def test_em_dashes_in_tables_do_not_count():
+    rep = _report()
+    row = "| a | b — c |\n"
+    qa.check_prose(rep, [("README.md", row * 200)])
+    assert rep.errors() == []
+
+
+def test_hardcoded_test_count_fails_the_prose_rule():
+    rep = _report()
+    qa.check_prose(rep, [("PRESENTATION.md", "CI runs 72 unit tests on every push.")])
+    assert any(r["rule"] == "docs.numbers" for r in rep.errors())
+
+
+def test_rule_family_count_must_match_the_rules():
+    rep = _report()
+    qa.check_prose(rep, [("README.md", f"{len(qa.RULES) + 3} rule families over every project.")])
+    assert any("rule families" in r["message"] for r in rep.errors())
+    rep = _report()
+    qa.check_prose(rep, [("README.md", f"{len(qa.RULES)} rule families over every project.")])
+    assert rep.errors() == []

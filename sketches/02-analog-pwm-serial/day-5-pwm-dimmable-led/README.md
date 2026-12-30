@@ -1,6 +1,6 @@
 # 09. PWM Dimmable LED with a Potentiometer
 
-> Part of [Arduino Zero to Hero](../../../README.md) — Stage 2 — Analog Input, PWM & Serial
+> Part of [Arduino Zero to Hero](../../../README.md) · Stage 2 — Analog Input, PWM & Serial
 > Original source: `Day_5_Dimmable_LED/Day_5_Dimmable_LED.ino` · Day 5 · Difficulty **1/5**
 
 ## What it does
@@ -31,7 +31,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/02-analog-pwm-serial/day-5-pwm-dimmable-led/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-5-pwm-dimmable-led).
 
-> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing; see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

@@ -1,6 +1,6 @@
 # 69. ESP32-CAM WiFi Camera Web Server
 
-> Part of [Arduino Zero to Hero](../../../README.md) — Stage 6 — IoT, Touch & Capstone Projects
+> Part of [Arduino Zero to Hero](../../../README.md) · Stage 6 — IoT, Touch & Capstone Projects
 > Original source: `ESP32_CAM/ESP32_CAM.ino` · ESP32-CAM module · Difficulty **5/5**
 
 ## What it does
@@ -35,7 +35,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/06-iot-capstones/esp32-cam-web-server/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#esp32-cam-web-server).
 
-> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing; see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 
@@ -65,9 +65,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 ## Additional files in this folder
 
-- `board_config.h` — Camera model pin map (select CAMERA_MODEL_AI_THINKER etc.).
-- `camera_pins.h` — GPIO definitions for all supported camera modules.
-- `camera_index.h` — Embedded HTML page for the camera web server.
-- `app_httpd.cpp` — ESP-IDF HTTP/MJPEG stream and face-detection handlers.
-- `partitions.csv` — Custom partition table required by the camera web server.
-- `secrets.example.h` — Template for your WiFi credentials — copy to `secrets.h` (git-ignored).
+- `board_config.h`: Camera model pin map (select CAMERA_MODEL_AI_THINKER etc.).
+- `camera_pins.h`: GPIO definitions for all supported camera modules.
+- `camera_index.h`: Embedded HTML page for the camera web server.
+- `app_httpd.cpp`: ESP-IDF HTTP/MJPEG stream and face-detection handlers.
+- `partitions.csv`: Custom partition table required by the camera web server.
+- `secrets.example.h`: Template for your WiFi credentials — copy to `secrets.h` (git-ignored).

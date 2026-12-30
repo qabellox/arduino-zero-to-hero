@@ -6,6 +6,11 @@ REPO = "https://github.com/qabellox/arduino-zero-to-hero"
 def R(path, kind="blob"):
     return f"{REPO}/{kind}/main/{path}"
 manifest = json.load(open(os.path.join(ROOT, "manifest.json"), encoding="utf-8"))
+# pulled from the audit inventory so the site cannot quote a stale number
+_audit = json.load(open(os.path.join(ROOT, "tools", "data", "source_inventory.json"),
+                        encoding="utf-8"))
+SRC_STAT = f"{_audit['source']['files']:,}"
+RED_STAT = f"{_audit['duplicates']['redundant_files']}"
 STAGES = [
     ("01-digital-io", "Digital I/O & Decisions", "1–2", "~4 h", "Buttons, LEDs, pull-ups, edge detection, debounce"),
     ("02-analog-pwm-serial", "Analog, PWM & Serial", "1–3", "~10 h", "ADC, dividers, PWM, loops, functions, arrays, sound"),
@@ -71,6 +76,8 @@ nav a{{color:#c9d6ea}} nav a:hover{{color:#fff;text-decoration:none}}
 .btn{{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:.94rem}}
 .btn.primary{{background:#4fd1c5;color:#062226}} .btn.primary:hover{{background:#7ce3d9;text-decoration:none}}
 .btn.ghost{{border:1px solid #6c88ad;color:#eaf2ff}} .btn.ghost:hover{{background:#1c3454;text-decoration:none}}
+.cmd{{background:var(--dark);color:#e2e8f0;border-radius:12px;padding:18px 20px;overflow-x:auto;
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;line-height:1.7;margin:0 0 18px}}
 .stats{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:48px}}
 .stat{{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:18px 20px}}
 .stat b{{display:block;font-size:2rem;line-height:1.1;letter-spacing:-.02em}}
@@ -106,7 +113,7 @@ footer a{{color:#6ee7d7}} .foot-links{{display:flex;gap:18px;flex-wrap:wrap;marg
 </head>
 <body>
 <header><div class="wrap"><nav>
-  <div class="brand">⚡ Arduino <span>Zero to Hero</span></div>
+  <div class="brand">Arduino <span>Zero to Hero</span></div>
   <div class="links">
     <a href="#overview">Overview</a><a href="#curriculum">Roadmap</a><a href="#projects">Projects</a>
     <a href="#capstones">Capstones</a><a href="#community">Community</a><a href="{R('README.md')}">Repository</a>
@@ -114,33 +121,53 @@ footer a{{color:#6ee7d7}} .foot-links{{display:flex;gap:18px;flex-wrap:wrap;marg
 </nav></div></header>
 
 <div class="hero"><div class="wrap">
-  <div class="eyebrow">Open Physical-Computing Curriculum · Port Said, Egypt</div>
-  <h1>From your first LED to a live camera stream.<br>71 Arduino projects, one clear path.</h1>
-  <p>A portfolio and free teaching resource rebuilt from an original 44-day learning journey: every duplicate removed, every bug fixed, every sketch commented, and every project paired with hardware wiring instructions derived directly from the code.</p>
+  <div class="eyebrow">Adnan · Port Said, Egypt</div>
+  <h1>Seventy-one Arduino projects, from a blinking LED to a camera stream.</h1>
+  <p>This is my learning archive, rebuilt so somebody else can use it: duplicate folders removed,
+  bugs fixed, and every circuit drawn from the same netlist that the sketch uses. You can press
+  the circuits here; the documentation is generated from the code, so it does not go stale.</p>
   <div class="buttons">
-    <a class="btn primary" href="#projects">Explore all 71 projects</a>
-    <a class="btn ghost" href="{R('ROADMAP.md')}">Read the A–Z roadmap</a>
-    <a class="btn ghost" href="{R('PRESENTATION.md')}">Presentation kit</a>
+    <a class="btn primary" href="sketches/01-digital-io/day-1-traffic-buttons/">Try a circuit</a>
+    <a class="btn ghost" href="schematics.html">All schematics</a>
+    <a class="btn ghost" href="{R('ROADMAP.md')}">Build order</a>
+    <a class="btn ghost" href="{R('REVIEW.md')}">Engineering notes</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>71</b><span>canonical polished sketches</span></div>
-    <div class="stat"><b>6</b><span>stages, difficulty 1 → 5</span></div>
-    <div class="stat"><b>3</b><span>hardware boards: UNO, R4 WiFi, ESP32-CAM</span></div>
-    <div class="stat"><b>2,717</b><span>source files audited → 205 replicas removed</span></div>
-    <div class="stat"><b>71</b><span>part-by-part schematics + netlists</span></div>
+    <div class="stat"><b>71</b><span>sketches, cleaned up and commented</span></div>
+    <div class="stat"><b>6</b><span>stages, difficulty 1 to 5</span></div>
+    <div class="stat"><b>3</b><span>boards: UNO, UNO R4 WiFi, ESP32-CAM</span></div>
+    <div class="stat"><b>71</b><span>interactive pages, one per project</span></div>
+    <div class="stat"><b>10</b><span>QA rule families, run on every push</span></div>
   </div>
 </div></div>
 
 <section id="overview"><div class="wrap">
-  <div class="eyebrow">Why this is more than a folder of sketches</div>
-  <h2>Engineered as a curriculum, verified by hashes</h2>
-  <p class="lead">The original sketchbook contained two byte-identical mirrors, a nested replica of 10 lessons and 49 MB of vendored third-party libraries. Every file was hashed, classified and reduced to 71 distinct original works. The full evidence is published, not asserted.</p>
+  <div class="eyebrow">What is here</div>
+  <h2>Four things, each with a reason to exist</h2>
+  <p class="lead">The sketches are the point. Everything else is there so that a reader can
+  wire one up without guessing, see the circuit before building it, and check that the
+  documentation still matches the code.</p>
   <div class="grid3">
-    <div class="card"><h3>Deduplication with evidence</h3><p>2,717 files in each mirror, 0 SHA-256 differences; 135 intra-tree duplicate clusters, 205 redundant copies removed, 2 variants archived for transparency.</p><a href="{R('REPLICATION_AUDIT.md')}">Read the replication audit →</a></div>
-    <div class="card"><h3>Interactive circuits</h3><p>Every project has its own page: press a button and the circuit closes, the LED it drives lights up, the wire carries an animated current. Drag a part to move it, hover a net to trace it — no plugins, no images.</p><a href="sketches/01-digital-io/day-1-traffic-buttons/">Open Day 1 →</a> · <a href="schematics.html">all 71 sheets →</a></div>
-    <div class="card"><h3>Per-project wiring guides</h3><p>Each README documents the board, exact pin map, step-by-step hookup, a schematic that draws the board and every part with a reference designator, a JSON netlist and every fix made to the original code.</p><a href="{R('WIRING_GUIDE.md')}">Read the safety & wiring guide →</a></div>
-    <div class="card"><h3>Built for teaching</h3><p>Proficiency ladder mapped to real projects, concept index, ~54-hour course plan, parts list by stage and a six-session workshop guide.</p><a href="{R('OUTCOMES.md')}">See learning outcomes →</a></div>
+    <div class="card"><h3>The sketches</h3><p>71 projects in six stages: LEDs and buttons first, then PWM and serial, motors and sensors, displays, graphics, and finally WiFi, touch and an ESP32-CAM server. Each folder holds the sketch, a README with the pin map and hookup steps, and the netlist its drawings come from.</p><a href="#projects">Browse the index →</a></div>
+    <div class="card"><h3>The circuits</h3><p>Every project has a page at its own address. The drawing is interactive: press a button and the circuit closes, the parts that sketch drives light up, the wire carries a current. Hover a net to trace it, drag a part to move it.</p><a href="sketches/01-digital-io/day-1-traffic-buttons/">Open Day 1 →</a> · <a href="schematics.html">all 71 sheets →</a></div>
+    <div class="card"><h3>The checks</h3><p>A script reads every project and fails the build when the pin table, the sketch and the manifest disagree, when a credential was committed, or when a generated file has drifted from its source. The rules are listed in <code>tools/README.md</code>; the reasoning is in <a href="{R('DECISIONS.md')}">DECISIONS.md</a>.</p><a href="#checks">How to run them →</a></div>
+    <div class="card"><h3>The teaching material</h3><p>A build order with the concepts each project introduces, a parts list by stage, a wiring and safety guide, and a six-session workshop plan written for running this with other people.</p><a href="{R('OUTCOMES.md')}">Learning outcomes →</a></div>
   </div>
+</div></section>
+
+<section id="checks" class="alt"><div class="wrap">
+  <div class="eyebrow">Reproducibility</div>
+  <h2>Check it in a minute</h2>
+  <p class="lead">No claim on this site depends on trusting me. Three commands reproduce the
+  checks that CI runs on every push, and a fourth shows what was removed from the original folder.</p>
+  <pre class="cmd">python -m pytest tests -q
+python tools/qa.py --strict
+python tools/build_interactive.py --check
+python tools/render_schematics.py --check</pre>
+  <p class="lead">The deduplication was done with hashes rather than by eye:
+  {SRC_STAT} files audited against a byte-identical mirror, {RED_STAT} redundant copies
+  removed. What was compared, and what was kept, is in
+  <a href="{R('REPLICATION_AUDIT.md')}">REPLICATION_AUDIT.md</a>.</p>
 </div></section>
 
 <section id="curriculum" class="alt"><div class="wrap">
