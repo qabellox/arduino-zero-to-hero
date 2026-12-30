@@ -19,6 +19,7 @@ Animates a single pixel bouncing around the 8×12 matrix using a 2D byte array c
 ## Libraries
 
 `ArduinoGraphics (built-in on R4)`, `Arduino_LED_Matrix (built-in on R4)`
+Headers in code: `ArduinoGraphics.h`, `Arduino_LED_Matrix.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -33,14 +34,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 1. No wiring — upload to an Arduino UNO R4 WiFi.
 2. Change `dt = 100` to speed up or slow down the ball; change `deltaX`/`deltaY` for diagonal vs steeper bounces.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-27-bouncing-ball.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO R4 WiFi** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud initialised (no required input).
 

@@ -33,14 +33,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 1. Connect one side of the push button to pin 2 and the other side to GND. No resistor needed.
 2. Unpressed reads `1` (HIGH via the internal pull-up); pressed reads `0` (LOW to GND).
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `push-buttons-no-resistor.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — prints `Your Button is 1` / `Your Button is 0` every 500 ms.
 

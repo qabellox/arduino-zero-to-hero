@@ -19,6 +19,7 @@ DHT11 single-wire sensor, LiquidCrystal 4-bit mode, Celsius/Fahrenheit, sensor w
 ## Libraries
 
 `DHT sensor library`, `LiquidCrystal (built-in)`
+Headers in code: `DHT.h`, `LiquidCrystal.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -40,14 +41,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. LCD in 4-bit mode: RS → 7, E → 8, D4–D7 → 9–12; V0 to a 10 kΩ contrast potentiometer; backlight anode via 220 Ω to 5 V.
 3. Wait 5 s for the DHT11 to stabilise; line 1 shows humidity, line 2 shows °C and °F.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-20-dht11-lcd-weather.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload.
 
 **Serial Monitor:** No Serial output — results go to the LCD.
 

@@ -82,10 +82,12 @@ def polish_code(e, raw):
         code = re.sub(r"(?m)^void loop\(\)", "// ---------- loop(): runs forever ----------\nvoid loop()", code, count=1)
     return build_header(e) + code.rstrip() + "\n"
 
-def build_readme(e, index):
+def build_readme(e, index, polished_code):
     stage_title, stage_desc = STAGES[e["stage"]]
     libs = e.get("libraries", [])
     lib_line = ", ".join(f"`{l}`" for l in libs) if libs else "None beyond the Arduino core"
+    headers = re.findall(r'^\s*#include\s*[<"]([^>"]+)[>"]', polished_code, re.M)
+    header_line = "\nHeaders in code: " + ", ".join(f"`{h}`" for h in headers) if headers else ""
     concepts = ", ".join(e.get("concepts", []))
     pin_rows = "\n".join(f"| `{p}` | {c} | {w} |" for p, c, w in e.get("pins", []))
     if not pin_rows:
@@ -98,6 +100,16 @@ def build_readme(e, index):
     extra = ""
     if e.get("support_files"):
         extra = "\n## Additional files in this folder\n\n" + "\n".join(f"- `{f}` — {d}" for f, d in e["support_files"])
+    secrets_step = ("3. Copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**\n"
+                    if e.get("wifi") else "")
+    upload_no = "4" if e.get("wifi") else "3"
+    uses_serial = "Serial.begin" in polished_code
+    upload_tail = ", then open Serial Monitor." if uses_serial else "."
+    high_power = any(k in (e.get("parts", "") + " ".join(e.get("wiring", []))).lower()
+                     for k in ("motor", "servo", "ws2812", "neopixel", "strip", "uln2003", "l298n", "tb6612", "external 5 v"))
+    safety_note = ("> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering."
+                   if high_power else
+                   "> **Safety:** check LED polarity and resistor values before powering the circuit.")
     serial = e.get("serial_usage", "No Serial Monitor input required; open it at the baud rate in `setup()` to view debug output.")
     return f"""# {index:02d}. {e['title']}
 
@@ -119,7 +131,7 @@ def build_readme(e, index):
 
 ## Libraries
 
-{lib_line}
+{lib_line}{header_line}
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -133,14 +145,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 {wiring}
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+{safety_note}
 
 ## Upload & run
 
 1. Open `{e['slug']}.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → {e['board']}** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+{secrets_step}{upload_no}. Compile and upload{upload_tail}
 
 **Serial Monitor:** {serial}
 
@@ -184,7 +195,7 @@ def main():
         with open(ino_path, "w", encoding="utf-8", newline="\n") as f:
             f.write(polished)
         with open(os.path.join(folder, "README.md"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(build_readme(e, idx))
+            f.write(build_readme(e, idx, polished))
         manifest.append({
             "index": idx, "slug": e["slug"], "title": e["title"], "orig": e["orig"],
             "stage": e["stage"], "day": e["day"], "board": e["board"],

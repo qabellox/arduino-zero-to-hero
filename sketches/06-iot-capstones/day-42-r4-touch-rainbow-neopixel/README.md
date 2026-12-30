@@ -19,6 +19,7 @@ touchRead(), Adafruit_NeoPixel, ColorHSV / gamma32, millis() timer, non-blocking
 ## Libraries
 
 `Adafruit NeoPixel`
+Headers in code: `Adafruit_NeoPixel.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -40,8 +41,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 1. Open `day-42-r4-touch-rainbow-neopixel.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO R4 WiFi** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 115200 baud — prints 'Rainbow running...' / 'LED off'.
 

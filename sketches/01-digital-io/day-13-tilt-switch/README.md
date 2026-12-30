@@ -36,14 +36,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Connect red LED anode via 220 Ω to pin 3, blue LED anode via 220 Ω to pin 4, both cathodes to GND.
 3. Tilt the board: the printed `0`/`1` at 9600 baud changes and the active LED swaps.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-13-tilt-switch.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — prints `0` when tilted (LOW) and `1` when level (HIGH), every 100 ms.
 

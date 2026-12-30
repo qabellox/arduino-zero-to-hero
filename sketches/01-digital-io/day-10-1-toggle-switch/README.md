@@ -35,14 +35,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Wire the button between pin 2 and GND. The sketch uses `INPUT_PULLUP`, so no external resistor is needed.
 3. Press and release: the LED changes state once per release, not continuously while held.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-10-1-toggle-switch.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — reserved for debugging; no required input.
 

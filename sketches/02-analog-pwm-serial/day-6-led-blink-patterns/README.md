@@ -34,14 +34,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 1. Connect each LED cathode to GND and its anode through a 220 Ω resistor to pin 9 (red) or pin 6 (yellow).
 2. The sketch repeats 3 yellow blinks followed by 5 red blinks.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-6-led-blink-patterns.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload.
 
 **Serial Monitor:** No Serial output.
 

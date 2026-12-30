@@ -19,6 +19,7 @@ BMP085 I2C sensor, Adafruit_BMP085, Pascals, OLED readout
 ## Libraries
 
 `Adafruit GFX Library`, `Adafruit SSD1306`, `Adafruit BMP085 Library`
+Headers in code: `SPI.h`, `Wire.h`, `Adafruit_GFX.h`, `Adafruit_SSD1306.h`, `Adafruit_BMP085.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -37,14 +38,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Both devices have distinct I2C addresses (OLED 0x3C, BMP085 0x77), so they coexist.
 3. The OLED prints pressure in Pascals and temperature in °C once per second.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-36-bmp085-oled-weather.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud initialised (no required input).
 

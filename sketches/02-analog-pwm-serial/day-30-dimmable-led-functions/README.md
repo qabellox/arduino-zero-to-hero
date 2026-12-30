@@ -35,14 +35,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. LED anode via 220 Ω to PWM pin 9, cathode to GND.
 3. Turn the knob; raw ADC values print at 9600 baud while brightness is mapped 0–1023 → 0–255.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-30-dimmable-led-functions.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — interactive prompts and live readings. — prints the raw potentiometer reading.
 

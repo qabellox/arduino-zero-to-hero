@@ -19,6 +19,7 @@ Serial.parseFloat, String operator, if / else if, divide-by-zero guard, lcd.clea
 ## Libraries
 
 `LiquidCrystal (built-in)`
+Headers in code: `LiquidCrystal.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -39,14 +40,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Open Serial Monitor at 9600 baud and send the first number, second number, then `+`, `-`, `*` or `/` when prompted.
 3. After showing the answer for 5 seconds the calculator restarts.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-19-lcd-calculator.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — interactive: number, number, operator. Set line ending to 'Newline' or press Send.
 

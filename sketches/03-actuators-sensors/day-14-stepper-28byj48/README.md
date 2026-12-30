@@ -19,6 +19,7 @@ Stepper library, steps per revolution, half-stepping, INPUT_PULLUP
 ## Libraries
 
 `Stepper (built-in)`
+Headers in code: `Stepper.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -44,8 +45,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 1. Open `day-14-stepper-28byj48.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud initialised (no required input).
 

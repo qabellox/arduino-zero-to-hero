@@ -19,6 +19,7 @@ AI opponent, state machine, millis() debouncing, 5 difficulty levels, OLED HUD, 
 ## Libraries
 
 `ArduinoGraphics (built-in on R4)`, `Arduino_LED_Matrix (built-in on R4)`, `Adafruit GFX Library`, `Adafruit SSD1306`
+Headers in code: `ArduinoGraphics.h`, `Arduino_LED_Matrix.h`, `Wire.h`, `Adafruit_GFX.h`, `Adafruit_SSD1306.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -42,14 +43,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 3. Passive buzzer + to pin 6, − to GND.
 4. Press any button to start; win 11 points to advance a level (up to level 5); YES/NO confirm restart or next level. If no OLED is found the game still runs on the matrix with an error beep.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-28-1-ai-ping-pong-oled.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO R4 WiFi** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — prints 'SSD1306 OLED not found!' if the optional display is missing.
 

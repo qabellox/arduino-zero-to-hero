@@ -16,6 +16,7 @@
 #include <IRremote.hpp>
 
 const int IR_PIN = 6;  // pin 4 is used by dir1 — the original pin assignment conflicted
+void driveMotor(int in1, int in2, int pwm);  // forward declaration
 
 int speedPin = 5;
 int dir1 = 4;

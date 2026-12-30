@@ -19,6 +19,7 @@ esp_camera, PSRAM detection, OV2640/OV3660 tuning, camera web server, WiFi crede
 ## Libraries
 
 `esp_camera, esp_http_server (ESP32 Arduino core — ESP32 boards package ≥ 2.0)`
+Headers in code: `esp_camera.h`, `WiFi.h`, `board_config.h`, `secrets.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -43,7 +44,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 1. Open `esp32-cam-web-server.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → AI-Thinker ESP32-CAM** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
+3. Copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
 4. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 115200 baud — prints WiFi connection progress and the camera stream URL.
@@ -54,6 +55,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 - Removed the hardcoded WiFi SSID and password from the original sketch and replaced them with `#include "secrets.h"` + `secrets.example.h`.
 - Kept the required Espressif camera-server support files together in this sketch folder and documented the exact board/partition/PSRAM settings, FTDI wiring and GPIO0 flashing procedure.
+- Documented that `pinMode(13/14, INPUT_PULLUP)` in the sketch is inside `#if defined(CAMERA_MODEL_ESP_EYE)` — those two pins apply only to the ESP-EYE camera model, not the AI-Thinker ESP32-CAM in the pin table.
 
 ## Additional files in this folder
 

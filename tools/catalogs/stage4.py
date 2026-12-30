@@ -72,7 +72,7 @@ ENTRIES = [
                 "Motor driver: EN → 5, IN1 → 4, IN2 → 3; motor + battery to driver; tie driver GND to Arduino GND.",
                 "Press ONE (0xC) for forward at full speed, TWO (0x18) for reverse, OFF (0x45) to stop."],
         serial_usage="115200 baud — prints the remote key name; change Serial Monitor baud to 115200.",
-        fixes=[("int IR_PIN = 4;", "const int IR_PIN = 6;  // pin 4 is used by dir1 — the original pin assignment conflicted"),
+        fixes=[("int IR_PIN = 4;", "const int IR_PIN = 6;  // pin 4 is used by dir1 — the original pin assignment conflicted\nvoid driveMotor(int in1, int in2, int pwm);  // forward declaration"),
                ("      Serial.println(\"ONE\");\n    }", "      Serial.println(\"ONE\");\n      driveMotor(HIGH, LOW, Speed);  // forward\n    }"),
                ("      Serial.println(\"TWO\");\n   }", "      Serial.println(\"TWO\");\n      driveMotor(LOW, HIGH, Speed);  // reverse\n   }"),
                ("      Serial.println(\"OFF\");\n  }", "      Serial.println(\"OFF\");\n      driveMotor(LOW, LOW, 0);  // stop\n  }"),

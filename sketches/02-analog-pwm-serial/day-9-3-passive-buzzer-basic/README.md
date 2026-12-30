@@ -33,14 +33,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 1. Passive buzzer + to pin 8, − to GND (current-limiting 100 Ω resistor optional).
 2. The 5 ms HIGH / 5 ms LOW cycle produces a 100 Hz tone.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-9-3-passive-buzzer-basic.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload.
 
 **Serial Monitor:** No Serial output.
 

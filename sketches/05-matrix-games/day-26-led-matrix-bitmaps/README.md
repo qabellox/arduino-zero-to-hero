@@ -19,6 +19,7 @@ bit-packed frame, uint32_t bitmap, loadFrame, frame animation
 ## Libraries
 
 `Arduino_LED_Matrix (built-in on R4)`
+Headers in code: `Arduino_LED_Matrix.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -33,14 +34,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 1. No wiring — upload to an Arduino UNO R4 WiFi.
 2. Each frame is `const uint32_t[3]`: 3 × 32 bits = 96 bits, enough for 8×12 = 96 LEDs.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-26-led-matrix-bitmaps.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO R4 WiFi** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 115200 baud initialised (no required input).
 

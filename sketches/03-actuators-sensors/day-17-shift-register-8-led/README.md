@@ -39,14 +39,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 3. Connect Q0–Q7 each through 220 Ω to an LED anode; all cathodes to GND.
 4. Each pattern is latched low→high, so the LEDs chase one at a time every 750 ms.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-17-shift-register-8-led.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** No Serial output (the original only called `Serial.print(9600)` in setup).
 

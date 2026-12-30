@@ -19,6 +19,7 @@ HC-SR04, button edge toggle, state flag, cm ↔ inches, OLED UI
 ## Libraries
 
 `Adafruit GFX Library`, `Adafruit SSD1306`
+Headers in code: `SPI.h`, `Wire.h`, `Adafruit_GFX.h`, `Adafruit_SSD1306.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -38,14 +39,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Trig → pin 3, Echo → pin 4, button between pin 12 and GND.
 3. Press the button to toggle between 'READY TO MEASURE' and live cm/inch readings.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-35-oled-ultrasonic-rangefinder.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — prints 'Measuring STARTED' / 'Measuring STOPPED'.
 

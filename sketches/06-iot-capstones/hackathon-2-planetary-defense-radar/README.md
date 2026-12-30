@@ -19,6 +19,7 @@ sensor fusion, HC-SR04, Servo sweep, 28BYJ-48 stepper, threshold trigger, modula
 ## Libraries
 
 `Servo (built-in)`, `Stepper (built-in)`
+Headers in code: `Servo.h`, `Stepper.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -47,8 +48,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 1. Open `hackathon-2-planetary-defense-radar.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — prints `angle,distance.` sweep data plus '⚠️ Meteor detected!' / 'Defense complete ✅' events.
 

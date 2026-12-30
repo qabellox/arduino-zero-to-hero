@@ -19,6 +19,7 @@ IRremote.hpp, NEC command codes, IrReceiver.decode / resume, if / else chain
 ## Libraries
 
 `IRremote by Armin Joachimsmeyer`
+Headers in code: `IRremote.hpp`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -34,14 +35,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Open Serial Monitor at 9600 baud and press remote buttons; note the 14 hardcoded NEC hex commands (0xC, 0x18, 0x5E, …).
 3. If your remote uses different codes, uncomment the two commented `Serial.print` lines to discover them.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-22-ir-remote-decoder.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — prints the decoded button name.
 

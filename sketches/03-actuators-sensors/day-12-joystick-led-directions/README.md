@@ -41,14 +41,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Each LED anode via 220 Ω to its pin (see table), cathodes to GND.
 3. Buzzer + to pin 3, − to GND. Push the stick to each extreme to light the matching LED; press the stick for a 200 ms tone.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-12-joystick-led-directions.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — prints live `X:` and `Y:` values for threshold calibration.
 

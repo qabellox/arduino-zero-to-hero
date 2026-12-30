@@ -36,14 +36,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Connect the button pin SW → pin 2 (the other switch side to GND; `INPUT_PULLUP` handles the pull-up).
 3. Move the stick and press it; watch X, Y and switch state at 9600 baud (centre ≈ 512).
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-11-joystick-read.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
-4. Compile and upload, then open Serial Monitor.
+3. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — prints `X Value`, `Y Value` and `Switch State is` every 500 ms.
 

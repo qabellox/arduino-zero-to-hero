@@ -19,6 +19,7 @@ WiFiS3, WiFiUDP, UDP server, packet parsing, secrets.h hygiene
 ## Libraries
 
 `WiFiS3 (built-in on R4 WiFi)`
+Headers in code: `WiFiS3.h`, `secrets.h`
 
 Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
 
@@ -36,13 +37,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Copy `secrets.example.h` → `secrets.h` and enter your WiFi SSID/password (`SSID`, `PASS`), then upload.
 3. Read the board's local IP at 9600 baud and send a UDP string like `180` to port 12345; all three channels dim to 180/255.
 
-> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+> **Safety:** check LED polarity and resistor values before powering the circuit.
 
 ## Upload & run
 
 1. Open `day-38-wifi-udp-led.ino` in Arduino IDE (or `arduino-cli`).
 2. Select **Tools → Board → Arduino UNO R4 WiFi** and the correct COM/port.
-3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
+3. Copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
 4. Compile and upload, then open Serial Monitor.
 
 **Serial Monitor:** 9600 baud — prints connection progress, local IP and the UDP port.

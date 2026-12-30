@@ -9,7 +9,7 @@ UDP_NOTE = ("Send a UDP packet to the printed IP on port **12345** from any UDP 
 
 ENTRIES = [
     dict(
-        slug="day-38-wifi-udp-led", orig="Day_38_WiFi_LED/Day_38_WiFi_LED.ino",
+        slug="day-38-wifi-udp-led", wifi=True, orig="Day_38_WiFi_LED/Day_38_WiFi_LED.ino",
         stage="06-iot-capstones", order=1, title="WiFi UDP Single-Intensity RGB LED", day="Day 38",
         board=R4, difficulty=4, concepts=["WiFiS3", "WiFiUDP", "UDP server", "packet parsing", "secrets.h hygiene"],
         libraries=["WiFiS3 (built-in on R4 WiFi)"],
@@ -33,7 +33,7 @@ ENTRIES = [
                       "Real WiFi credentials removed from the repository; `secrets.example.h` provided instead."],
     ),
     dict(
-        slug="day-39-wifi-udp-rgb", orig="Day_39_WIFI_RGB_LED/Day_39_WIFI_RGB_LED.ino",
+        slug="day-39-wifi-udp-rgb", wifi=True, orig="Day_39_WIFI_RGB_LED/Day_39_WIFI_RGB_LED.ino",
         stage="06-iot-capstones", order=2, title="WiFi UDP Full RGB LED (r,g,b)", day="Day 39",
         board=R4, difficulty=4, concepts=["WiFiS3", "WiFiUDP", "CSV packet parsing", "constrain()", "dual-mode fallback"],
         libraries=["WiFiS3 (built-in on R4 WiFi)"],
@@ -55,7 +55,7 @@ ENTRIES = [
                       "Real WiFi credentials removed; `secrets.example.h` provided."],
     ),
     dict(
-        slug="day-40-wifi-udp-rgb-clean", orig="Day_40_WIFI_RGB_LED_Improved/Day_40_WIFI_RGB_LED_Improved.ino",
+        slug="day-40-wifi-udp-rgb-clean", wifi=True, orig="Day_40_WIFI_RGB_LED_Improved/Day_40_WIFI_RGB_LED_Improved.ino",
         stage="06-iot-capstones", order=3, title="WiFi UDP RGB LED — Cleaned-Up Revision", day="Day 40",
         board=R4, difficulty=4, concepts=["WiFiS3", "WiFiUDP", "String parsing", "indexOf / substring", "input validation"],
         libraries=["WiFiS3 (built-in on R4 WiFi)"],
@@ -126,7 +126,7 @@ ENTRIES = [
         polish_notes=["Documented the asymmetric slew rates (fast +20 fade-in, slow −2 fade-out) and how `isFadingOut` halves the hue increment for a calm wind-down."],
     ),
     dict(
-        slug="esp32-cam-web-server", orig="ESP32_CAM/ESP32_CAM.ino",
+        slug="esp32-cam-web-server", wifi=True, orig="ESP32_CAM/ESP32_CAM.ino",
         stage="06-iot-capstones", order=7, title="ESP32-CAM WiFi Camera Web Server", day="ESP32-CAM module",
         redact_credentials=True,
         board="AI-Thinker ESP32-CAM", difficulty=5,
@@ -152,7 +152,8 @@ ENTRIES = [
             ("secrets.example.h", "Template for your WiFi credentials — copy to `secrets.h` (git-ignored)."),
         ],
         polish_notes=["Removed the hardcoded WiFi SSID and password from the original sketch and replaced them with `#include \"secrets.h\"` + `secrets.example.h`.",
-                      "Kept the required Espressif camera-server support files together in this sketch folder and documented the exact board/partition/PSRAM settings, FTDI wiring and GPIO0 flashing procedure."],
+                      "Kept the required Espressif camera-server support files together in this sketch folder and documented the exact board/partition/PSRAM settings, FTDI wiring and GPIO0 flashing procedure.",
+                      "Documented that `pinMode(13/14, INPUT_PULLUP)` in the sketch is inside `#if defined(CAMERA_MODEL_ESP_EYE)` — those two pins apply only to the ESP-EYE camera model, not the AI-Thinker ESP32-CAM in the pin table."],
     ),
     dict(
         slug="hackathon-2-planetary-defense-radar", orig="Hackathon-2/Hackathon-2.ino",
