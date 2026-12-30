@@ -13,8 +13,6 @@
 <text x="1008" y="78" text-anchor="end" class="mono" font-size="11" fill="#8aa4c4">6 nets · rev A</text>
 <rect x="18" y="128" width="1004" height="472" rx="12" fill="#ffffff" stroke="#dfe6f0"/>
 <rect x="46" y="160" width="176" height="402" rx="14" fill="#0f2c3f" stroke="#0b172a" stroke-width="2"/>
-<rect x="60" y="176" width="44" height="10" rx="2" fill="#1e3a52" stroke="#2b4f6e"/>
-<text x="82" y="184" text-anchor="middle" class="mono" font-size="7" fill="#8fb0cc">USB</text>
 <rect x="164.0" y="183.0" width="58.0" height="26" rx="6" fill="#0d6e6e"/>
 <text x="193.0" y="200.0" text-anchor="middle" class="pin mono" style="font-size:12.5px">7</text>
 <line x1="216.0" y1="196.0" x2="756.0" y2="196.0" stroke="#0d6e6e" stroke-width="2.4" stroke-linecap="round"/>
@@ -31,35 +29,35 @@
 <circle cx="220.0" cy="262.0" r="3.4" fill="#0d6e6e"/>
 <text x="246" y="253.0" class="name">LCD E</text>
 <text x="246" y="279.0" class="conn">LCD V0 → 10 kΩ contrast potentiometer wiper</text>
-<line x1="756.0" y1="262.0" x2="778.0" y2="262.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="778" y="250" width="52" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="804" y="266" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">E</text><circle cx="756.0" cy="262.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="756.0" y1="262.0" x2="762.0" y2="262.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="762" y="250" width="46" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="785" y="266" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">E</text><circle cx="756.0" cy="262.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
 <rect x="164.0" y="315.0" width="58.0" height="26" rx="6" fill="#0d6e6e"/>
 <text x="193.0" y="332.0" text-anchor="middle" class="pin mono" style="font-size:12.5px">9</text>
 <line x1="216.0" y1="328.0" x2="756.0" y2="328.0" stroke="#0d6e6e" stroke-width="2.4" stroke-linecap="round"/>
 <circle cx="220.0" cy="328.0" r="3.4" fill="#0d6e6e"/>
 <text x="246" y="319.0" class="name">LCD D4</text>
 <text x="246" y="345.0" class="conn">LCD LED+ via 220 Ω to 5 V, LED− to GND</text>
-<line x1="756.0" y1="328.0" x2="778.0" y2="328.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="778" y="316" width="52" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="804" y="332" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">D4</text><circle cx="756.0" cy="328.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="756.0" y1="328.0" x2="762.0" y2="328.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="762" y="316" width="46" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="785" y="332" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">D4</text><circle cx="756.0" cy="328.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
 <rect x="164.0" y="381.0" width="58.0" height="26" rx="6" fill="#0d6e6e"/>
 <text x="193.0" y="398.0" text-anchor="middle" class="pin mono" style="font-size:12.5px">10</text>
 <line x1="216.0" y1="394.0" x2="756.0" y2="394.0" stroke="#0d6e6e" stroke-width="2.4" stroke-linecap="round"/>
 <circle cx="220.0" cy="394.0" r="3.4" fill="#0d6e6e"/>
 <text x="246" y="385.0" class="name">LCD D5</text>
 <text x="246" y="411.0" class="conn">HD44780 in 4-bit mode</text>
-<line x1="756.0" y1="394.0" x2="778.0" y2="394.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="778" y="382" width="52" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="804" y="398" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">D5</text><circle cx="756.0" cy="394.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="756.0" y1="394.0" x2="762.0" y2="394.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="762" y="382" width="46" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="785" y="398" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">D5</text><circle cx="756.0" cy="394.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
 <rect x="164.0" y="447.0" width="58.0" height="26" rx="6" fill="#0d6e6e"/>
 <text x="193.0" y="464.0" text-anchor="middle" class="pin mono" style="font-size:12.5px">11</text>
 <line x1="216.0" y1="460.0" x2="756.0" y2="460.0" stroke="#0d6e6e" stroke-width="2.4" stroke-linecap="round"/>
 <circle cx="220.0" cy="460.0" r="3.4" fill="#0d6e6e"/>
 <text x="246" y="451.0" class="name">LCD D6</text>
 <text x="246" y="477.0" class="conn">—</text>
-<line x1="756.0" y1="460.0" x2="778.0" y2="460.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="778" y="448" width="52" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="804" y="464" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">D6</text><circle cx="756.0" cy="460.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="756.0" y1="460.0" x2="762.0" y2="460.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="762" y="448" width="46" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="785" y="464" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">D6</text><circle cx="756.0" cy="460.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
 <rect x="164.0" y="513.0" width="58.0" height="26" rx="6" fill="#0d6e6e"/>
 <text x="193.0" y="530.0" text-anchor="middle" class="pin mono" style="font-size:12.5px">12</text>
 <line x1="216.0" y1="526.0" x2="756.0" y2="526.0" stroke="#0d6e6e" stroke-width="2.4" stroke-linecap="round"/>
 <circle cx="220.0" cy="526.0" r="3.4" fill="#0d6e6e"/>
 <text x="246" y="517.0" class="name">LCD D7</text>
 <text x="246" y="543.0" class="conn">—</text>
-<line x1="756.0" y1="526.0" x2="778.0" y2="526.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="778" y="514" width="52" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="804" y="530" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">D7</text><circle cx="756.0" cy="526.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="756.0" y1="526.0" x2="762.0" y2="526.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="762" y="514" width="46" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="785" y="530" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">D7</text><circle cx="756.0" cy="526.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
 <text x="46" y="142" class="mono cap">BOARD · ARDUINO UNO</text>
 <text x="246" y="142" class="mono cap">COMPONENT · CONNECTION</text>
 <text x="896" y="142" text-anchor="middle" class="mono cap">RETURN</text>
@@ -69,7 +67,7 @@
 <line x1="188.0" y1="610.0" x2="228.0" y2="610.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="228.0" y1="608.0" x2="228.0" y2="618.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/><line x1="217.0" y1="618.0" x2="239.0" y2="618.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/><line x1="221.0" y1="623.0" x2="235.0" y2="623.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/><line x1="224.6" y1="628.0" x2="231.4" y2="628.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
 <text x="248" y="614" class="leg">ground reference</text>
-<rect x="387.0" y="601.0" width="54" height="18" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="414.0" y="594.0" text-anchor="middle" class="mono" font-size="11" fill="#526179">Ω</text>
+<rect x="387.0" y="601.0" width="54" height="18" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="414.0" y="614.0" text-anchor="middle" class="mono" font-size="11" fill="#526179">Ω</text>
 <text x="450" y="614" class="leg">series resistor</text>
 <text x="38" y="656" class="leg">Wires run from a labelled board pin to the component terminal; the rule under each</text>
 <text x="38" y="673" class="leg">row states the physical connection. Share GND with any external supply, and never</text>

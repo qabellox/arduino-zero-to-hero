@@ -134,11 +134,13 @@ def classify(component, connection=""):
 
     Matching is done on whole words: a plain substring test drew LEDs for buttons
     whose note reads "internal pull-up enabled", because "enabled" contains "led".
+    The boundary is on letters only, so a part number still matches its family
+    ("DHT11" -> sensor) while "enabled" does not match "led".
     """
     for text in (component.lower(), f"{component} {connection}".lower()):
         for kind, needles in KINDS:
             for n in needles:
-                if re.search(r"(?<![a-z0-9])" + re.escape(n.strip()) + r"(?![a-z0-9])", text):
+                if re.search(r"(?<![a-z])" + re.escape(n.strip()) + r"(?![a-z])", text):
                     return kind
     return "module"
 
@@ -182,16 +184,25 @@ def _ground_symbol(x, y):
     ])
 
 
-def _resistor(x, y, label):
-    """IEC-style boxed resistor centred on the wire, with a value label."""
+def _resistor(x, y, label, label_inside=False):
+    """IEC-style boxed resistor centred on the wire, with a value label.
+
+    In a net row the label sits above the body; in the legend there is no row above
+    it, so it goes inside, where it cannot be mistaken for a stray glyph.
+    """
     body_w, body_h = 54, 18
     x0 = x - body_w / 2
     y0 = y - body_h / 2
+    if label_inside:
+        text = (f'<text x="{x:.1f}" y="{y + 4:.1f}" text-anchor="middle" class="mono" '
+                f'font-size="11" fill="{MUTED}">{_esc(label)}</text>')
+    else:
+        text = (f'<text x="{x:.1f}" y="{y0 - 7:.1f}" text-anchor="middle" class="mono" '
+                f'font-size="11" fill="{MUTED}">{_esc(label)}</text>')
     return "".join([
         f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{body_w}" height="{body_h}" rx="2" '
         f'fill="{PAPER}" stroke="{INK}" stroke-width="2"/>',
-        f'<text x="{x:.1f}" y="{y0 - 7:.1f}" text-anchor="middle" class="mono" font-size="11" '
-        f'fill="{MUTED}">{_esc(label)}</text>',
+        text,
     ])
 
 
@@ -441,13 +452,19 @@ def _sym_camera(x, y):
 
 
 def _sym_pad(x, y, label):
-    """Pin pad used for the second and later nets of one multi-wire component."""
+    """Pin pad used for the second and later nets of one multi-wire component.
+
+    The box is sized from the label: a fixed width clipped "SCL (I2C)" to "SCL (I…",
+    which is the one thing a schematic must never do to a terminal name.
+    """
+    text = _clip(label, 16)
+    w = max(46, min(104, 14 + len(text) * 6.1))
     return "".join([
-        _wire(x + 8, y, x + 30, y, INK, 2),
-        f'<rect x="{x + 30}" y="{y - 12}" width="52" height="24" rx="5" fill="#eef4ff" '
+        _wire(x + 8, y, x + 14, y, INK, 2),
+        f'<rect x="{x + 14}" y="{y - 12}" width="{w:.0f}" height="24" rx="5" fill="#eef4ff" '
         f'stroke="{ACCENT2}" stroke-width="1.6"/>',
-        f'<text x="{x + 56}" y="{y + 4}" text-anchor="middle" class="mono" font-size="10" '
-        f'fill="{ACCENT2}">{_esc(_clip(label, 7))}</text>',
+        f'<text x="{x + 14 + w / 2:.0f}" y="{y + 4}" text-anchor="middle" class="mono" font-size="10" '
+        f'fill="{ACCENT2}">{_esc(text)}</text>',
         _terminal(x + 8, y),
     ])
 
@@ -538,11 +555,9 @@ def build_svg(netlist):
         board_bottom = TOP + (n - 1) * ROW_H + 36
         add(f'<rect x="{BOARD_X}" y="{board_top}" width="{BOARD_W}" height="{board_bottom - board_top}" '
             f'rx="14" fill="#0f2c3f" stroke="#0b172a" stroke-width="2"/>')
-        # small USB notch, the only decoration that carries information
-        add(f'<rect x="{BOARD_X + 14}" y="{board_top + 16}" width="44" height="10" rx="2" '
-            f'fill="#1e3a52" stroke="#2b4f6e"/>')
-        add(f'<text x="{BOARD_X + 36}" y="{board_top + 24}" text-anchor="middle" class="mono" '
-            f'font-size="7" fill="#8fb0cc">USB</text>')
+        # The board block is decoration, not documentation: a 7 px "USB" caption only
+        # became noise once the sheet was scaled down, so the block stays plain and the
+        # only text on it is the legible pin label in each row.
 
         seen_family = {}
         for i, pin in enumerate(pins):
@@ -613,7 +628,7 @@ def build_svg(netlist):
     add(_ground_symbol(lx + 40, ly + 44))
     add(f'<text x="{lx + 60}" y="{ly + 50}" class="leg">ground reference</text>')
     lx += 200
-    add(_resistor(lx + 26, ly + 46, "Ω"))
+    add(_resistor(lx + 26, ly + 46, "Ω", label_inside=True))
     add(f'<text x="{lx + 62}" y="{ly + 50}" class="leg">series resistor</text>')
 
     notes = [

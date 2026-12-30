@@ -13,8 +13,6 @@
 <text x="1008" y="78" text-anchor="end" class="mono" font-size="11" fill="#8aa4c4">3 nets · rev A</text>
 <rect x="18" y="128" width="1004" height="274" rx="12" fill="#ffffff" stroke="#dfe6f0"/>
 <rect x="46" y="160" width="176" height="204" rx="14" fill="#0f2c3f" stroke="#0b172a" stroke-width="2"/>
-<rect x="60" y="176" width="44" height="10" rx="2" fill="#1e3a52" stroke="#2b4f6e"/>
-<text x="82" y="184" text-anchor="middle" class="mono" font-size="7" fill="#8fb0cc">USB</text>
 <rect x="164.0" y="183.0" width="58.0" height="26" rx="6" fill="#0d6e6e"/>
 <text x="193.0" y="200.0" text-anchor="middle" class="pin mono" style="font-size:12.5px">9</text>
 <line x1="216.0" y1="196.0" x2="756.0" y2="196.0" stroke="#0d6e6e" stroke-width="2.4" stroke-linecap="round"/>
@@ -33,7 +31,7 @@
 <rect x="585.0" y="253.0" width="54" height="18" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="612.0" y="246.0" text-anchor="middle" class="mono" font-size="11" fill="#526179">220Ω</text>
 <text x="246" y="253.0" class="name">RGB green anode (via 220 Ω)</text>
 <text x="246" y="279.0" class="conn">Common cathode to GND</text>
-<line x1="756.0" y1="262.0" x2="778.0" y2="262.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="778" y="250" width="52" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="804" y="266" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">green…</text><circle cx="756.0" cy="262.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="756.0" y1="262.0" x2="762.0" y2="262.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="762" y="250" width="104" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="814" y="266" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">green anode (vi…</text><circle cx="756.0" cy="262.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
 <rect x="164.0" y="315.0" width="58.0" height="26" rx="6" fill="#0d6e6e"/>
 <text x="193.0" y="332.0" text-anchor="middle" class="pin mono" style="font-size:12.5px">11</text>
 <line x1="216.0" y1="328.0" x2="756.0" y2="328.0" stroke="#0d6e6e" stroke-width="2.4" stroke-linecap="round"/>
@@ -41,7 +39,7 @@
 <rect x="585.0" y="319.0" width="54" height="18" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="612.0" y="312.0" text-anchor="middle" class="mono" font-size="11" fill="#526179">220Ω</text>
 <text x="246" y="319.0" class="name">RGB blue anode (via 220 Ω)</text>
 <text x="246" y="345.0" class="conn">Common cathode to GND</text>
-<line x1="756.0" y1="328.0" x2="778.0" y2="328.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="778" y="316" width="52" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="804" y="332" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">blue a…</text><circle cx="756.0" cy="328.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="756.0" y1="328.0" x2="762.0" y2="328.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="762" y="316" width="104" height="24" rx="5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="814" y="332" text-anchor="middle" class="mono" font-size="10" fill="#1d4ed8">blue anode (via…</text><circle cx="756.0" cy="328.0" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
 <text x="46" y="142" class="mono cap">BOARD · UNO R4 WIFI</text>
 <text x="246" y="142" class="mono cap">COMPONENT · CONNECTION</text>
 <text x="896" y="142" text-anchor="middle" class="mono cap">RETURN</text>
@@ -51,7 +49,7 @@
 <line x1="188.0" y1="412.0" x2="228.0" y2="412.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="228.0" y1="410.0" x2="228.0" y2="420.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/><line x1="217.0" y1="420.0" x2="239.0" y2="420.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/><line x1="221.0" y1="425.0" x2="235.0" y2="425.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/><line x1="224.6" y1="430.0" x2="231.4" y2="430.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
 <text x="248" y="416" class="leg">ground reference</text>
-<rect x="387.0" y="403.0" width="54" height="18" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="414.0" y="396.0" text-anchor="middle" class="mono" font-size="11" fill="#526179">Ω</text>
+<rect x="387.0" y="403.0" width="54" height="18" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="414.0" y="416.0" text-anchor="middle" class="mono" font-size="11" fill="#526179">Ω</text>
 <text x="450" y="416" class="leg">series resistor</text>
 <text x="38" y="458" class="leg">Wires run from a labelled board pin to the component terminal; the rule under each</text>
 <text x="38" y="475" class="leg">row states the physical connection. Share GND with any external supply, and never</text>
