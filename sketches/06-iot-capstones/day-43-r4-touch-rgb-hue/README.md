@@ -1,6 +1,6 @@
 # 67. Touch-Activated RGB Hue Cycle (No Library)
 
-> Part of [Arduino Zero to Hero](../../../README.md) — Stage 6 — IoT, Touch & Capstone Projects
+> Part of [Arduino Zero to Hero](../../../README.md) · Stage 6 — IoT, Touch & Capstone Projects
 > Original source: `Day_43_RGB_Hue/Day_43_RGB_Hue.ino` · Day 43 · Difficulty **3/5**
 
 ## What it does
@@ -33,7 +33,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/06-iot-capstones/day-43-r4-touch-rgb-hue/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-43-r4-touch-rgb-hue).
 
-> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing; see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

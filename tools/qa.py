@@ -665,6 +665,52 @@ def check_no_external_images(rep, texts):
                       f"broken icon where that host is blocked; link the page instead")
 
 
+# Words that describe how a page feels about itself rather than what the code does. A
+# portfolio is read by people who can tell the difference, so they are a build error.
+TONE_WORDS = (
+    "bulletproof", "seamless", "robust", "comprehensive", "leverage", "delve",
+    "effortless", "effortlessly", "revolutionary", "cutting-edge", "game-changing",
+    "world-class", "unleash", "supercharge", "elevate your", "state-of-the-art",
+    "best-in-class", "pristine", "cannot fail", "zero-compromise", "drastically",
+)
+
+
+def check_prose(rep, texts):
+    """Prose is reviewed like code: no marketing vocabulary, no hardcoded counts.
+
+    Two things are checked beyond the words themselves. Machine-written text leans on the
+    em dash as a universal joint, so narrative prose is capped at one per sixty words. And
+    a number that is not generated (how many tests there are) is a number that will be
+    wrong within a month, so documents may not state one.
+    """
+    for rel, txt in texts:
+        if not rel.endswith(".md"):
+            continue
+        low = txt.lower()
+        for word in TONE_WORDS:
+            if word in low:
+                rep.error("docs.tone",
+                          f"{rel}: {word!r} describes the marketing, not the code — "
+                          f"say what it actually does")
+
+        body = "\n".join(l for l in txt.splitlines() if not l.lstrip().startswith("|"))
+        words = len(re.findall(r"\S+", body))
+        dashes = body.count("\u2014")
+        cap = 40 if rel.startswith("sketches/") else 60   # terse project docs vs. prose
+        if words >= 300 and dashes > words / cap:
+            rep.error("docs.tone",
+                      f"{rel}: {dashes} em dashes in {words} words of prose (cap is 1 per "
+                      f"{cap}); rewrite the sentences")
+
+        for m in re.finditer(r"\b(\d{1,4})\s+(?:unit\s+|integration\s+)?tests?\b", txt):
+            rep.error("docs.numbers",
+                      f"{rel}: states '{m.group(0)}' — counts drift; link the workflow instead")
+        for m in re.finditer(r"\b(\d{1,2})\s+rule families\b", txt):
+            if int(m.group(1)) != len(RULES):
+                rep.error("docs.numbers",
+                          f"{rel}: says {m.group(1)} rule families, qa.py has {len(RULES)}")
+
+
 def check_line_claims(rep):
     """SHOWCASE.md quotes the size of specific sketches; keep every quote true."""
     path = os.path.join(ROOT, "SHOWCASE.md")
@@ -691,6 +737,7 @@ def check():
         check_project(rep, m, texts)
     check_credentials(rep, texts)
     check_line_claims(rep)
+    check_prose(rep, texts)
     check_no_external_images(rep, texts)
     check_links(rep, texts)
     check_variants(rep)
@@ -707,7 +754,7 @@ hardware.pwm hardware.pinmode hardware.pulsein hardware.udp
 secrets.example secrets.committed secrets.pattern
 links.broken
 freshness.docs freshness.stages freshness.site freshness.schematic freshness.catalog
-hygiene.libraries docs.baud
+hygiene.libraries docs.baud docs.tone docs.numbers
 """.split()})
 
 

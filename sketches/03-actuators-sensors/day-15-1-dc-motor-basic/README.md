@@ -1,6 +1,6 @@
 # 39. DC Motor Forward at Full Speed
 
-> Part of [Arduino Zero to Hero](../../../README.md) — Stage 3 — Actuators, Motors & Sensors
+> Part of [Arduino Zero to Hero](../../../README.md) · Stage 3 — Actuators, Motors & Sensors
 > Original source: `Day_15__DC_Motor/Day_15__DC_Motor.ino` · Day 15 · Difficulty **1/5**
 
 ## What it does
@@ -32,7 +32,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/03-actuators-sensors/day-15-1-dc-motor-basic/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-15-1-dc-motor-basic).
 
-> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing; see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

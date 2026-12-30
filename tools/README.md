@@ -79,25 +79,30 @@ its schematic, its catalog entry or the pins in the sketch.
 
 `python tools/qa.py --list` prints the rule families. In short:
 
-- **structure** — manifest schema, `folder == slug == sketch.ino`, every artefact present
+- **structure**: manifest schema, `folder == slug == sketch.ino`, every artefact present
   (`.ino`, `README.md`, `wiring.svg`, `wiring.png`, `wiring.json`), the PNG preview matches
   its SVG's dimensions, and every file a README promises actually exists
-- **syntax** — balanced `{} () []` (comments and strings respected), `setup()`/`loop()`
+- **syntax**: balanced `{} () []` (comments and strings respected), `setup()`/`loop()`
   present, LF endings, final newline
-- **metadata** — the generated `.ino` header, the README title, the difficulty badge and
+- **metadata**: the generated `.ino` header, the README title, the difficulty badge and
   the stage index all agree with `manifest.json`
-- **netlist** — `wiring.json` ⇄ README pin table ⇄ pins actually used in the sketch
+- **netlist**: `wiring.json` ⇄ README pin table ⇄ pins actually used in the sketch
   (resolved through `#define`s and library constructors such as `Stepper(...)`)
-- **hardware** — `analogWrite()` on a pin with no PWM timer, `pulseIn()` without a
+- **hardware**: `analogWrite()` on a pin with no PWM timer, `pulseIn()` without a
   timeout, unchecked `udp.read()`
-- **secrets** — no credentials in the tree, no committed `secrets.h`, and every sketch
+- **secrets**: no credentials in the tree, no committed `secrets.h`, and every sketch
   that includes `secrets.h` must ship `secrets.example.h`
-- **links** — every relative Markdown and image link resolves
-- **freshness** — docs, site, stage indexes, schematics and catalog entries match their
+- **links**: every relative Markdown and image link resolves
+- **freshness**: docs, site, stage indexes, schematics and catalog entries match their
   generators
-- **docs** — the seven-section README skeleton in every project, no dangling
-  fragments, and every "N lines" claim in `SHOWCASE.md` matches the sketch
-- **hygiene** — no vendored `libraries/`, no build artefacts
+- **docs**: the seven-section README skeleton in every project, no dangling
+  fragments, every "N lines" claim in `SHOWCASE.md` matches the sketch, no image
+  loaded from another host, and no document states a test count it cannot keep
+  true
+- **docs.tone**: no marketing vocabulary (a list of words that describe how a page
+  feels rather than what the code does), and narrative prose may not lean on the
+  em dash: the cap is one per 60 words, or one per 40 in the terse project READMEs
+- **hygiene**: no vendored `libraries/`, no build artefacts
 
 Exit codes: `0` clean, `1` errors (or warnings with `--strict`). Findings have three
 severities — `error`, `warning` and `note`; notes never fail a build but are worth

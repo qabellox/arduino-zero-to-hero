@@ -1,49 +1,81 @@
-# Arduino Zero to Hero — A Complete Physical-Computing Portfolio
+# Arduino Zero to Hero
 
-**[Schematic index (live)](https://qabellox.github.io/arduino-zero-to-hero/schematics.html)** · **[Portfolio site (live)](https://qabellox.github.io/arduino-zero-to-hero/)** · **[Interactive example (Day 1)](https://qabellox.github.io/arduino-zero-to-hero/sketches/01-digital-io/day-1-traffic-buttons/)** · [CI status](https://github.com/qabellox/arduino-zero-to-hero/actions/workflows/qa.yml) · [MIT licence](LICENSE)
+Seventy-one Arduino sketches I wrote while learning physical computing, rebuilt so that
+somebody else can read them, wire them and check them. Each one gets a cleaned-up sketch, a
+pin map derived from its own code, a schematic drawn from the same netlist, and a page you
+can press.
 
-> No images are loaded from anywhere outside this repository: every badge that used
-> to sit here was an external SVG that renders as a broken icon on networks that
-> block `img.shields.io`. The two links above are the live pages.
+Three places to look:
 
-An A-to-Z, project-driven Arduino curriculum rebuilt from **71 original student sketches** (Days 1–44, three hackathons, an ESP32-CAM streamer and two Processing radar visualizers). Every sketch is **deduplicated, bug-fixed, commented**, and ships with its own **README containing the exact pin map and step-by-step hardware hookup derived from the code**.
+- **[The interactive circuits](https://qabellox.github.io/arduino-zero-to-hero/sketches/01-digital-io/day-1-traffic-buttons/)** — start with Day 1. Press a button, the circuit closes, the LED it drives lights up.
+- **[All 71 schematics on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html)** — inline SVG, nothing to download.
+- **[The project site](https://qabellox.github.io/arduino-zero-to-hero/)** — search the catalogue by concept, component or board.
 
-> Built by Adnan · Port Said, Egypt · [Live portfolio site](https://qabellox.github.io/arduino-zero-to-hero/)
+Adnan · Port Said, Egypt · [qabellox](https://github.com/qabellox)
 
-## At a glance
+## What is in here
 
-| Metric | Value |
+|  |  |
 |---|---|
-| Canonical polished sketches | **71** |
-| Schematic sheets & netlists | **71 schematics drawn part by part** (board outline, header pads, each component as its own symbol with a reference designator) as `wiring.png` + `wiring.svg`, plus 71 `wiring.json` netlists. **Every project has its own interactive page** — press a button and the circuit closes, the LED it drives lights up, wires carry an animated current, parts can be dragged out of the way: `https://qabellox.github.io/arduino-zero-to-hero/sketches/<stage>/<project>/`. All 71 sheets on one page: [schematics.html](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) |
-| Automated checks | **71 projects × 10 rule families** in `tools/qa.py` + 72 unit tests, run in CI |
-| Learning stages | **6** (difficulty 1 → 5) |
-| Target boards | Arduino UNO, Arduino UNO R4 WiFi, AI-Thinker ESP32-CAM |
-| Companion desktop visualizers | 2 Processing `.pde` radar plots |
-| Source files audited | **2,717** in `D:\Esp32\Arduino` + **2,717** byte-identical mirror in `D:\flash memory\Arduino` |
-| Redundant intra-tree copies removed | **205 files / 2,278,102 bytes** (135 duplicate clusters) |
-| Third-party library examples excluded | **141** (from 23 installed library folders, ~49 MB — installed via Library Manager instead) |
-| Secrets found and sanitized | **4** WiFi credential files (3 `secrets.h` + hardcoded ESP32-CAM SSID/password) |
+| Sketches | 71, in six stages, difficulty 1 to 5 |
+| Boards | Arduino UNO, Arduino UNO R4 WiFi, AI-Thinker ESP32-CAM |
+| Per project | the `.ino`, a README with the pin map and step-by-step hookup, `wiring.json` (netlist), `wiring.svg` (vector sheet), `wiring.png` (raster preview) |
+| Per project, live | a page where the drawing is interactive: press a control and the parts the sketch drives respond |
+| Verification | `tools/qa.py` (10 rule families over every project) and a test suite, both run by CI on every push |
 
-## Why this repo is structured this way
+## One project, start to finish
 
-The original folders contained a full **mirror copy** of the entire sketchbook, a **nested `Arduino/` replica** of 10 lessons, and **tens of megabytes of vendored third-party libraries and examples**. This repo keeps only the **71 distinct original works**, fixes real compile and wiring bugs found in them, and arranges them as a six-stage progression. The full evidence is in [REPLICATION_AUDIT.md](REPLICATION_AUDIT.md).
+`day-1-traffic-buttons` is the smallest complete example, and it shows how the pieces fit
+together. The original sketch latched the red LED on and never turned it off; the version
+here adds the missing `else` and says so in the project README. Its `wiring.json` lists six
+nets, which is what draws the sheet, what feeds the interactive page and what the README pin
+table is generated from. The page for it is
+[here](https://qabellox.github.io/arduino-zero-to-hero/sketches/01-digital-io/day-1-traffic-buttons/),
+the folder is [`sketches/01-digital-io/day-1-traffic-buttons/`](sketches/01-digital-io/day-1-traffic-buttons/).
 
-## Presentation, showcase & community
+## How the repository is put together
 
-| Document | Purpose |
+`manifest.json` is the single index: 71 entries with the stage, board, difficulty and
+folder for each sketch. Everything else is generated from it and from the data beside each
+sketch:
+
+| Generator | Produces |
 |---|---|
-| [OUTCOMES.md](OUTCOMES.md) | Proficiency ladder by stage, mapped to the exact projects that demonstrate each skill |
-| [PRESENTATION.md](PRESENTATION.md) | 10-minute university talk track, slide-by-slide script, live demo options and Q&A |
-| [SHOWCASE.md](SHOWCASE.md) | Five capstone systems with architecture diagrams, exact line counts and skills demonstrated |
-| [COMMUNITY_IMPACT.md](COMMUNITY_IMPACT.md) | Six-session workshop plan (~17 h), rough parts budget, facilitator safety checklist |
-| [REVIEW.md](REVIEW.md) | Engineering review: what was wrong, what was fixed, what stays open, and how each claim is now verified |
-| [QUICKSTART.md](QUICKSTART.md) | 15-minute path: install the IDE, pick a first sketch, upload, fix the usual problems |
-| [CITATION.cff](CITATION.cff) | Academic citation metadata ("Cite this repository" on GitHub) |
-| [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | How to contribute and community standards |
-| [SECURITY.md](SECURITY.md) | Credential hygiene, hardware safety, private vulnerability reporting |
-| [tools/README.md](tools/README.md) | How the repository generates and verifies itself (pipeline + every check) |
-| [LICENSE](LICENSE) · [NOTICE.md](NOTICE.md) | MIT licence for original work + upstream attributions |
+| `tools/render_schematics.py` | the 71 `wiring.svg` sheets, drawn from `wiring.json` |
+| `tools/rasterize_schematics.py` | the 71 `wiring.png` previews |
+| `tools/build_interactive.py` | the 71 pages under `docs/sketches/` |
+| `tools/build_gallery.py` | `docs/schematics.html`, every sheet on one page |
+| `tools/build_site.py` | `docs/index.html` |
+| `tools/build_docs.py` | this README, ROADMAP, WIRING_GUIDE, LIBRARIES, HARDWARE, NOTICE, the audit |
+| `tools/build_stage_indexes.py` | the six stage indexes |
+
+Every generator has a `--check` mode and CI runs all of them, so a committed file that no
+longer matches its source fails the build instead of quietly going stale. The pipeline is
+described in [tools/README.md](tools/README.md).
+
+## Check it yourself
+
+```bash
+python -m pytest tests -q      # unit and integration tests
+python tools/qa.py --strict    # 10 rule families over all 71 projects
+python tools/build_interactive.py --check   # generated pages match their sheets
+```
+
+`qa.py` checks the things that are easy to get wrong and hard to see: that a project folder,
+its slug and its `.ino` agree; that the pin table matches the pins the sketch actually uses
+(resolved through `#define`s and library constructors); that no `analogWrite()` lands on a pin
+without PWM; that no credential was committed; that every relative link resolves. The full
+rule list is in [tools/README.md](tools/README.md).
+
+[`compile.yml`](.github/workflows/compile.yml) goes further, on a schedule: it installs the
+AVR, Renesas and ESP32 cores plus the libraries in [LIBRARIES.md](LIBRARIES.md) and compiles
+every sketch for the board named in `manifest.json`.
+
+## Notes on the work
+
+- [REVIEW.md](REVIEW.md) — what was wrong with the original sketches, what I changed, and what is still open.
+- [DECISIONS.md](DECISIONS.md) — five engineering decisions, the alternatives I rejected, and what I would do differently.
+- [REPLICATION_AUDIT.md](REPLICATION_AUDIT.md) — how the source folder was deduplicated, with hashes: 2,717 files audited against a byte-identical mirror, 205 redundant copies removed, 141 third-party library examples excluded, 4 credential files sanitised.
 
 ## Curriculum map
 
@@ -132,51 +164,31 @@ The original folders contained a full **mirror copy** of the entire sketchbook, 
 | 70 | [Hackathon 2 — Planetary Defense Radar](sketches/06-iot-capstones/hackathon-2-planetary-defense-radar/README.md) | Hackathon 2 | Arduino UNO (or compatible) | 5/5 | sensor fusion, HC-SR04, Servo sweep | Servo (built-in), Stepper (built-in) |
 | 71 | [Hackathon — Asteroid Impact Simulator](sketches/06-iot-capstones/hackathon-asteroid-impact-sim/README.md) | Hackathon | Arduino UNO (or compatible) | 5/5 | multi-sensor UI, smoothRead averaging, map / pow intensity curve | Adafruit GFX Library, Adafruit SSD1306, Adafruit NeoPixel |
 
-## Start here
+## Documentation
 
-0. In a hurry? [QUICKSTART.md](QUICKSTART.md) gets the first sketch running in 15 minutes.
-1. Read [OUTCOMES.md](OUTCOMES.md) for what this path teaches, then [ROADMAP.md](ROADMAP.md) for the recommended order, difficulty curve and concept ladder.
-2. Read [HARDWARE.md](HARDWARE.md) and [WIRING_GUIDE.md](WIRING_GUIDE.md) before your first circuit.
-3. Read [LIBRARIES.md](LIBRARIES.md) and install the libraries you need (none are vendored here).
-4. Open any sketch folder's `README.md` — each one lists the board, parts, exact pin map, step-by-step wiring, Serial Monitor usage, and what was fixed from the original.
-5. Build in order: **Stage 1** needs only LEDs and buttons; **Stage 6** ends with a live ESP32-CAM stream and two full hackathon systems.
-
-## Safety & credentials
-
-- **Never power a motor, servo or WS2812 strip from an Arduino I/O pin.** Use an external supply sized for the load and tie all grounds together.
-- **Never commit real WiFi credentials.** `secrets.h` is git-ignored; copy `secrets.example.h` → `secrets.h` in each WiFi sketch and enter your own values.
-
-## Verification
-
-Everything in this repository is generated from a small set of sources and then
-checked automatically, so the documentation cannot silently drift from the code.
-
-```bash
-python -m pytest tests -q      # 52 unit + integration tests (generators, schematic geometry, QA rules)
-python tools/qa.py --strict    # 9 rule families over all 71 projects
-```
-
-What the suite proves on every push ([`qa.yml`](.github/workflows/qa.yml)):
-
-| Rule family | What it guarantees |
+| Document | What it is for |
 |---|---|
-| structure | manifest schema, `folder == slug == sketch.ino`, all four files per project, every file a README promises exists |
-| syntax | balanced delimiters (comments/strings respected), `setup()`/`loop()` present, LF endings |
-| metadata | the generated `.ino` header, README title, difficulty badge and stage index agree with `manifest.json` |
-| netlist | `wiring.json` ⇄ README pin table ⇄ pins actually used in the sketch (resolved through `#define`s and library constructors) |
-| hardware | no `analogWrite()` on a pin without PWM, no unbounded `pulseIn()`, no unchecked `udp.read()` |
-| secrets | no credentials, no committed `secrets.h`, `secrets.example.h` required next to every WiFi sketch |
-| links | every relative Markdown and image link resolves |
-| freshness | README, ROADMAP, audit docs, stage indexes, site, all 71 schematics and all 71 interactive pages equal their generators' output |
-| hygiene | no vendored libraries, no build artefacts |
+| [QUICKSTART.md](QUICKSTART.md) | the IDE, a first upload, and the nine things that usually go wrong |
+| [ROADMAP.md](ROADMAP.md) | the order to build in, and which sketch introduces which concept |
+| [WIRING_GUIDE.md](WIRING_GUIDE.md) · [HARDWARE.md](HARDWARE.md) | wiring practice, safety, and the parts list by stage |
+| [LIBRARIES.md](LIBRARIES.md) | the libraries to install (none are vendored) |
+| [OUTCOMES.md](OUTCOMES.md) · [PRESENTATION.md](PRESENTATION.md) | what the six stages teach, and a 10-minute talk track |
+| [SHOWCASE.md](SHOWCASE.md) · [COMMUNITY_IMPACT.md](COMMUNITY_IMPACT.md) | five capstone systems, and a six-session workshop plan |
+| [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) | how to contribute, community standards, credential and hardware safety |
+| [CITATION.cff](CITATION.cff) · [LICENSE](LICENSE) · [NOTICE.md](NOTICE.md) | citation metadata, MIT licence for my work, upstream attributions |
 
-Add `arduino-cli` compile verification with [`compile.yml`](.github/workflows/compile.yml)
-(scheduled and manual): it installs the AVR, Renesas and ESP32 cores plus the
-libraries from [LIBRARIES.md](LIBRARIES.md) and compiles every sketch for the board
-named in `manifest.json`.
+## Before you plug anything in
 
-The pipeline itself is documented in [tools/README.md](tools/README.md).
+Do not power a motor, a servo or a WS2812 strip from an Arduino I/O pin; use a supply sized
+for the load and tie the grounds together. Do not commit WiFi credentials: `secrets.h` is
+git-ignored, and each WiFi sketch ships a `secrets.example.h` to copy.
 
 ## Attribution
 
-Original sketches and learning progression: Adnan. Third-party libraries are referenced by name (never vendored) and retain their own licences. The `ESP32_CAM/` support files (`app_httpd.cpp`, `camera_index.h`, `camera_pins.h`, `board_config.h`, `partitions.csv`) come from the Espressif camera WebServer example and retain their original upstream licences; see [NOTICE.md](NOTICE.md).
+The sketches and the learning progression are mine. Third-party libraries are referenced by
+name and never vendored, and keep their own licences. The `ESP32_CAM/` support files
+(`app_httpd.cpp`, `camera_index.h`, `camera_pins.h`, `board_config.h`, `partitions.csv`) come
+from the Espressif camera WebServer example; see [NOTICE.md](NOTICE.md).
+
+This README is generated by `tools/build_docs.py` from `manifest.json` and the data beside
+each sketch, which is why the tables stay in step with the folders.

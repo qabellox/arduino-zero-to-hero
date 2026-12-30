@@ -1,6 +1,6 @@
 # 49. First 16×2 LCD Message
 
-> Part of [Arduino Zero to Hero](../../../README.md) — Stage 4 — Displays & Serial Protocols
+> Part of [Arduino Zero to Hero](../../../README.md) · Stage 4 — Displays & Serial Protocols
 > Original source: `Day_18_LCD_Screen/Day_18_LCD_Screen.ino` · Day 18 · Difficulty **2/5**
 
 ## What it does
@@ -36,7 +36,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/04-displays-comm/day-18-lcd-hello/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-18-lcd-hello).
 
-> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing; see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

@@ -1,6 +1,6 @@
 # 59. LED Matrix Custom Bitmaps (Smiley & Heart)
 
-> Part of [Arduino Zero to Hero](../../../README.md) — Stage 5 — Embedded Graphics & Games
+> Part of [Arduino Zero to Hero](../../../README.md) · Stage 5 — Embedded Graphics & Games
 > Original source: `Day_26_LED_Trial/Day_26_LED_Trial.ino` · Day 26 · Difficulty **2/5**
 
 ## What it does
@@ -31,7 +31,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/05-matrix-games/day-26-led-matrix-bitmaps/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-26-led-matrix-bitmaps).
 
-> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing; see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 
