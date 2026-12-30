@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this curriculum or code in teaching, research, or a portfolio review, please cite it as below."
+title: "Arduino Zero to Hero: A 71-Project Physical-Computing Curriculum and Portfolio"
+type: software
+authors:
+  - family-names: "Adnan"
+    affiliation: "بشبابها (Port Said)"
+    city: "Port Said"
+    country: "EG"
+repository-code: "https://github.com/qabellox/arduino-zero-to-hero"
+url: "https://qabellox.github.io/arduino-zero-to-hero/"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-30
+keywords:
+  - Arduino
+  - ESP32
+  - electronics education
+  - physical computing
+  - embedded systems
+  - open educational resources
+  - curriculum
+abstract: >-
+  A deduplicated, bug-fixed and fully documented Arduino learning progression
+  built from 71 original sketches across six stages, covering digital I/O,
+  analog input and PWM, motors and sensors, displays and serial protocols,
+  UNO R4 WiFi matrix graphics and game state machines, and WiFi/ESP32-CAM
+  capstones. Every project includes hardware wiring instructions derived from
+  its source code, plus a full replication audit of the 2,717 source files.

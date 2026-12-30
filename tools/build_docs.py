@@ -26,7 +26,7 @@ def stage_table():
     for sid, title, diff, topics, hours in STAGES:
         n = sum(1 for m in manifest if m["stage"] == sid)
         rows.append(f"| [{sid}](sketches/{sid}/) | {title} | {n} | {diff} | {hours} | {topics} |")
-    return "\n".join(rows)
+    return "| Stage | Focus | Projects | Difficulty | Est. time | Topics |\n|---|---|---|---|---|---|\n" + "\n".join(rows)
 
 def full_index():
     rows = []
@@ -34,7 +34,7 @@ def full_index():
         concepts = ", ".join(m["concepts"][:3])
         libs = ", ".join(m["libraries"]) or "core only"
         rows.append(f"| {m['index']:02d} | [{m['title']}]({m['path']}/README.md) | {m['day']} | {m['board']} | {m['difficulty']}/5 | {concepts} | {libs} |")
-    return "\n".join(rows)
+    return "| # | Project | Original | Board | Difficulty | Concepts | Libraries |\n|---|---|---|---|---|---|---|\n" + "\n".join(rows)
 
 def stage_sections():
     parts = []
@@ -51,9 +51,13 @@ index_table = full_index()
 # ---- README.md ----
 readme = f"""# Arduino Zero to Hero — A Complete Physical-Computing Portfolio
 
+[![Portfolio QA](https://github.com/qabellox/arduino-zero-to-hero/actions/workflows/qa.yml/badge.svg)](https://github.com/qabellox/arduino-zero-to-hero/actions/workflows/qa.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Live site](https://img.shields.io/badge/Live%20site-GitHub%20Pages-0d6e6e)](https://qabellox.github.io/arduino-zero-to-hero/)
+
 An A-to-Z, project-driven Arduino curriculum rebuilt from **71 original student sketches** (Days 1–44, three hackathons, an ESP32-CAM streamer and two Processing radar visualizers). Every sketch is **deduplicated, bug-fixed, commented**, and ships with its own **README containing the exact pin map and step-by-step hardware hookup derived from the code**.
 
-> Built by Adnan · Port Said, Egypt · GitHub portfolio project
+> Built by Adnan · Port Said, Egypt · [Live portfolio site](https://qabellox.github.io/arduino-zero-to-hero/)
 
 ## At a glance
 
@@ -71,6 +75,17 @@ An A-to-Z, project-driven Arduino curriculum rebuilt from **71 original student 
 ## Why this repo is structured this way
 
 The original folders contained a full **mirror copy** of the entire sketchbook, a **nested `Arduino/` replica** of 10 lessons, and **tens of megabytes of vendored third-party libraries and examples**. This repo keeps only the **71 distinct original works**, fixes real compile and wiring bugs found in them, and arranges them as a six-stage progression. The full evidence is in [REPLICATION_AUDIT.md](REPLICATION_AUDIT.md).
+
+## Presentation, showcase & community
+
+| Document | Purpose |
+|---|---|
+| [PRESENTATION.md](PRESENTATION.md) | 10-minute university talk track, slide-by-slide script, live demo options and Q&A |
+| [SHOWCASE.md](SHOWCASE.md) | Five capstone systems with architecture diagrams, exact line counts and skills demonstrated |
+| [COMMUNITY_IMPACT.md](COMMUNITY_IMPACT.md) | Six-session workshop plan (~17 h), rough parts budget, facilitator safety checklist |
+| [CITATION.cff](CITATION.cff) | Academic citation metadata ("Cite this repository" on GitHub) |
+| [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | How to contribute and community standards |
+| [LICENSE](LICENSE) · [NOTICE.md](NOTICE.md) | MIT licence for original work + upstream attributions |
 
 ## Curriculum map
 

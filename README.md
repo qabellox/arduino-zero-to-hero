@@ -1,8 +1,12 @@
 # Arduino Zero to Hero — A Complete Physical-Computing Portfolio
 
+[![Portfolio QA](https://github.com/qabellox/arduino-zero-to-hero/actions/workflows/qa.yml/badge.svg)](https://github.com/qabellox/arduino-zero-to-hero/actions/workflows/qa.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Live site](https://img.shields.io/badge/Live%20site-GitHub%20Pages-0d6e6e)](https://qabellox.github.io/arduino-zero-to-hero/)
+
 An A-to-Z, project-driven Arduino curriculum rebuilt from **71 original student sketches** (Days 1–44, three hackathons, an ESP32-CAM streamer and two Processing radar visualizers). Every sketch is **deduplicated, bug-fixed, commented**, and ships with its own **README containing the exact pin map and step-by-step hardware hookup derived from the code**.
 
-> Built by Adnan · Port Said, Egypt · GitHub portfolio project
+> Built by Adnan · Port Said, Egypt · [Live portfolio site](https://qabellox.github.io/arduino-zero-to-hero/)
 
 ## At a glance
 
@@ -21,8 +25,21 @@ An A-to-Z, project-driven Arduino curriculum rebuilt from **71 original student 
 
 The original folders contained a full **mirror copy** of the entire sketchbook, a **nested `Arduino/` replica** of 10 lessons, and **tens of megabytes of vendored third-party libraries and examples**. This repo keeps only the **71 distinct original works**, fixes real compile and wiring bugs found in them, and arranges them as a six-stage progression. The full evidence is in [REPLICATION_AUDIT.md](REPLICATION_AUDIT.md).
 
+## Presentation, showcase & community
+
+| Document | Purpose |
+|---|---|
+| [PRESENTATION.md](PRESENTATION.md) | 10-minute university talk track, slide-by-slide script, live demo options and Q&A |
+| [SHOWCASE.md](SHOWCASE.md) | Five capstone systems with architecture diagrams, exact line counts and skills demonstrated |
+| [COMMUNITY_IMPACT.md](COMMUNITY_IMPACT.md) | Six-session workshop plan (~17 h), rough parts budget, facilitator safety checklist |
+| [CITATION.cff](CITATION.cff) | Academic citation metadata ("Cite this repository" on GitHub) |
+| [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | How to contribute and community standards |
+| [LICENSE](LICENSE) · [NOTICE.md](NOTICE.md) | MIT licence for original work + upstream attributions |
+
 ## Curriculum map
 
+| Stage | Focus | Projects | Difficulty | Est. time | Topics |
+|---|---|---|---|---|---|
 | [01-digital-io](sketches/01-digital-io/) | Digital I/O & Decisions | 7 | 1–2 | ~4 h | Buttons, LEDs, pull-up/pull-down resistors, edge detection, switch debounce |
 | [02-analog-pwm-serial](sketches/02-analog-pwm-serial/) | Analog Input, PWM & Serial | 25 | 1–3 | ~10 h | ADC, voltage dividers, PWM dimming, for/while loops, String parsing, functions, arrays, passive/active buzzers, LDR |
 | [03-actuators-sensors](sketches/03-actuators-sensors/) | Actuators, Motors & Sensors | 16 | 1–3 | ~10 h | Servos, joystick, DC motors + H-bridge, stepper + ULN2003, 74HC595 shift register, DHT11, PIR |
@@ -32,6 +49,8 @@ The original folders contained a full **mirror copy** of the entire sketchbook, 
 
 ## Full project index
 
+| # | Project | Original | Board | Difficulty | Concepts | Libraries |
+|---|---|---|---|---|---|---|
 | 01 | [Traffic Light with Three Push Buttons](sketches/01-digital-io/day-1-traffic-buttons/README.md) | Day 1 | Arduino UNO (or compatible) | 1/5 | pinMode, digitalWrite, digitalRead | core only |
 | 02 | [Reading a Push Button over Serial](sketches/01-digital-io/day-10-pushbutton-read/README.md) | Day 10 | Arduino UNO (or compatible) | 1/5 | digitalRead, Serial.begin, Serial.println | core only |
 | 03 | [Push Button as a Toggle Switch (Edge Detection)](sketches/01-digital-io/day-10-1-toggle-switch/README.md) | Day 10.1 | Arduino UNO (or compatible) | 2/5 | edge detection, state memory, debounce delay | core only |

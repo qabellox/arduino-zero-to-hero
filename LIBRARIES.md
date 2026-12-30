@@ -26,7 +26,7 @@
 
 These 23 folders were present in `D:\Esp32\Arduino\libraries\` (and its nested `Arduino\libraries\` copy) and were excluded from the repository:
 
-
+`Adafruit_BMP085_Library`, `Adafruit_BMP085_Unified`, `Adafruit_BusIO`, `Adafruit_DMA_neopixel_library`, `Adafruit_GFX_Library`, `Adafruit_NeoPixel`, `Adafruit_SH110X`, `Adafruit_SSD1306`, `Adafruit_SSD1306_EMULATOR`, `Adafruit_SSD1306_Wemos_Mini_OLED`, `Adafruit_Unified_Sensor`, `ArduinoGraphics-1.1.4`, `DHT_sensor_library`, `DHT_sensor_library-1.4.6`, `ESP8266_and_ESP32_OLED_driver_for_SSD1306_displays`, `IRremote`, `IRremoteESP8266-2.8.6`, `NuSock`, `OLED_Display_SSD1306`, `R4HttpClient`, `RS_ThingSpeak`, `SSD1306wire`, `Toggle_Switch_My_Version`
 
 ## Board packages required
 
