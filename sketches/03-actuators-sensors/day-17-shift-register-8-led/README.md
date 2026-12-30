@@ -32,11 +32,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `74HC595 Q0–Q7` | 8 LEDs via 220 Ω | Each output to an LED anode; cathodes to GND |
 | `74HC595 VCC/GND` | 5 V / GND | Pin 16 → 5 V, pin 8 → GND, pin 13 (OE) → GND, pin 10 (SRCLR) → 5 V |
 
-![Wiring diagram for 74HC595 Shift Register 8-LED Chaser](wiring.png)
+**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-17-shift-register-8-led)** — drawn inline in the browser, nothing to download.
 
-> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
-
-> Schematic not rendering? [Open the full schematic index](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) — all 71 sheets drawn inline on one page.
+> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

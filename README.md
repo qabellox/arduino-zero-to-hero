@@ -1,8 +1,10 @@
 # Arduino Zero to Hero — A Complete Physical-Computing Portfolio
 
-[![Portfolio QA](https://github.com/qabellox/arduino-zero-to-hero/actions/workflows/qa.yml/badge.svg)](https://github.com/qabellox/arduino-zero-to-hero/actions/workflows/qa.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Live site](https://img.shields.io/badge/Live%20site-GitHub%20Pages-0d6e6e)](https://qabellox.github.io/arduino-zero-to-hero/)
+**[Schematic index (live)](https://qabellox.github.io/arduino-zero-to-hero/schematics.html)** · **[Portfolio site (live)](https://qabellox.github.io/arduino-zero-to-hero/)** · [CI status](https://github.com/qabellox/arduino-zero-to-hero/actions/workflows/qa.yml) · [MIT licence](LICENSE)
+
+> No images are loaded from anywhere outside this repository: every badge that used
+> to sit here was an external SVG that renders as a broken icon on networks that
+> block `img.shields.io`. The two links above are the live pages.
 
 An A-to-Z, project-driven Arduino curriculum rebuilt from **71 original student sketches** (Days 1–44, three hackathons, an ESP32-CAM streamer and two Processing radar visualizers). Every sketch is **deduplicated, bug-fixed, commented**, and ships with its own **README containing the exact pin map and step-by-step hardware hookup derived from the code**.
 

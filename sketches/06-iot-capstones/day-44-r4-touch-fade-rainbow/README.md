@@ -30,11 +30,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `48` | Built-in NeoPixel data | On-board RGB LED |
 | `T2` | Built-in capacitive touch pad | Touch threshold > 20000 |
 
-![Wiring diagram for Touch Rainbow with Smooth Fade-Out](wiring.png)
+**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-44-r4-touch-fade-rainbow)** — drawn inline in the browser, nothing to download.
 
-> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
-
-> Schematic not rendering? [Open the full schematic index](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) — all 71 sheets drawn inline on one page.
+> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

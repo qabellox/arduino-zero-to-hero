@@ -33,11 +33,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `U0R / U0T` | FTDI RX / TX | FTDI TX → U0R, FTDI RX → U0T; use 3.3 V logic |
 | `5 V / GND` | Power | External 5 V ≥ 2 A; do NOT power from FTDI 3.3 V |
 
-![Wiring diagram for ESP32-CAM WiFi Camera Web Server](wiring.png)
+**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#esp32-cam-web-server)** — drawn inline in the browser, nothing to download.
 
-> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
-
-> Schematic not rendering? [Open the full schematic index](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) — all 71 sheets drawn inline on one page.
+> Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 
