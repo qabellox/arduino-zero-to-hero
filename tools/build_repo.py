@@ -36,6 +36,25 @@ def read_src(rel):
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
+def parts_line(e):
+    """Parts bullet for the "Hardware required" section.
+
+    The catalogs sometimes repeat the board name inside the parts string, and the
+    board already has its own bullet, so strip the duplicated prefix and start the
+    remainder with a capital letter ("Arduino UNO R4 WiFi, RGB LED" -> "RGB LED").
+    """
+    parts = (e.get("parts") or "USB cable, breadboard, jumper wires").strip()
+    board = e["board"]
+    if parts.lower().startswith(board.lower()):
+        parts = parts[len(board):].lstrip(" ,;-\u2013\u2014").strip()
+    if parts.lower().startswith("only"):
+        tail = parts[4:].strip(" \u2013\u2014-()")
+        parts = ("No extra parts \u2014 " + tail) if tail else "No extra parts \u2014 everything needed is on the board"
+    if not parts:
+        parts = "USB cable, breadboard, jumper wires"
+    return parts[0].upper() + parts[1:]
+
+
 def build_header(e):
     lib_text = ", ".join(e.get("libraries", [])) or "none (Arduino core only)"
     concepts = ", ".join(e.get("concepts", []))
@@ -103,6 +122,8 @@ def build_readme(e, index, polished_code):
         extra = "\n## Additional files in this folder\n\n" + "\n".join(f"- `{f}` — {d}" for f, d in e["support_files"])
     secrets_step = ("3. Copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**\n"
                     if e.get("wifi") else "")
+    _expected = e.get("expected_result", "").strip()
+    expected_block = f"\n\n**Expected result:** {_expected}" if _expected else ""
     upload_no = "4" if e.get("wifi") else "3"
     uses_serial = "Serial.begin" in polished_code
     upload_tail = ", then open Serial Monitor." if uses_serial else "."
@@ -128,7 +149,7 @@ def build_readme(e, index, polished_code):
 ## Hardware required
 
 - {e['board']}
-- {e.get('parts', 'USB cable, breadboard, jumper wires')}
+- {parts_line}
 
 ## Libraries
 
@@ -158,9 +179,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Select **Tools → Board → {e['board']}** and the correct COM/port.
 {secrets_step}{upload_no}. Compile and upload{upload_tail}
 
-**Serial Monitor:** {serial}
-
-{e.get('expected_result', '')}
+**Serial Monitor:** {serial}{expected_block}
 
 ## Polishing notes (changes from the original sketch)
 

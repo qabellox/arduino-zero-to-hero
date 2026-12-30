@@ -21,7 +21,7 @@
 | Measure | Value |
 |---|---|
 | Total files | 2,717 |
-| Unique SHA-256 hashes | 2512 |
+| Unique SHA-256 hashes | 2,512 |
 | Duplicate clusters | 135 |
 | Redundant copies | 205 files / 2,278,102 bytes (~2.2 MB) |
 
