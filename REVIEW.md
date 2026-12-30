@@ -130,7 +130,7 @@ that would have made the suite ignorable:
 
 ## 3. Missing tests — **Fixed**
 
-There were none. There are now **53 tests** (`python -m pytest tests -q`), and they
+There were none. There are now **61 tests** (`python -m pytest tests -q`), and they
 target the things that actually break:
 
 - `tests/test_schematic.py` — geometry invariants on the drawing engine: valid XML,
@@ -183,7 +183,21 @@ driver, matrix, and a generic pad for the rest), rails are drawn as buses, and e
 sheet carries a title block with project, board, difficulty, revision and net count.
 Output is deterministic, width 1040 px, and validated by the geometry tests in §3.
 
-### 4.4 Onboarding
+### 4.4 The schematics did not preview — **Fixed**
+
+Every README embedded the diagram as an SVG image reference. GitHub proxies Markdown
+images through Camo, which does not serve SVG, and mobile/chat previews drop it
+entirely, so the one image a builder needs was a broken icon — the SVGs themselves
+were valid XML and rendered correctly in a browser.
+
+Each project now ships `wiring.png` (1240 px wide, 64-colour palette, ~32 KB) which
+the README embeds, with the SVG kept beside it as the vector source and linked from
+the same paragraph. `tools/rasterize_schematics.py` regenerates the previews, its
+`--check` mode verifies each PNG's dimensions against the SVG it came from without
+needing Node, and `structure.artifacts` fails the build when a project is missing a
+preview, when a PNG no longer matches its sheet, or when a README does not embed it.
+
+### 4.5 Onboarding
 
 New: **[QUICKSTART.md](QUICKSTART.md)** (install → pick a sketch → upload → a table of
 the nine failures people actually hit), **[tools/README.md](tools/README.md)** (the data
@@ -210,7 +224,7 @@ lives.
 ## 6. How to verify this review
 
 ```bash
-python -m pytest tests -q            # 53 tests
+python -m pytest tests -q            # 61 tests
 python tools/qa.py --strict          # 10 rule families over 71 projects
 python tools/render_schematics.py --check
 python tools/build_docs.py --check

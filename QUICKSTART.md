@@ -37,7 +37,8 @@ Each project folder contains exactly four files:
 day-1-traffic-buttons/
 ├── day-1-traffic-buttons.ino   ← open this in the IDE
 ├── README.md                   ← pin map, hookup steps, what the code does
-├── wiring.svg                  ← schematic sheet (open in any browser)
+├── wiring.png                  ← schematic sheet, previews anywhere (README, phone, chat)
+├── wiring.svg                  ← the same sheet as vector source (zooms without blurring)
 └── wiring.json                 ← machine-readable netlist (Wokwi/Tinkercad/Fritzing)
 ```
 
@@ -83,7 +84,7 @@ cp sketches/06-iot-capstones/day-38-wifi-udp-led/secrets.example.h \
 | Board not in **Tools → Port** | charge-only USB cable, or missing CH340 driver (clone boards) |
 | `fatal error: Adafruit_SSD1306.h: No such file` | library not installed — see step 4 |
 | `fatal error: secrets.h: No such file` | copy `secrets.example.h` → `secrets.h` (step 4) |
-| Sketch uploads but nothing moves | wiring/polarity — re-check the pin table against `wiring.svg` |
+| Sketch uploads but nothing moves | wiring/polarity — re-check the pin table against the schematic |
 | OLED stays blank | try address `0x3D`; some modules are not `0x3C` |
 | Servo jitters or the board resets | servo powered from the 5 V pin — use an external supply with common GND |
 | Serial Monitor shows garbage | wrong baud rate — use the one in the project README |

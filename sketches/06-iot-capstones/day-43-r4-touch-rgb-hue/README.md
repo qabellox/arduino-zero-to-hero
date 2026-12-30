@@ -31,9 +31,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `11` | RGB blue anode (via 220 Ω) | Common cathode to GND |
 | `T2` | Capacitive touch pad | Touch threshold > 20000 |
 
-![Wiring diagram for Touch-Activated RGB Hue Cycle (No Library)](wiring.svg)
+![Wiring diagram for Touch-Activated RGB Hue Cycle (No Library)](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

@@ -127,7 +127,7 @@ footer a{{color:#6ee7d7}} .foot-links{{display:flex;gap:18px;flex-wrap:wrap;marg
     <div class="stat"><b>6</b><span>stages, difficulty 1 → 5</span></div>
     <div class="stat"><b>3</b><span>hardware boards: UNO, R4 WiFi, ESP32-CAM</span></div>
     <div class="stat"><b>2,717</b><span>source files audited → 205 replicas removed</span></div>
-    <div class="stat"><b>71</b><span>SVG wiring diagrams + netlists</span></div>
+    <div class="stat"><b>71</b><span>schematic sheets (PNG + SVG) + netlists</span></div>
   </div>
 </div></div>
 
@@ -137,7 +137,7 @@ footer a{{color:#6ee7d7}} .foot-links{{display:flex;gap:18px;flex-wrap:wrap;marg
   <p class="lead">The original sketchbook contained two byte-identical mirrors, a nested replica of 10 lessons and 49 MB of vendored third-party libraries. Every file was hashed, classified and reduced to 71 distinct original works. The full evidence is published, not asserted.</p>
   <div class="grid3">
     <div class="card"><h3>Deduplication with evidence</h3><p>2,717 files in each mirror, 0 SHA-256 differences; 135 intra-tree duplicate clusters, 205 redundant copies removed, 2 variants archived for transparency.</p><a href="{R('REPLICATION_AUDIT.md')}">Read the replication audit →</a></div>
-    <div class="card"><h3>Per-project wiring guides</h3><p>Each README documents the board, exact pin map, step-by-step hookup, an SVG wiring diagram, a JSON netlist and every fix made to the original code.</p><a href="{R('WIRING_GUIDE.md')}">Read the safety & wiring guide →</a></div>
+    <div class="card"><h3>Per-project wiring guides</h3><p>Each README documents the board, exact pin map, step-by-step hookup, a schematic sheet (PNG with an SVG source), a JSON netlist and every fix made to the original code.</p><a href="{R('WIRING_GUIDE.md')}">Read the safety & wiring guide →</a></div>
     <div class="card"><h3>Built for teaching</h3><p>Proficiency ladder mapped to real projects, concept index, ~54-hour course plan, parts list by stage and a six-session workshop guide.</p><a href="{R('OUTCOMES.md')}">See learning outcomes →</a></div>
   </div>
 </div></section>

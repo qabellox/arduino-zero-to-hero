@@ -26,6 +26,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+import rasterize_schematics
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
@@ -434,6 +436,27 @@ def check_project(rep, m, texts):
         s = line.strip()
         if s.startswith("'") and s.count("'") >= 2:
             rep.error("docs.fragment", f"{slug}: dangling quoted fragment in README: {s[:60]}")
+
+    # ---- the schematic must exist in a format that actually previews
+    svg_path = os.path.join(folder, "wiring.svg")
+    png_path = os.path.join(folder, "wiring.png")
+    if not os.path.isfile(svg_path):
+        rep.error("structure.artifacts", f"{slug}: no wiring.svg")
+    elif not os.path.isfile(png_path):
+        rep.error("structure.artifacts",
+                  f"{slug}: no wiring.png — an SVG alone does not preview in a README")
+    else:
+        want = rasterize_schematics.expected_png_size(svg_path)
+        actual = rasterize_schematics.png_size(png_path)
+        if actual is None:
+            rep.error("structure.artifacts", f"{slug}: wiring.png is not a valid PNG")
+        elif want and actual != want:
+            rep.error("structure.artifacts",
+                      f"{slug}: wiring.png is {actual[0]}x{actual[1]} but the sheet needs "
+                      f"{want[0]}x{want[1]} — run python tools/rasterize_schematics.py")
+    if "wiring.png" not in rd:
+        rep.warn("structure.artifacts",
+                 f"{slug}: README does not embed wiring.png, so the diagram will not render")
 
     # ---- the "Additional files in this folder" list must be true
     extra = re.search(r"## Additional files in this folder\n\n((?:- .*\n?)+)", rd)

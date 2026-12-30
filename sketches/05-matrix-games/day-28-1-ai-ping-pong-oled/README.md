@@ -36,9 +36,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `6` | Passive buzzer (+) | − to GND |
 | `On-board` | 8×12 LED matrix | Built-in 8×12 LED matrix (no external wiring) |
 
-![Wiring diagram for AI Ping Pong — 5-Level Game with OLED HUD](wiring.svg)
+![Wiring diagram for AI Ping Pong — 5-Level Game with OLED HUD](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

@@ -34,9 +34,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `10` | Servo 2 signal (Y-axis) | External 5 V; common GND |
 | `3` | Buzzer (+) | − to GND |
 
-![Wiring diagram for 2-Axis Joystick Pan-Tilt with Buzzer](wiring.svg)
+![Wiring diagram for 2-Axis Joystick Pan-Tilt with Buzzer](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

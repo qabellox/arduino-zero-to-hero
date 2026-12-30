@@ -32,9 +32,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `8` | Forward button | Other side to GND (INPUT_PULLUP) |
 | `9` | Reverse button | Other side to GND (INPUT_PULLUP) |
 
-![Wiring diagram for Two-Button DC Motor Speed & Direction](wiring.svg)
+![Wiring diagram for Two-Button DC Motor Speed & Direction](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

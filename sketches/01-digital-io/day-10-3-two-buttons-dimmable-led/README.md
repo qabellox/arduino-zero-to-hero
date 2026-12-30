@@ -31,9 +31,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `9` | Red LED (anode via 220 Ω) | PWM pin; cathode to GND |
 | `4` | Buzzer | Buzzer + to pin 4, − to GND |
 
-![Wiring diagram for Two-Button Dimmable LED with Buzzer Limits](wiring.svg)
+![Wiring diagram for Two-Button Dimmable LED with Buzzer Limits](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

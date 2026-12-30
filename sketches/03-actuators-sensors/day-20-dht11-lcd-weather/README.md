@@ -35,9 +35,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `11` | LCD D6 | D6 → pin 11 |
 | `12` | LCD D7 | D7 → pin 12; backlight LED+ via 220 Ω to 5 V, LED− → GND |
 
-![Wiring diagram for DHT11 Temperature & Humidity on 16×2 LCD](wiring.svg)
+![Wiring diagram for DHT11 Temperature & Humidity on 16×2 LCD](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 
