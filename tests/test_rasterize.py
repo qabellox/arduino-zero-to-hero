@@ -57,14 +57,29 @@ def test_every_project_has_a_matching_preview():
     assert stale == [], f"stale previews (dimensions differ from the sheet): {stale}"
 
 
-def test_every_project_embeds_its_preview(root, manifest):
-    """A PNG nobody links to is a file, not a preview."""
+def test_every_project_links_its_live_sheet(root, manifest):
+    """The README must offer the rendered page: an image can fail to preview, a URL
+    that GitHub Pages serves cannot."""
     offenders = []
     for entry in manifest:
         readme = os.path.join(root, entry["path"], "README.md")
-        if "wiring.png" not in open(readme, encoding="utf-8").read():
+        text = open(readme, encoding="utf-8").read()
+        if f"schematics.html#{entry['slug']}" not in text:
             offenders.append(entry["slug"])
-    assert offenders == [], f"READMEs not embedding wiring.png: {offenders}"
+    assert offenders == [], f"READMEs not linking their live sheet: {offenders}"
+
+
+def test_no_document_depends_on_an_external_image(root):
+    """Shields.io badges rendered as broken icons on networks that block them."""
+    import glob
+    import re
+    bad = []
+    for pattern in ("*.md", "sketches/**/*.md", "docs/*.html", "tools/*.md"):
+        for path in glob.glob(os.path.join(root, pattern), recursive=True):
+            text = open(path, encoding="utf-8").read()
+            for m in re.finditer(r"!\[[^\]]*\]\((https?://[^)]+)\)", text):
+                bad.append((os.path.relpath(path, root), m.group(1)))
+    assert bad == [], f"external images (they break on filtered networks): {bad}"
 
 
 def test_sheets_are_discovered_for_every_project(manifest):

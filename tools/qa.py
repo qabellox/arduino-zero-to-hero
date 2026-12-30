@@ -311,7 +311,7 @@ def check_project(rep, m, texts):
     if not rd.startswith(f"# {m['index']:02d}. {m['title']}"):
         rep.error("metadata.readme",
                   f"{slug}: README title line should be '# {m['index']:02d}. {m['title']}'")
-    for needle in ("![", "(wiring.svg)", "(wiring.json)"):
+    for needle in ("(wiring.svg)", "(wiring.png)", "(wiring.json)"):
         if needle not in rd:
             rep.error("metadata.readme", f"{slug}: README does not reference {needle}")
     for heading in ("## What it does", "## Hardware required", "## Pin map & wiring",
@@ -464,9 +464,9 @@ def check_project(rep, m, texts):
             rep.error("structure.artifacts",
                       f"{slug}: wiring.png is {actual[0]}x{actual[1]} but the sheet needs "
                       f"{want[0]}x{want[1]} — run python tools/rasterize_schematics.py")
-    if "wiring.png" not in rd:
-        rep.warn("structure.artifacts",
-                 f"{slug}: README does not embed wiring.png, so the diagram will not render")
+    if f"{GALLERY_URL}#{slug}" not in rd:
+        rep.error("structure.artifacts",
+                  f"{slug}: README does not link its own section of the schematic index")
 
     # ---- the "Additional files in this folder" list must be true
     extra = re.search(r"## Additional files in this folder\n\n((?:- .*\n?)+)", rd)
@@ -629,6 +629,19 @@ def collect_texts():
     return texts
 
 
+EXT_IMG_RE = re.compile(r"!\[[^\]]*\]\((https?://[^)]+)\)|<img[^>]+src=\"https?://")
+
+
+def check_no_external_images(rep, texts):
+    """A badge hosted elsewhere is a broken icon on any network that blocks it."""
+    for rel, txt in list(texts) + [("docs/index.html", open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+                                     if os.path.isfile(os.path.join(ROOT, "docs", "index.html")) else "")]:
+        for m in EXT_IMG_RE.finditer(txt):
+            rep.error("docs.images",
+                      f"{rel}: loads an image from {m.group(0)[:60]} — it renders as a "
+                      f"broken icon where that host is blocked; link the page instead")
+
+
 def check_line_claims(rep):
     """SHOWCASE.md quotes the size of specific sketches; keep every quote true."""
     path = os.path.join(ROOT, "SHOWCASE.md")
@@ -655,6 +668,7 @@ def check():
         check_project(rep, m, texts)
     check_credentials(rep, texts)
     check_line_claims(rep)
+    check_no_external_images(rep, texts)
     check_links(rep, texts)
     check_variants(rep)
     check_freshness(rep)
