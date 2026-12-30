@@ -44,9 +44,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
 3. Compile and upload, then open Serial Monitor.
 
-**Serial Monitor:** 9600 baud — interactive prompts and live readings. — enter a radius, read the computed area.
+**Serial Monitor:** 9600 baud — enter a radius, read the computed area.
 
-'The Area of Your Circle is ...' followed by a separator line.
+**Expected result:** 'The Area of Your Circle is ...' followed by a separator line.
 
 ## Polishing notes (changes from the original sketch)
 

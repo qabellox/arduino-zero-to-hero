@@ -13,7 +13,8 @@ An A-to-Z, project-driven Arduino curriculum rebuilt from **71 original student 
 | Metric | Value |
 |---|---|
 | Canonical polished sketches | **71** |
-| Wiring diagrams & netlists | **71 `wiring.svg` + 71 `wiring.json`** |
+| Schematic sheets & netlists | **71 `wiring.svg` (CAD-style, generated) + 71 `wiring.json`** |
+| Automated checks | **71 projects × 10 rule families** in `tools/qa.py` + 53 unit tests, run in CI |
 | Learning stages | **6** (difficulty 1 → 5) |
 | Target boards | Arduino UNO, Arduino UNO R4 WiFi, AI-Thinker ESP32-CAM |
 | Companion desktop visualizers | 2 Processing `.pde` radar plots |
@@ -34,8 +35,12 @@ The original folders contained a full **mirror copy** of the entire sketchbook, 
 | [PRESENTATION.md](PRESENTATION.md) | 10-minute university talk track, slide-by-slide script, live demo options and Q&A |
 | [SHOWCASE.md](SHOWCASE.md) | Five capstone systems with architecture diagrams, exact line counts and skills demonstrated |
 | [COMMUNITY_IMPACT.md](COMMUNITY_IMPACT.md) | Six-session workshop plan (~17 h), rough parts budget, facilitator safety checklist |
+| [REVIEW.md](REVIEW.md) | Engineering review: what was wrong, what was fixed, what stays open, and how each claim is now verified |
+| [QUICKSTART.md](QUICKSTART.md) | 15-minute path: install the IDE, pick a first sketch, upload, fix the usual problems |
 | [CITATION.cff](CITATION.cff) | Academic citation metadata ("Cite this repository" on GitHub) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | How to contribute and community standards |
+| [SECURITY.md](SECURITY.md) | Credential hygiene, hardware safety, private vulnerability reporting |
+| [tools/README.md](tools/README.md) | How the repository generates and verifies itself (pipeline + every check) |
 | [LICENSE](LICENSE) · [NOTICE.md](NOTICE.md) | MIT licence for original work + upstream attributions |
 
 ## Curriculum map
@@ -127,6 +132,7 @@ The original folders contained a full **mirror copy** of the entire sketchbook, 
 
 ## Start here
 
+0. In a hurry? [QUICKSTART.md](QUICKSTART.md) gets the first sketch running in 15 minutes.
 1. Read [OUTCOMES.md](OUTCOMES.md) for what this path teaches, then [ROADMAP.md](ROADMAP.md) for the recommended order, difficulty curve and concept ladder.
 2. Read [HARDWARE.md](HARDWARE.md) and [WIRING_GUIDE.md](WIRING_GUIDE.md) before your first circuit.
 3. Read [LIBRARIES.md](LIBRARIES.md) and install the libraries you need (none are vendored here).
@@ -140,7 +146,34 @@ The original folders contained a full **mirror copy** of the entire sketchbook, 
 
 ## Verification
 
-`python tools/qa.py` runs in GitHub Actions on every push: 71 canonical sketches present, balanced syntax, valid links, no committed credentials, no vendored libraries. Each project's README states its board, pin map and wiring for anyone building it.
+Everything in this repository is generated from a small set of sources and then
+checked automatically, so the documentation cannot silently drift from the code.
+
+```bash
+python -m pytest tests -q      # 52 unit + integration tests (generators, schematic geometry, QA rules)
+python tools/qa.py --strict    # 9 rule families over all 71 projects
+```
+
+What the suite proves on every push ([`qa.yml`](.github/workflows/qa.yml)):
+
+| Rule family | What it guarantees |
+|---|---|
+| structure | manifest schema, `folder == slug == sketch.ino`, all four files per project, every file a README promises exists |
+| syntax | balanced delimiters (comments/strings respected), `setup()`/`loop()` present, LF endings |
+| metadata | the generated `.ino` header, README title, difficulty badge and stage index agree with `manifest.json` |
+| netlist | `wiring.json` ⇄ README pin table ⇄ pins actually used in the sketch (resolved through `#define`s and library constructors) |
+| hardware | no `analogWrite()` on a pin without PWM, no unbounded `pulseIn()`, no unchecked `udp.read()` |
+| secrets | no credentials, no committed `secrets.h`, `secrets.example.h` required next to every WiFi sketch |
+| links | every relative Markdown and image link resolves |
+| freshness | README, ROADMAP, audit docs, stage indexes, site and all 71 schematics equal their generators' output |
+| hygiene | no vendored libraries, no build artefacts |
+
+Add `arduino-cli` compile verification with [`compile.yml`](.github/workflows/compile.yml)
+(scheduled and manual): it installs the AVR, Renesas and ESP32 cores plus the
+libraries from [LIBRARIES.md](LIBRARIES.md) and compiles every sketch for the board
+named in `manifest.json`.
+
+The pipeline itself is documented in [tools/README.md](tools/README.md).
 
 ## Attribution
 

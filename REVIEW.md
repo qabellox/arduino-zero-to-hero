@@ -1,0 +1,223 @@
+# Engineering review — `arduino-zero-to-hero`
+
+A code review of this repository as an **admissions portfolio artefact**: what was
+risky, what was wrong, what was missing, and what has been fixed. Written to be read
+by someone evaluating the engineering, not just the electronics.
+
+Reviewed at commit `56ebea9` (the state the repository was in before this pass);
+everything marked **Fixed** below is in the working tree, verified by the automated
+suite described at the end.
+
+---
+
+## 1. Correctness bugs that produced wrong behaviour on real hardware
+
+These are the ones that matter: each silently produced a result that looked plausible.
+
+### 1.1 `analogWrite()` on pins with no PWM timer — **Fixed**
+
+| Where | What was wrong |
+|---|---|
+| `sketches/02-analog-pwm-serial/day-9-7-ldr-rgb-nightlight` | RGB channels on A1/A2/A3 (analog-header pins, no timer) |
+| `sketches/06-iot-capstones/day-40-wifi-udp-rgb-clean` | one channel on a non-PWM pin |
+| `sketches/06-iot-capstones/day-43-r4-touch-rgb-hue` | one channel on a non-PWM pin |
+
+`analogWrite()` compiles on *every* pin. On a pin without a timer it degrades to
+`digitalWrite(pin, value > 127)`, so the code runs happily and the LED simply stops
+dimming. Anyone rebuilding the project sees a blink where the README promises a
+gradient — the worst kind of bug in a teaching repository, because it teaches the
+wrong thing.
+
+The fix moves the channels to **D3, D5, D6, D9, D10, D11** (the only PWM pins on both
+the classic UNO and the UNO R4 WiFi), updates `wiring.json`, the schematic and the
+README pin tables together, and — more importantly — `tools/qa.py` now **fails the
+build** when a documented `analogWrite()` targets a timer-less pin. The root cause was
+a wrong row in `WIRING_GUIDE.md` claiming "most digital pins" support PWM; that table
+now states the real list and explains the failure mode.
+
+### 1.2 `pulseIn()` with no timeout — **Fixed**
+
+`day-23-ir-remote-motor`, `day-35-oled-ultrasonic-rangefinder`,
+`hackathon-2-planetary-defense-radar`.
+
+The default timeout is one second. A missing echo (out of range, unplugged sensor,
+wrong pin) therefore froze the entire sketch — buttons dead, display frozen — once per
+loop iteration, forever. Each call now passes an explicit timeout (~30 ms, beyond the
+HC-SR04's range) and the sketch handles "no echo" as a distinct state instead of
+rendering `-0.00 cm`. QA rule `hardware.pulsein` enforces the timeout argument.
+
+### 1.3 Unbounded/negative UDP indexing — **Fixed**
+
+`day-38/39/40` treated `udp.read()`'s return value as a length without checking it:
+`-1` on an empty packet meant a write to a negative index, `parsePacket()` was assumed
+to succeed, and the buffer was printed without a NUL terminator. Now: `bytesRead <= 0`
+returns early, the buffer is terminated explicitly, and the packet length is passed
+alongside it.
+
+### 1.4 `WiFi.begin()` with no failure path — **Fixed**
+
+`day-38/39/40`, `esp32-cam-web-server`: an unreachable network hung `setup()` forever
+with no message. Each now uses a bounded `connectWiFi(timeoutMs = 20000)` that reports
+status and continues (or halts visibly) instead of blocking silently.
+
+### 1.5 `findHeight(p0)` ignored its argument — **Fixed**
+
+`day-37-barometric-altimeter`. The function re-read the sensor internally and computed
+`pow(pH / p0)` from a *fresh* sample while the caller had already taken one, so the
+"current altitude" and "smoothed altitude" on screen came from two different instants.
+Worse, the low-pass filter was initialised to `0`, so the averaged reading started at
+5 % of the true altitude and took about a minute to converge. The function now takes
+`(p, p0)`, returns `0` for an invalid reference instead of NaN, and the EMA is seeded
+with the first real sample.
+
+### 1.6 `analogWrite()` without `pinMode(pin, OUTPUT)` — **Fixed**
+
+`day-5-pwm-dimmable-led`, `day-30-dimmable-led-functions`. The core does set the mode
+implicitly, so nothing broke — but the sketches taught "I don't need `pinMode`". Worse,
+`day-5` originally called `pinMode(pinVal, OUTPUT)` on an uninitialised `float`
+(`pinVal` is a brightness, not a pin), which corrupted pin 0; removing that call left
+the PWM pin undeclared. Both sketches now declare the output in `setup()`, and
+`hardware.pinmode` warns if a future sketch forgets.
+
+### 1.7 Smaller correctness fixes — **Fixed**
+
+- `day-20-dht11-lcd-weather`: pin table off-by-one against the sketch.
+- `day-9-7`: the photoresistor divider read the wrong channel after the PWM move.
+- `variants/`, `visualizers/Visual_Radar.pde`: unchecked array/range access.
+- 18 project READMEs: `**Serial Monitor:**` line missing or stating the wrong baud rate.
+
+---
+
+## 2. Verifiability — the repository could not prove any of its own claims
+
+**This was the most valuable gap, and it is now Fixed.**
+
+Before this pass, `tools/qa.py` was ~150 lines of regex checks: balanced braces, links,
+no `libraries/` folder. It never looked at a pin. So every claim in the READMEs — 71
+projects, consistent pin maps, reproducible diagrams — was maintained by hand, and
+§1.1 is exactly what happens when that is true.
+
+The new suite is a rule engine over ten families (`python tools/qa.py --list`):
+
+| Family | What it now proves |
+|---|---|
+| `structure` | manifest schema, `folder == slug == sketch.ino`, all four files per project, every file a README promises exists |
+| `syntax` | balanced delimiters with comments/strings stripped first, `setup()`/`loop()`, LF endings, final newline |
+| `metadata` | generated `.ino` header, README title, difficulty badge, stage index agree with `manifest.json` |
+| `netlist` | `wiring.json` ⇄ README pin table ⇄ pins used in the sketch, resolved through `#define`s, `const` aliases, `A0`→100+n and library constructors (`Stepper`, `LiquidCrystal`, `DHT`, `NeoPixel`, `Servo`) |
+| `hardware` | PWM capability of `analogWrite()` targets, `pulseIn()` timeout, guarded `udp.read()`, `pinMode` before driving a pin |
+| `secrets` | no credential-like strings, no committed `secrets.h`, `secrets.example.h` required beside every WiFi sketch |
+| `links` | every relative Markdown and image link resolves |
+| `freshness` | README, ROADMAP, audit docs, stage indexes, the Pages site, all 71 schematics **and** the catalog↔`wiring.json` pin lists equal their generators |
+| `docs` | the seven-section README skeleton present and in order; no dangling fragments; every "N lines" claim in `SHOWCASE.md` matches the sketch |
+| `hygiene` | no vendored libraries, no build artefacts |
+
+Findings carry three severities: `error`, `warning`, and `note` (informational, never
+fails). `--strict` makes warnings fatal, and that is what CI runs.
+
+Three analyser behaviours are deliberate and tested, because each one produced noise
+that would have made the suite ignorable:
+
+- only known library constructors are sniffed for pins — otherwise
+  `Adafruit_SSD1306(128, 64, &Wire, -1)` reports pins 128/64/-1;
+- `A4`/`A5` count as satisfied when the sketch uses `Wire` — they are the I2C bus,
+  which no pin-level call ever names;
+- a pin passed into a helper function (`analogRead(pin)` inside `smoothRead(int pin)`)
+  is reported as a *note*, not an error: the analyser says what it cannot prove rather
+  than guessing.
+
+---
+
+## 3. Missing tests — **Fixed**
+
+There were none. There are now **53 tests** (`python -m pytest tests -q`), and they
+target the things that actually break:
+
+- `tests/test_schematic.py` — geometry invariants on the drawing engine: valid XML,
+  `<title>`/`<desc>`/`role="img"` for accessibility, determinism, every documented pin
+  drawn, **every coordinate inside the viewBox**, row spacing that leaves room for two
+  text lines, long labels clipped, classification of 14 real component strings, series
+  resistor detection, and that indexed parts (`Push button 1` vs `2`) are not merged.
+- `tests/test_generated_artifacts.py` — every committed artefact equals its generator's
+  output, and a regression guard that the audit numbers in `REPLICATION_AUDIT.md` are
+  never regenerated as zeros (a real failure that happened during development).
+- `tests/test_qa_rules.py` — the analyser itself: comment/string stripping preserves
+  offsets, `#define` chain resolution, constructor pin tracing, dynamic-pin detection,
+  board families, pin-string parsing, the PWM pin sets, plus an integration test that
+  the whole repository passes its own QA.
+- `tests/test_generators.py` — the document helpers, including the parts-line cleanup
+  that stopped each README from repeating its own board name.
+
+CI (`.github/workflows/qa.yml`) runs the tests, `qa.py --strict`, and all four
+generators in `--check` mode on every push and PR.
+
+---
+
+## 4. Reproducibility and developer experience — **Fixed**
+
+### 4.1 The documentation depended on a machine that no longer exists
+
+`tools/build_docs.py` read the **original sketchbook** (`D:\Esp32\Arduino`) through an
+`ARDUINO_SOURCE` environment variable. Run without it, it silently rewrote
+`LIBRARIES.md` and `REPLICATION_AUDIT.md` with **zeros** — a documented, reproducible way
+to destroy the audit. (I did exactly that while reviewing, then reverted.)
+
+Fixed by freezing the facts in `tools/data/source_inventory.json` and generating from
+that. `--capture` re-reads the source when it *is* available. A test now asserts the
+audit still says `2,717 files` and never `0`.
+
+### 4.2 No `--check` anywhere
+
+Every generator (`build_docs.py`, `build_stage_indexes.py`, `build_site.py`,
+`render_schematics.py`) now exposes `render()` + `main(--check)` and prints an
+"OUT OF DATE" list with exit code 1. CI fails if a committed README, index, page or
+schematic differs from what the generator produces.
+
+### 4.3 Diagrams were text, not drawings — **Fixed**
+
+The 71 "wiring diagrams" were ASCII-art-ish tables inside SVG boxes. There is now a
+real schematic engine (`tools/schematic.py`, ~900 lines, zero dependencies): nets are
+grouped by component family, each part gets a recognisable symbol (LED with polarity,
+resistor with value, button, potentiometer, buzzer, servo, HC-SR04, LCD, OLED, IC,
+driver, matrix, and a generic pad for the rest), rails are drawn as buses, and each
+sheet carries a title block with project, board, difficulty, revision and net count.
+Output is deterministic, width 1040 px, and validated by the geometry tests in §3.
+
+### 4.4 Onboarding
+
+New: **[QUICKSTART.md](QUICKSTART.md)** (install → pick a sketch → upload → a table of
+the nine failures people actually hit), **[tools/README.md](tools/README.md)** (the data
+flow, what needs the original sketchbook and what does not, every rule explained),
+**[SECURITY.md](SECURITY.md)** (credential hygiene, private reporting, hardware-safety
+rules), issue/PR templates that ask for the hardware claim, `.editorconfig`,
+`requirements-dev.txt`, and a `CONTRIBUTING.md` that explains the five places a pin
+lives.
+
+---
+
+## 5. What is still open (and why that is stated, not hidden)
+
+| Item | Status |
+|---|---|
+| **Compile verification in CI** | `.github/workflows/compile.yml` compiles every sketch for the board in `manifest.json` using the AVR, Renesas-UNO and ESP32 cores. It is scheduled/manual, not yet a required check — the first green run needs network access to the board indexes, so it has not been observed passing here. Treat the "compiles" claim as *unverified by CI* until that run is green. |
+| **Hardware verification** | No sketch has been re-flashed on a physical board during this pass. Every README states its board and the observability route (Serial output, LED behaviour); none claims a physical test that did not happen. |
+| **Original sketchbook** | `tools/build_repo.py` still needs `ARDUINO_SOURCE` to regenerate the `.ino` files. Everything else works from committed data. |
+| **`day-28-1-ai-ping-pong-oled`** (615 lines) | Reviewed line by line, no defects found; left alone deliberately rather than churned. |
+| **Schematic fidelity** | The sheets are CAD-style *connection* diagrams, not EDA netlists. They do not replace a breadboard photo for a first-time builder; the README pin table remains the authoritative wiring source. |
+
+---
+
+## 6. How to verify this review
+
+```bash
+python -m pytest tests -q            # 53 tests
+python tools/qa.py --strict          # 10 rule families over 71 projects
+python tools/render_schematics.py --check
+python tools/build_docs.py --check
+python tools/build_stage_indexes.py --check
+python tools/build_site.py --check
+```
+
+All six commands pass on the current tree. Each one fails loudly when the property it
+checks is violated — that is the difference between this pass and the previous state,
+where "it looks right" was the only available evidence.

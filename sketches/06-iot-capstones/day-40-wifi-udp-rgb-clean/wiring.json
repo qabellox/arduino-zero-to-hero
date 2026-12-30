@@ -14,23 +14,23 @@
   ],
   "pins": [
     {
-      "pin": "8",
+      "pin": "9",
       "component": "RGB red anode (via 220 Ω)",
       "connection": "Common cathode to GND"
     },
     {
-      "pin": "9",
+      "pin": "10",
       "component": "RGB green anode (via 220 Ω)",
       "connection": "Common cathode to GND"
     },
     {
-      "pin": "10",
+      "pin": "11",
       "component": "RGB blue anode (via 220 Ω)",
       "connection": "Common cathode to GND"
     }
   ],
   "wiring_steps": [
-    "RGB LED common cathode → GND; red anode via 220 Ω → pin 8, green → 9, blue → 10.",
+    "RGB LED common cathode → GND; red anode via 220 Ω → pin 9, green → 10, blue → 11.",
     "Copy `secrets.example.h` → `secrets.h`, fill in credentials, upload, and read the IP at 9600 baud.",
     "Send UDP `255,128,0` on port 12345; malformed packets are ignored."
   ],

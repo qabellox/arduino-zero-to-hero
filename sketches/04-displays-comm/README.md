@@ -10,7 +10,7 @@
 **Prerequisites:** Stages 1–3; read [WIRING_GUIDE.md](../../WIRING_GUIDE.md) for I2C and common ground.
 **Milestone build:** Sweeping radar + Processing plot (`day-23-radar-processing`) and altimeter (`day-37-barometric-altimeter`)
 
-Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (wiring diagram), `wiring.json` (netlist) and the polished `.ino` code.
+Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic), `wiring.json` (netlist) and the polished `.ino` code.
 
 ## Projects in this stage (9)
 

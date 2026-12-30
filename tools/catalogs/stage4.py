@@ -130,7 +130,10 @@ ENTRIES = [
                 "Trig → pin 3, Echo → pin 4, button between pin 12 and GND.",
                 "Press the button to toggle between 'READY TO MEASURE' and live cm/inch readings."],
         serial_usage=S9600 + " — prints 'Measuring STARTED' / 'Measuring STOPPED'.",
-        polish_notes=["Added comments explaining `measuring` as a toggle flag updated on the falling button edge (`LOW && oldVal == HIGH`)."],
+        polish_notes=["Added comments explaining `measuring` as a toggle flag updated on the falling button edge (`LOW && oldVal == HIGH`).",
+                      "Gave `pulseIn()` a 30 ms timeout (`ECHO_TIMEOUT_US`) instead of the 1 s default, and made a missing echo render as “Out of range” rather than `-0.00 cm`.",
+                      "Checked `oled.begin()`: a missing panel now prints the reason and blinks the on-board LED instead of silently drawing into a buffer that is never displayed.",
+                      "Replaced the unconditional 10 Hz `clearDisplay()`/`display()` cycle with a state struct plus a change check, so the OLED is only repainted when the screen content actually changes."],
     ),
     dict(
         slug="day-36-bmp085-oled-weather", orig="Day_36_Air_Pressure_Sensor/Day_36_Air_Pressure_Sensor.ino",
@@ -165,6 +168,9 @@ ENTRIES = [
         serial_usage=S9600 + " initialised (no required input).",
         expected_result="First screen prompts 'Place on Base, press button'; after calibration it shows live altitude changes as you go up or down.",
         polish_notes=["Documented the barometric formula `h = (T0/L)·(1 − (P/P0)^(R·L/(M·g)))` and the `0.95·Height + 0.05·HeightNow` low-pass filter that suppresses pressure jitter.",
-                      "Added comments on the Pa→hPa conversion (÷100) and metres→feet conversion (×3.28084)."],
+                      "Added comments on the Pa→hPa conversion (÷100) and metres→feet conversion (×3.28084).",
+                      "`findHeight()` no longer re-reads the sensor internally and ignore its own `p0` argument: it now takes the current pressure and the base pressure and returns 0 for an invalid reference instead of NaN.",
+                      "Seeded the exponential moving average with the first real reading — starting from 0 made the averaged altitude begin at 5 % of the truth and take about a minute to converge.",
+                      "Checked `BP.begin()` and `oled.begin()`; a missing sensor now prints the reason and flashes the on-board LED instead of showing a blank screen."],
     ),
 ]

@@ -9,7 +9,7 @@
   Libraries       : WiFiS3 (built-in on R4 WiFi)
   ----------------------------------------------------------------------------
   A cleaner `r,g,b` UDP parser on pins 8/9/10 that trims whitespace, validates comma positions, clamps channel values and replies with the applied colour.
-  Pin map         : 8: RGB red anode (via 220 Ω) | 9: RGB green anode (via 220 Ω) | 10: RGB blue anode (via 220 Ω)
+  Pin map         : 9: RGB red anode (via 220 Ω) | 10: RGB green anode (via 220 Ω) | 11: RGB blue anode (via 220 Ω)
   Full wiring guide and theory: see README.md in this folder.
   ============================================================================
 */
@@ -21,14 +21,34 @@ char myPacket[255];
 int dataLen;
 String color;
 String response;
-int redPin = 8;
-int greenPin = 9;
-int bluePin = 10;
+// 9, 10 and 11 are the UNO R4 WiFi's officially supported PWM pins (D3, D5, D6,
+// D9, D10, D11) — pin 8 has no PWM timer, so the red channel could only blink.
+int redPin = 9;
+int greenPin = 10;
+int bluePin = 11;
 int R;
 int G;
 int B;
 int firstComma;
 int secondComma;
+// Wait for the network, but never forever: a typo in secrets.h must not hang the board.
+bool connectWiFi(unsigned long timeoutMs = 20000) {
+  unsigned long start = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - start < timeoutMs) {
+    delay(250);
+    Serial.print(".");
+  }
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println();
+    Serial.println("WiFi connect TIMEOUT - check SSID/PASS in secrets.h and use a 2.4 GHz network.");
+    return false;
+  }
+  Serial.println();
+  Serial.println("Connected to WiFi");
+  Serial.println(WiFi.localIP());
+  return true;
+}
+
 // ---------- setup(): runs once at power-on / reset ----------
 void setup() {
   Serial.begin(9600);
@@ -38,12 +58,7 @@ void setup() {
   Serial.print("Connecting to ");
   Serial.println(SSID);
   WiFi.begin(SSID, PASS);
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(100);
-    Serial.print(".");
-  }
-  Serial.println("\nConnected to WiFi");
-  Serial.println(WiFi.localIP());
+  connectWiFi();
   udp.begin(PORT);
   Serial.print("UDP Server started on port ");
   Serial.print(PORT);
@@ -57,7 +72,12 @@ void loop() {
     dataLen = udp.available();
     Serial.println(dataLen);
     int bytesRead = udp.read(myPacket, min(dataLen, 254));
-    myPacket[bytesRead] = 0;
+    if (bytesRead <= 0) {
+      // read() returns -1 when the datagram is gone; never index with a negative length.
+      Serial.println("UDP: empty packet ignored");
+      return;
+    }
+    myPacket[bytesRead] = 0;   // always NUL-terminate before treating it as a C string
     color = String(myPacket);
     color.trim();
     Serial.println("Received color: " + color);

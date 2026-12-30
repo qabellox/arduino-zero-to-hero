@@ -14,7 +14,7 @@ game loop, paddle collision, score & lives, tone() sound effects, frame buffer
 ## Hardware required
 
 - Arduino UNO R4 WiFi
-- Arduino UNO R4 WiFi, 2 push buttons, passive buzzer
+- 2 push buttons, passive buzzer
 
 ## Libraries
 

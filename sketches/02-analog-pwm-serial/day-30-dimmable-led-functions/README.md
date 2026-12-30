@@ -47,11 +47,11 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
 3. Compile and upload, then open Serial Monitor.
 
-**Serial Monitor:** 9600 baud — interactive prompts and live readings. — prints the raw potentiometer reading.
+**Serial Monitor:** 9600 baud — prints the raw potentiometer reading.
 
 
 
 ## Polishing notes (changes from the original sketch)
 
 - Added comments describing each function's input, output and responsibility as the first modular-code example.
-
+- Declared `pinMode(redPin, OUTPUT)` in `setup()`: the refactor had moved every pin-mode call out of the sketch, so the PWM pin was never configured.

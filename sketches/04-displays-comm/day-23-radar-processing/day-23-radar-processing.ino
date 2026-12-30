@@ -26,6 +26,11 @@ const int ledPin = 8;
 // Distance Threshold (in cm) - Adjust as needed
 const int dangerDistance = 20;
 
+// pulseIn() gives up after this long. 25 ms is ~4.3 m of round-trip sound, i.e.
+// further than the HC-SR04 can hear, so a missing echo costs 25 ms instead of
+// the 1 s default — which used to stall the sweep and the serial stream.
+const unsigned long ECHO_TIMEOUT_US = 25000;
+
 // Servo & Sensor Variables
 Servo myServo;
 long duration;
@@ -45,54 +50,47 @@ void setup() {
 void loop() {
   // Sweep from 15° to 165°
   for (int i = 15; i <= 165; i++) {
-    myServo.write(i);
-    delay(30);
-    distance = calculateDistance();
-
-    // If object is too close, activate alarm
-    if (distance < dangerDistance) {
-      digitalWrite(ledPin, HIGH);  // LED ON
-      tone(buzzerPin, 1000);       // Buzzer beeps (1kHz)
-    } else {
-      digitalWrite(ledPin, LOW);   // LED OFF
-      noTone(buzzerPin);           // Buzzer OFF
-    }
-
-    Serial.print(i);
-    Serial.print(",");
-    Serial.print(distance);
-    Serial.print(".");
+    stepTo(i);
   }
 
   // Sweep back from 165° to 15°
   for (int i = 165 ; i > 15; i--) {
-    myServo.write(i);
-    delay(30);
-    distance = calculateDistance();
-
-    if (distance < dangerDistance) {
-      digitalWrite(ledPin, HIGH);
-      tone(buzzerPin, 1000);
-    } else {
-      digitalWrite(ledPin, LOW);
-      noTone(buzzerPin);
-    }
-
-    Serial.print(i);
-    Serial.print(",");
-    Serial.print(distance);
-    Serial.print(".");
+    stepTo(i);
   }
 }
 
-// Calculate distance from ultrasonic sensor
+// Point the servo, take one reading, drive the alarm and emit one CSV record.
+void stepTo(int angle) {
+  myServo.write(angle);
+  delay(30);                       // let the servo physically arrive
+  distance = calculateDistance();
+
+  // -1 means "no echo": nothing in range, so never sound the alarm for it.
+  if (distance >= 0 && distance < dangerDistance) {
+    digitalWrite(ledPin, HIGH);    // LED ON
+    tone(buzzerPin, 1000);         // Buzzer beeps (1 kHz)
+  } else {
+    digitalWrite(ledPin, LOW);     // LED OFF
+    noTone(buzzerPin);             // Buzzer OFF
+  }
+
+  Serial.print(angle);
+  Serial.print(",");
+  Serial.print(distance);          // -1 = no echo / out of range
+  Serial.print(".");
+}
+
+// Calculate distance from ultrasonic sensor (cm). Returns -1 when nothing echoes.
 int calculateDistance() {
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
-  duration = pulseIn(echoPin, HIGH);
+  duration = pulseIn(echoPin, HIGH, ECHO_TIMEOUT_US);  // bounded wait
+  if (duration == 0) {                                // timed out: no obstacle echo
+    return -1;
+  }
   distance = duration * 0.034 / 2;
   return distance;
 }

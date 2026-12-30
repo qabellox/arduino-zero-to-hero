@@ -1,0 +1,74 @@
+{
+  "_provenance": {
+    "what": "Frozen snapshot of the one-off audit of the original Arduino sketchbook (the folder this portfolio was rebuilt from). The sketchbook itself is not part of this repository, so these numbers cannot be recomputed in CI.",
+    "captured_by": "tools/build_docs.py --capture (on the machine that held D:\\Esp32\\Arduino)",
+    "recorded_in": [
+      "REPLICATION_AUDIT.md",
+      "LIBRARIES.md",
+      "README.md"
+    ],
+    "recompute": "Run `ARDUINO_SOURCE=/path/to/Arduino python tools/build_docs.py --capture` to refresh this file from a real sketchbook; `python tools/build_docs.py --check` then proves every derived document is still in sync."
+  },
+  "source": {
+    "canonical": "D:\\Esp32\\Arduino",
+    "mirror": "D:\\flash memory\\Arduino",
+    "files": 2717,
+    "mirror_files": 2717,
+    "path_only_differences": 0,
+    "size_differences": 0,
+    "hash_differences": 0
+  },
+  "duplicates": {
+    "unique_hashes": 2512,
+    "clusters": 135,
+    "redundant_files": 205,
+    "redundant_bytes": 2278102
+  },
+  "libraries": {
+    "folders": 23,
+    "files": 2505,
+    "bytes": 49091085,
+    "examples": 141,
+    "names": [
+      "Adafruit_BMP085_Library",
+      "Adafruit_BMP085_Unified",
+      "Adafruit_BusIO",
+      "Adafruit_DMA_neopixel_library",
+      "Adafruit_GFX_Library",
+      "Adafruit_NeoPixel",
+      "Adafruit_SH110X",
+      "Adafruit_SSD1306",
+      "Adafruit_SSD1306_EMULATOR",
+      "Adafruit_SSD1306_Wemos_Mini_OLED",
+      "Adafruit_Unified_Sensor",
+      "ArduinoGraphics-1.1.4",
+      "DHT_sensor_library",
+      "DHT_sensor_library-1.4.6",
+      "ESP8266_and_ESP32_OLED_driver_for_SSD1306_displays",
+      "IRremote",
+      "IRremoteESP8266-2.8.6",
+      "NuSock",
+      "OLED_Display_SSD1306",
+      "R4HttpClient",
+      "RS_ThingSpeak",
+      "SSD1306wire",
+      "Toggle_Switch_My_Version"
+    ]
+  },
+  "nested_replica": {
+    "files": 129,
+    "approx_bytes": 1900000,
+    "lessons": 10
+  },
+  "ino": {
+    "total": 222,
+    "canonical": 71,
+    "library_examples": 141,
+    "nested_replica": 10
+  },
+  "secrets": {
+    "files_sanitised": 4,
+    "shadow_headers": 3,
+    "hardcoded_esp32_credentials": 1
+  }
+}

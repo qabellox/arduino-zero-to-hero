@@ -20,18 +20,16 @@ float potVal;
 
 // ---------- setup(): runs once at power-on / reset ----------
 void setup() {
-  // put your setup code here, to run once:
-Serial.begin(9600);
-pinMode (potPin,INPUT );
-
+  Serial.begin(9600);
+  pinMode(potPin, INPUT);
+  pinMode(redPin, OUTPUT);          // the PWM pin is an output even before the first analogWrite
 }
 
 // ---------- loop(): runs forever ----------
 void loop() {
-  // put your main code here, to run repeatedly:
- potVal= analogRead(potPin);
- pinVal= (255./1023.)*potVal;
- analogWrite(redPin,pinVal);
- Serial.println(pinVal);
- delay(1000);
+  potVal = analogRead(potPin);            // 0 .. 1023
+  pinVal = (255. / 1023.) * potVal;       // 0 .. 255, the range analogWrite() accepts
+  analogWrite(redPin, pinVal);
+  Serial.println(pinVal);
+  delay(1000);                            // one reading per second keeps the monitor readable
 }

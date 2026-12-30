@@ -1,8 +1,15 @@
-"""Write a README.md index inside each stage folder so every directory explains itself."""
-import os, json
+"""Write a README.md index inside each stage folder so every directory explains itself.
+
+``render()`` returns the six documents without touching the disk, which is what
+``tools/qa.py`` uses to prove the committed indexes still match the manifest.
+"""
+import os
+import sys
+import json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 manifest = json.load(open(os.path.join(ROOT, "manifest.json"), encoding="utf-8"))
+
 STAGES = [
     ("01-digital-io", "Stage 1 — Digital I/O & Decisions", "1–2", "~4 h",
      "Buttons, LEDs, pull-up/pull-down resistors, edge detection, switch debounce",
@@ -30,12 +37,14 @@ STAGES = [
      "ESP32-CAM web streamer (`esp32-cam-web-server`) and Asteroid Impact Simulator (`hackathon-asteroid-impact-sim`)"),
 ]
 
-for sid, title, diff, hours, topics, prereq, milestone in STAGES:
-    items = [m for m in manifest if m["stage"] == sid]
+
+def build_doc(sid, title, diff, hours, topics, prereq, milestone, items):
     rows = "\n".join(
-        f"| {m['index']:02d} | [{m['title']}]({m['slug']}/README.md) | [{m['slug']}/{m['slug']}.ino]({m['slug']}/{m['slug']}.ino) | {m['day']} | {m['board']} | {m['difficulty']}/5 |"
+        f"| {m['index']:02d} | [{m['title']}]({m['slug']}/README.md) | "
+        f"[{m['slug']}/{m['slug']}.ino]({m['slug']}/{m['slug']}.ino) | "
+        f"{m['day']} | {m['board']} | {m['difficulty']}/5 |"
         for m in items)
-    doc = f"""# {title}
+    return f"""# {title}
 
 > Part of [Arduino Zero to Hero](../../README.md) · Difficulty **{diff}** · Estimated **{hours}**
 > Full course order and concept ladder: [ROADMAP.md](../../ROADMAP.md)
@@ -47,7 +56,7 @@ for sid, title, diff, hours, topics, prereq, milestone in STAGES:
 **Prerequisites:** {prereq}
 **Milestone build:** {milestone}
 
-Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (wiring diagram), `wiring.json` (netlist) and the polished `.ino` code.
+Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic), `wiring.json` (netlist) and the polished `.ino` code.
 
 ## Projects in this stage ({len(items)})
 
@@ -61,6 +70,40 @@ Every project folder below contains a `README.md` with the exact pin map, step-b
 - Install libraries via **Tools → Manage Libraries…** (list in [LIBRARIES.md](../../LIBRARIES.md)); no third-party libraries are vendored.
 - Never commit `secrets.h`; use `secrets.example.h` where present.
 """
-    with open(os.path.join(ROOT, "sketches", sid, "README.md"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(doc)
-print("Wrote 6 stage index READMEs")
+
+
+def render():
+    """Return {"sketches/<stage>/README.md": content} for every stage."""
+    docs = {}
+    for sid, title, diff, hours, topics, prereq, milestone in STAGES:
+        items = [m for m in manifest if m["stage"] == sid]
+        docs[f"sketches/{sid}/README.md"] = build_doc(
+            sid, title, diff, hours, topics, prereq, milestone, items)
+    return docs
+
+
+def main(argv=None):
+    check = bool(argv and "--check" in argv)
+    stale = []
+    for rel, content in render().items():
+        path = os.path.join(ROOT, rel)
+        current = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+        if check:
+            if current != content:
+                stale.append(rel)
+            continue
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(content)
+    if check:
+        if stale:
+            print("STAGE INDEXES OUT OF DATE:", *stale, sep="\n - ")
+            print("Run: python tools/build_stage_indexes.py")
+            return 1
+        print(f"stage indexes OK: {len(render())} files match the manifest")
+        return 0
+    print(f"Wrote {len(render())} stage index READMEs")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -58,4 +58,6 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 ## Polishing notes (changes from the original sketch)
 
 - Added comments explaining `measuring` as a toggle flag updated on the falling button edge (`LOW && oldVal == HIGH`).
-
+- Gave `pulseIn()` a 30 ms timeout (`ECHO_TIMEOUT_US`) instead of the 1 s default, and made a missing echo render as “Out of range” rather than `-0.00 cm`.
+- Checked `oled.begin()`: a missing panel now prints the reason and blinks the on-board LED instead of silently drawing into a buffer that is never displayed.
+- Replaced the unconditional 10 Hz `clearDisplay()`/`display()` cycle with a state struct plus a change check, so the OLED is only repainted when the screen content actually changes.

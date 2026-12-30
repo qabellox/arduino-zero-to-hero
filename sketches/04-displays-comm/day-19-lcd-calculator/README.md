@@ -54,7 +54,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **Serial Monitor:** 9600 baud — interactive: number, number, operator. Set line ending to 'Newline' or press Send.
 
-LCD shows 'Answer is <value>', 'Error: Div by 0', or 'Invalid operator'.
+**Expected result:** LCD shows 'Answer is <value>', 'Error: Div by 0', or 'Invalid operator'.
 
 ## Polishing notes (changes from the original sketch)
 

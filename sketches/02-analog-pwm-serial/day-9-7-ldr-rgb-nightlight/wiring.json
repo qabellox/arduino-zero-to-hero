@@ -14,9 +14,9 @@
       "connection": "5 V → LDR → A0 → 10 kΩ → GND"
     },
     {
-      "pin": "8",
+      "pin": "11",
       "component": "RGB red anode (via 220 Ω)",
-      "connection": "Common cathode to GND"
+      "connection": "Common cathode to GND; pin 11 is PWM-capable"
     },
     {
       "pin": "9",

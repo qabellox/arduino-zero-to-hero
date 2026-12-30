@@ -1,0 +1,58 @@
+name: Bug report (code, docs or diagram)
+description: A sketch does not build, a pin map is wrong, or a schematic does not match the README.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Precise reports make this portfolio better.
+        For **credentials or hardware-safety problems**, please use a private security advisory instead (see SECURITY.md).
+  - type: input
+    id: project
+    attributes:
+      label: Project path
+      description: The folder, e.g. `sketches/02-analog-pwm-serial/day-9-7-ldr-rgb-nightlight`
+      placeholder: sketches/…
+    validations:
+      required: true
+  - type: dropdown
+    id: board
+    attributes:
+      label: Board
+      options:
+        - Arduino UNO (or compatible)
+        - Arduino UNO R4 WiFi
+        - AI-Thinker ESP32-CAM
+        - Other (describe below)
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened
+      description: Paste the full compiler error or Serial Monitor output, and add a photo of the wiring if the sketch uploads but behaves oddly.
+    validations:
+      required: true
+  - type: dropdown
+    id: verified
+    attributes:
+      label: How far did you get?
+      options:
+        - Fails to compile
+        - Compiles but the upload fails
+        - Uploads but the hardware does not behave as documented
+        - Documentation / diagram is wrong (no hardware involved)
+    validations:
+      required: true
+  - type: input
+    id: ide
+    attributes:
+      label: IDE / toolchain version
+      placeholder: Arduino IDE 2.3.2, arduino-cli 1.0.4, …

@@ -56,7 +56,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **Serial Monitor:** 9600 baud — prints size, velocity, energy, intensity % and Land/Ocean mode.
 
-OLED shows 'Minor Impact', '⚠️ Significant' or '🌋 Catastrophic!'; the 16-LED strip ramps green→red and the buzzer switches between 600/900 Hz (land) and 1000/1500 Hz (ocean).
+**Expected result:** OLED shows 'Minor Impact', '⚠️ Significant' or '🌋 Catastrophic!'; the 16-LED strip ramps green→red and the buzzer switches between 600/900 Hz (land) and 1000/1500 Hz (ocean).
 
 ## Polishing notes (changes from the original sketch)
 

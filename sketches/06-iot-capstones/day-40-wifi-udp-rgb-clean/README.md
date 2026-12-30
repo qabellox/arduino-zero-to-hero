@@ -5,7 +5,7 @@
 
 ## What it does
 
-A cleaner `r,g,b` UDP parser on pins 8/9/10 that trims whitespace, validates comma positions, clamps channel values and replies with the applied colour.
+A cleaner `r,g,b` UDP parser on the PWM pins 9/10/11 that trims whitespace, validates comma positions, clamps channel values and replies with the applied colour.
 
 ## What you learn
 
@@ -14,7 +14,7 @@ WiFiS3, WiFiUDP, String parsing, indexOf / substring, input validation
 ## Hardware required
 
 - Arduino UNO R4 WiFi
-- Arduino UNO R4 WiFi, common-cathode RGB LED, 3 × 220 Ω resistors
+- Common-cathode RGB LED, 3 × 220 Ω resistors
 
 ## Libraries
 
@@ -27,9 +27,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 | Board pin | Component / signal | Connect to |
 |---|---|---|
-| `8` | RGB red anode (via 220 Ω) | Common cathode to GND |
-| `9` | RGB green anode (via 220 Ω) | Common cathode to GND |
-| `10` | RGB blue anode (via 220 Ω) | Common cathode to GND |
+| `9` | RGB red anode (via 220 Ω) | Common cathode to GND |
+| `10` | RGB green anode (via 220 Ω) | Common cathode to GND |
+| `11` | RGB blue anode (via 220 Ω) | Common cathode to GND |
 
 ![Wiring diagram for WiFi UDP RGB LED — Cleaned-Up Revision](wiring.svg)
 
@@ -37,7 +37,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 ### Step-by-step hookup
 
-1. RGB LED common cathode → GND; red anode via 220 Ω → pin 8, green → 9, blue → 10.
+1. RGB LED common cathode → GND; red anode via 220 Ω → pin 9, green → 10, blue → 11.
 2. Copy `secrets.example.h` → `secrets.h`, fill in credentials, upload, and read the IP at 9600 baud.
 3. Send UDP `255,128,0` on port 12345; malformed packets are ignored.
 
@@ -52,7 +52,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **Serial Monitor:** 9600 baud — prints connection info, packet length, payload and applied colour.
 
-Send a UDP packet to the printed IP on port **12345** from any UDP client (e.g. `nc -u <IP> 12345` or a Python socket). The board replies to the sender. A valid packet replies `RGB: R,G,B`.
+**Expected result:** Send a UDP packet to the printed IP on port **12345** from any UDP client (e.g. `nc -u <IP> 12345` or a Python socket). The board replies to the sender. A valid packet replies `RGB: R,G,B`.
 
 ## Polishing notes (changes from the original sketch)
 

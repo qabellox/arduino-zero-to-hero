@@ -17,14 +17,14 @@ Prepared for a university project review. Everything cited here exists in this r
 | 5 | 4:30–5:45 | [SHOWCASE.md](SHOWCASE.md) #1 & #2 | "Radar project: HC-SR04 + servo sweep → `angle,distance.` → Processing plot. Altimeter: BMP085 + barometric formula + 95%/5% smoothing filter on an OLED." |
 | 6 | 5:45–7:00 | [SHOWCASE.md](SHOWCASE.md) #3 | "The largest build is 615 lines of AI Ping Pong on the UNO R4 WiFi: finite state machine, `millis()` debouncing, 5 AI levels, power-up effects, OLED HUD with graceful fallback if the display isn't attached." |
 | 7 | 7:00–8:15 | [SHOWCASE.md](SHOWCASE.md) #4 & #5 + [COMMUNITY_IMPACT.md](COMMUNITY_IMPACT.md) | "Asteroid Impact Simulator and an ESP32-CAM MJPEG streamer. I also found three real `secrets.h` files and hardcoded WiFi credentials, replaced them with `secrets.example.h` and git-ignored `secrets.h`, and wrote a six-session, ~17-hour workshop plan with a parts budget and safety checklist so this can be taught in community workshops." |
-| 8 | 8:15–10:00 | [tools/qa.py](tools/qa.py) + GitHub Actions badge | "CI checks all 71 sketches on every push: syntax balance, link validity, no credentials, no vendored libraries. Honest boundary: static verification only — no physical hardware test claimed in CI." |
+| 8 | 8:15–10:00 | [tools/qa.py](tools/qa.py) + GitHub Actions badge | "CI verifies all 71 projects on every push across ten rule families — structure, syntax, metadata, netlists, hardware rules, secrets, links, freshness, docs and hygiene — plus 53 unit tests. The netlist rules trace pins through `#define`s and library constructors, so a README pin table that disagrees with the sketch fails the build. Honest boundary: static verification only — no physical hardware test is claimed in CI." |
 
 ## Live demo options (pick 1–2, test on your own machine first)
 
 1. **Zero-hardware demo:** open the [Pages site](https://qabellox.github.io/arduino-zero-to-hero/), filter the 71 projects by `OLED` or `UDP`, and open a README to show the pin table.
 2. **Serial protocol demo:** upload `day-23-radar-processing` (HC-SR04 + servo), close Serial Monitor, run `visualizers/Radar_Processing_Visual.pde` in Processing with the right COM port — show live blips on the green sweep.
 3. **Code-quality demo:** side-by-side the original `Day_11_Servos/Day_11_Servos.ino` (`co#include <Servo.h>`, stray `;`) with `sketches/03-actuators-sensors/day-11-servo-from-serial/day-11-servo-from-serial.ino`.
-4. **Audit demo:** run `python tools/qa.py` live and show the passing output.
+4. **Audit demo:** run `python tools/qa.py --strict` and `python -m pytest tests -q` live and show both passing.
 
 ## Anticipated questions — direct answers
 
@@ -39,7 +39,7 @@ Prepared for a university project review. Everything cited here exists in this r
 
 ## Pre-presentation checklist
 
-- [ ] Clone or open the repo locally; run `python tools/qa.py` and confirm `QA PASSED`.
+- [ ] Clone or open the repo locally; run `python tools/qa.py --strict` and `python -m pytest tests -q`, and confirm both pass.
 - [ ] Install only the libraries you will demo (see [LIBRARIES.md](LIBRARIES.md)).
 - [ ] Test the chosen live demo on the actual board and confirm COM port, baud rate and external power.
 - [ ] Copy `secrets.example.h` → `secrets.h` locally for any WiFi demo; never display real credentials on screen.

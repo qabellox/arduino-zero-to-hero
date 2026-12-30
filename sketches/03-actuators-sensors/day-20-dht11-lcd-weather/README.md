@@ -27,13 +27,13 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 | Board pin | Component / signal | Connect to |
 |---|---|---|
-| `2` | DHT11 DATA | DHT11 VCC → 5 V, GND → GND; 4.7 kΩ pull-up from DATA to 5 V if needed |
-| `7` | LCD RS | LCD VSS → GND, VDD → 5 V |
-| `8` | LCD E | LCD V0 → 10 kΩ contrast pot wiper |
-| `9` | LCD D4 | LCD D5 → pin 10 |
-| `10` | LCD D5 | LCD D6 → pin 11 |
-| `11` | LCD D6 | LCD D7 → pin 12 |
-| `12` | LCD D7 | LCD LED+ via 220 Ω to 5 V, LED− to GND |
+| `2` | DHT11 DATA | DATA → pin 2; VCC → 5 V, GND → GND; 4.7 kΩ pull-up DATA→5 V |
+| `7` | LCD RS | RS → pin 7; LCD VSS → GND, VDD → 5 V |
+| `8` | LCD E | E → pin 8; V0 → 10 kΩ contrast pot wiper |
+| `9` | LCD D4 | D4 → pin 9 |
+| `10` | LCD D5 | D5 → pin 10 |
+| `11` | LCD D6 | D6 → pin 11 |
+| `12` | LCD D7 | D7 → pin 12; backlight LED+ via 220 Ω to 5 V, LED− → GND |
 
 ![Wiring diagram for DHT11 Temperature & Humidity on 16×2 LCD](wiring.svg)
 
@@ -59,5 +59,6 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 ## Polishing notes (changes from the original sketch)
 
+- Fixed the pin table: every `Connect to` cell was describing the *previous* row's LCD pin (RS pointed at VSS/VDD, D4 pointed at D5, and the backlight note sat under D7), so the documented hookup did not match the sketch's `LiquidCrystal lcd(rs, en, d4, d5, d6, d7)` = 7, 8, 9, 10, 11, 12.
 - Documented the DHT11 pull-up resistor, LCD contrast potentiometer and 5 s warm-up (`delay(timeDelay)` in setup).
 

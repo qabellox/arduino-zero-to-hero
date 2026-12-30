@@ -13,11 +13,16 @@
 
 | Feature | Arduino UNO (ATmega328P) | Arduino UNO R4 WiFi | AI-Thinker ESP32-CAM |
 |---|---|---|---|
-| PWM (`analogWrite`) pins | 3, 5, 6, 9, 10, 11 | Most digital pins | LEDC channels (configure in code) |
+| PWM (`analogWrite`) pins | **3, 5, 6, 9, 10, 11 only** | **3, 5, 6, 9, 10, 11 only** (A0 can also act as a true DAC) | LEDC channels — configure with `ledcAttach()` |
+| Pins that look usable but are **not** PWM | 0, 1, 2, 4, 7, 8, 12, 13, A0–A5 | 0, 1, 2, 4, 7, 8, 12, 13, A1–A5 | any pin not attached to an LEDC channel |
 | I2C (`Wire`) | A4 (SDA), A5 (SCL) | **SDA / SCL** pins | GPIO 14 (SDA) / GPIO 15 (SCL) typically, per board config |
 | Built-in hardware | none | 8×12 LED matrix, NeoPixel on pin 48, touch pads T2/…, `WiFiS3` | Camera + PSRAM + WiFi |
 | Logic level | 5 V | 5 V (3.3 V compatible inputs) | 3.3 V |
 | `Servo.h` | works | works | use `ESP32Servo` instead |
+
+### Why the PWM pin list matters
+
+`analogWrite()` compiles on every pin, so a wrong pin is a *silent* bug: on a non-PWM pin the call degrades to `digitalWrite(pin, value > 127 ? HIGH : LOW)`, which turns a smooth fade into an on/off blink. Three sketches in this repository originally picked a pin from the analog header (A1/A2/A3) or pin 8 for an RGB channel; `python tools/qa.py` now fails the build when a documented `analogWrite()` targets a pin without a timer.
 
 > Stage 05 (`day-25` … `day-28.1`) and `day-42` … `day-44` require an **Arduino UNO R4 WiFi** — they use `Arduino_LED_Matrix`, `ArduinoGraphics`, `touchRead()` and/or `WiFiS3.h` and will not compile on a classic UNO.
 

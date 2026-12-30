@@ -26,12 +26,14 @@ int oledReset = -1;
 Adafruit_SSD1306 oled(screenWidth, screenHeight, &Wire, oledReset);
 
 Adafruit_BMP085 BP;
-float haveBase;
-float pressure;
-float basePressure;
-bool measure = false;
-float Height = 0;
-float HeightNow = 0;
+bool haveBase = false;
+bool haveAverage = false;   // false until the first smoothed value is seeded
+float pressure = 0;
+float basePressure = 0;
+float Height = 0;           // smoothed altitude (ft)
+float HeightNow = 0;        // instantaneous altitude (ft)
+
+void signalFault(const __FlashStringHelper *what);
 
 int butPin = 3;
 int butVal;
@@ -39,9 +41,18 @@ int butVal;
 // ---------- setup(): runs once at power-on / reset ----------
 void setup() {
   Serial.begin(9600);
-  BP.begin();
   pinMode(butPin, INPUT_PULLUP);
-  oled.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS);
+
+  // Both begin() calls report failure — ignoring them produced a blank screen and
+  // an altitude calculated from garbage pressure, with nothing to hint at the cause.
+  if (!BP.begin()) {
+    Serial.println(F("BMP085/BMP180 not found - check SDA/SCL and 3.3 V, then reset"));
+    signalFault(F("BMP085 not found"));
+  }
+  if (!oled.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+    Serial.println(F("SSD1306 not found - check SDA/SCL wiring, or try address 0x3D"));
+    signalFault(F("SSD1306 not found"));
+  }
   oled.clearDisplay();
   oled.setTextColor(WHITE);
   oled.setTextSize(1);
@@ -87,11 +98,20 @@ void loop() {
   }
   // If base pressure has been set (measuring mode)
   else if(haveBase) {
-    // Calculate current altitude using base pressure
-    HeightNow = findHeight(basePressure);
+    // Calculate current altitude from the reading taken at the top of this loop.
+    // findHeight() used to re-read the sensor itself and ignore its own argument,
+    // which mixed two different samples into one comparison.
+    HeightNow = findHeight(pressure, basePressure);
 
-    // Apply smoothing filter: 95% previous value + 5% new reading
-    Height = 0.95 * Height + 0.05 * HeightNow;
+    // Exponential moving average: 95 % history, 5 % new sample. Seeding matters —
+    // starting from 0 made the first "Avg" value 5 % of the real altitude and took
+    // roughly a minute to climb to the truth.
+    if (!haveAverage) {
+      Height = HeightNow;
+      haveAverage = true;
+    } else {
+      Height = 0.95 * Height + 0.05 * HeightNow;
+    }
 
     // Display altitude information
     oled.println("Altitude:");
@@ -121,25 +141,40 @@ void loop() {
   delay(100);
 }
 
-float findHeight(float p0){
+// Barometric formula, in feet, from the measured pressure p and the base pressure p0.
+// p0 <= 0 cannot produce a meaningful altitude, so the caller gets 0 instead of NaN.
+float findHeight(float p, float p0){
+  if (p0 <= 0 || p <= 0) return 0;
+
   float d;                            // Variable to store final altitude
   float T0 = 288.15;                 // Standard temperature at sea level (15°C in Kelvin)
   float L = 0.0065;                  // Temperature lapse rate (K/m)
   float R = 8.3144598;               // Universal gas constant (J/mol·K)
   float M = 0.0289644;               // Molar mass of Earth's air (kg/mol)
   float g = 9.8;                     // Gravitational acceleration (m/s²)
-  float pH;                          // Variable for current pressure
-
-  pH = BP.readPressure();            // Read current pressure from sensor
 
   // Calculate constant 'c' used in barometric formula
   float c = R * L / (M * g);
 
   // Barometric formula to calculate altitude in meters:
   // h = (T0 / L) * (1 - (P / P0)^(R*L / (M*g)))
-  d = T0 / L * (1 - pow((pH / p0), c));
+  d = T0 / L * (1 - pow((p / p0), c));
 
   d = d * 3.28084; // Convert meters to feet (1 meter = 3.28084 feet)
 
   return d;         // Return altitude in feet
+}
+
+// Blink the built-in LED forever, with the reason on Serial. A missing sensor is a
+// wiring mistake, and a silent blank screen is the worst possible way to say so.
+void signalFault(const __FlashStringHelper *what) {
+  Serial.print(F("Halted: "));
+  Serial.println(what);
+  pinMode(LED_BUILTIN, OUTPUT);
+  while (true) {
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(150);
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(150);
+  }
 }

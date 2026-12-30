@@ -44,7 +44,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
 3. Compile and upload, then open Serial Monitor.
 
-**Serial Monitor:** 9600 baud — interactive prompts and live readings. Prints 1…10 followed by an empty line each cycle.
+**Serial Monitor:** 9600 baud — prints 1…10 followed by an empty line each cycle.
 
 
 

@@ -74,8 +74,8 @@ void drawObject() {
   strokeWeight(9);
   stroke(255,10,10); // red color
   pixsDistance = iDistance*((height-height*0.1666)*0.025); // covers the distance from the sensor from cm to pixels
-  // limiting the range to 40 cms
-  if(iDistance<40){
+  // limiting the range to 40 cms; -1 (or 0) means "no echo", so draw nothing
+  if(iDistance>0 && iDistance<40){
     // draws the object according to the angle and the distance
   line(pixsDistance*cos(radians(iAngle)),-pixsDistance*sin(radians(iAngle)),(width-width*0.505)*cos(radians(iAngle)),-(width-width*0.505)*sin(radians(iAngle)));
   }

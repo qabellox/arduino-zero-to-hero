@@ -45,7 +45,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
 3. Compile and upload, then open Serial Monitor.
 
-**Serial Monitor:** 9600 baud — interactive prompts and live readings. — prompts 'Input tone frequency (100-5000):' and waits for an integer.
+**Serial Monitor:** 9600 baud — prompts 'Input tone frequency (100-5000):' and waits for an integer.
 
 
 

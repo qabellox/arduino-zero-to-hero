@@ -1,0 +1,104 @@
+name: Compile sketches
+
+# The repository claims 71 sketches that build for their target board. This job is
+# what makes that claim checkable: arduino-cli compiles every sketch for the board
+# named in manifest.json, with the exact libraries listed in LIBRARIES.md.
+#
+# It runs on a schedule and on demand rather than on every PR, because a first run
+# may surface real errors in sketches that have never been built in CI, and a red
+# required check on an unrelated documentation commit helps nobody. Once the matrix
+# is green, add these paths back and make the job a required check:
+#
+#   pull_request:
+#     paths: ['sketches/**', 'manifest.json', '.github/workflows/compile.yml']
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'      # Mondays 04:00 UTC
+
+jobs:
+  compile:
+    name: ${{ matrix.fqbn_label }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - board: arduino:avr:uno
+            fqbn_label: Arduino UNO
+            core: arduino:avr
+          - board: arduino:renesas_uno:unor4wifi
+            fqbn_label: Arduino UNO R4 WiFi
+            core: arduino:renesas_uno
+          - board: esp32:esp32:esp32cam
+            fqbn_label: AI-Thinker ESP32-CAM
+            core: esp32:esp32
+            extra_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install arduino-cli
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Configure board manager URLs
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config set board_manager.additional_urls \
+            "${{ matrix.extra_url || 'https://downloads.arduino.cc/packages/package_index.json' }}"
+
+      - name: Install core
+        run: arduino-cli core update-index && arduino-cli core install ${{ matrix.core }}
+
+      - name: Install libraries used by the sketches
+        run: |
+          # Versions are pinned by the Library Manager, not vendored in the repo.
+          arduino-cli lib install \
+            "DHT sensor library" \
+            "IRremote" \
+            "Adafruit GFX Library" \
+            "Adafruit SSD1306" \
+            "Adafruit BMP085 Library" \
+            "Adafruit NeoPixel"
+
+      - name: Select sketches for this board
+        id: select
+        run: |
+          python - "${{ matrix.fqbn_label }}" <<'PY' > sketches.txt
+          import json, sys
+          want = sys.argv[1]
+          manifest = json.load(open("manifest.json", encoding="utf-8"))
+          for m in manifest:
+              if want in m["board"]:
+                  print(m["path"])
+          PY
+          wc -l < sketches.txt
+
+      - name: Provide local secrets for WiFi sketches
+        run: |
+          # secrets.example.h is committed, secrets.h never is: create the local copy
+          # so the compiler sees the include that a learner would also have.
+          find sketches -name secrets.example.h -print0 |
+            while IFS= read -r -d '' f; do cp "$f" "$(dirname "$f")/secrets.h"; done
+
+      - name: Compile every matching sketch
+        run: |
+          fail=0
+          while IFS= read -r sketch; do
+            [ -z "$sketch" ] && continue
+            echo "::group::compile $sketch"
+            if arduino-cli compile --fqbn ${{ matrix.board }} --warnings more "$sketch"; then
+              echo "OK  $sketch"
+            else
+              echo "::error file=$sketch::compile failed for ${{ matrix.fqbn_label }}"
+              fail=1
+            fi
+            echo "::endgroup::"
+          done < sketches.txt
+          exit $fail
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "### ${{ matrix.fqbn_label }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Compiled $(wc -l < sketches.txt) sketch(es) from manifest.json." >> "$GITHUB_STEP_SUMMARY"

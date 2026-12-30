@@ -32,6 +32,11 @@ long duration;
 int distance;
 int threshold = 15; // cm - activate defense below this distance
 
+// pulseIn() gives up after this long. 25 ms ≈ 4.3 m of round-trip sound, i.e. past
+// the HC-SR04's own range, so a missing echo costs 25 ms instead of the 1 s default
+// (which used to stall the sweep and the serial stream).
+const unsigned long ECHO_TIMEOUT_US = 25000;
+
 // === Distance Function ===
 int calculateDistance() {
   digitalWrite(trigPin, LOW);
@@ -39,7 +44,7 @@ int calculateDistance() {
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
-  duration = pulseIn(echoPin, HIGH);
+  duration = pulseIn(echoPin, HIGH, ECHO_TIMEOUT_US);  // bounded wait; 0 = no echo
   distance = duration * 0.034 / 2; // cm
   return distance;
 }

@@ -14,7 +14,7 @@ Arduino_LED_Matrix, ArduinoGraphics, Font_5x7, textScrollSpeed, RGB text colour
 ## Hardware required
 
 - Arduino UNO R4 WiFi
-- Arduino UNO R4 WiFi only — the 8×12 matrix is on-board
+- No extra parts — the 8×12 LED matrix is built into the board
 
 ## Libraries
 

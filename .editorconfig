@@ -1,0 +1,25 @@
+# Editor defaults for this repository.
+# Everything here is plain text: LF newlines, UTF-8, no tabs.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{md,markdown,yml,yaml,json,svg,html,css,cff}]
+indent_size = 2
+
+[*.{ino,h,cpp,c,pde}]
+indent_size = 2
+# Arduino sketches use two-space indentation in the Arduino IDE default style.
+
+[*.md]
+# Two trailing spaces are a hard line break in Markdown.
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab

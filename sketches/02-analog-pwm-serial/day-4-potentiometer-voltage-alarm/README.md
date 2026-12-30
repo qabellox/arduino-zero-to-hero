@@ -48,9 +48,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
 3. Compile and upload, then open Serial Monitor.
 
-**Serial Monitor:** 9600 baud — interactive prompts and live readings.
+**Serial Monitor:** 9600 baud — open the Serial Monitor to watch the output.
 
-'The potentiometer voltage is X.XX' streams continuously; above 4 V the buzzer turns on and the LED blinks.
+**Expected result:** 'The potentiometer voltage is X.XX' streams continuously; above 4 V the buzzer turns on and the LED blinks.
 
 ## Polishing notes (changes from the original sketch)
 
