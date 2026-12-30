@@ -98,5 +98,6 @@ def test_every_class_used_by_the_sheets_has_a_rule():
 
 def test_sheet_styles_are_present():
     html = page()
-    for rule in (".ttl{", ".kick{", ".pin{", ".name{", ".conn{", ".cap{", ".leg{", ".mono{"):
+    for rule in (".ttl{", ".kick{", ".name{", ".conn{", ".cap{", ".leg{", ".mono{",
+                 ".padlabel{", ".sans{"):
         assert rule in html, f"missing sheet style {rule}"

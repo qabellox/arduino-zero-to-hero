@@ -134,7 +134,7 @@ An A-to-Z, project-driven Arduino curriculum rebuilt from **71 original student 
 | Metric | Value |
 |---|---|
 | Canonical polished sketches | **{len(manifest)}** |
-| Schematic sheets & netlists | **71 `wiring.png` previews + 71 `wiring.svg` sources + 71 `wiring.json` netlists** — all rendered on one page: [https://qabellox.github.io/arduino-zero-to-hero/schematics.html](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) |
+| Schematic sheets & netlists | **71 schematics drawn part by part** (board outline, header pads, each component as its own symbol with a reference designator) as `wiring.png` + `wiring.svg`, plus 71 `wiring.json` netlists — all rendered on one page: [https://qabellox.github.io/arduino-zero-to-hero/schematics.html](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) |
 | Automated checks | **71 projects × 10 rule families** in `tools/qa.py` + 72 unit tests, run in CI |
 | Learning stages | **6** (difficulty 1 → 5) |
 | Target boards | Arduino UNO, Arduino UNO R4 WiFi, AI-Thinker ESP32-CAM |

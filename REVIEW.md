@@ -175,13 +175,26 @@ schematic differs from what the generator produces.
 
 ### 4.3 Diagrams were text, not drawings — **Fixed**
 
-The 71 "wiring diagrams" were ASCII-art-ish tables inside SVG boxes. There is now a
-real schematic engine (`tools/schematic.py`, ~900 lines, zero dependencies): nets are
-grouped by component family, each part gets a recognisable symbol (LED with polarity,
-resistor with value, button, potentiometer, buzzer, servo, HC-SR04, LCD, OLED, IC,
-driver, matrix, and a generic pad for the rest), rails are drawn as buses, and each
-sheet carries a title block with project, board, difficulty, revision and net count.
-Output is deterministic, width 1040 px, and validated by the geometry tests in §3.
+The 71 "wiring diagrams" were tables of text inside SVG boxes. `tools/schematic.py`
+now draws the circuit the way a connection diagram does:
+
+- **the board is the board**: PCB outline, mounting holes, USB connector, barrel jack,
+  the MCU with its notch and legs, the crystal, silkscreen — and the digital and
+  analog/power header strips, with each used pin carried out of its own gold pad in
+  the order it sits on the board;
+- **each part is the part**: LED with anode triangle, cathode bar and emission
+  arrows; IEC resistor with its value; SPST push button with a plunger; pot with a
+  wiper arrow; piezo buzzer with sound waves; servo with its three-wire lead; HC-SR04
+  with both transducers; 16x2 LCD with its 16-pin header; SSD1306 OLED with its I2C
+  header; 74HC595 and ULN2003 as DIPs with pin 1 marked; 8x12 matrix with lit cells;
+- **parts are identified**: reference designators (D1, R1, SW1, VR1, U2, DS1 …) and
+  values (220 Ω, 16x2, DHT11, ULN2003) beside each symbol;
+- **nets are coloured by function** — 5 V red, 3V3 orange, GND black, signals teal —
+  and grounded rows end in an earth symbol.
+
+Output is deterministic, 1040 px wide, dependency-free, and validated by the
+geometry tests in §3 (every coordinate inside the viewBox, every documented pin
+drawn, long labels clipped, spacing that fits two text lines).
 
 ### 4.4 The schematics did not preview — **Fixed**
 
