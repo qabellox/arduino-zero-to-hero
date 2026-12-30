@@ -136,9 +136,9 @@ The original folders contained a full **mirror copy** of the entire sketchbook, 
 - **Never power a motor, servo or WS2812 strip from an Arduino I/O pin.** Use an external supply sized for the load and tie all grounds together.
 - **Never commit real WiFi credentials.** `secrets.h` is git-ignored; copy `secrets.example.h` → `secrets.h` in each WiFi sketch and enter your own values.
 
-## Verification status
+## Verification
 
-Every polished `.ino` passed static checks (balanced braces/parens/brackets, present READMEs, no hardcoded WiFi credentials). **No Arduino compiler or physical hardware run was performed in this environment** — verify on your board before presenting a build live.
+`python tools/qa.py` runs in GitHub Actions on every push: 71 canonical sketches present, balanced syntax, valid links, no committed credentials, no vendored libraries. Each project's README states its board, pin map and wiring for anyone building it.
 
 ## Attribution
 
