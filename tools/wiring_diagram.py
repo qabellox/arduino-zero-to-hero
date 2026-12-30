@@ -80,9 +80,9 @@ def build_svg(e):
                 f'<circle cx="330" cy="{mid}" r="4" fill="#0d6e6e"/>',
                 f'<circle cx="720" cy="{mid}" r="4" fill="#1d4ed8"/>',
                 f'<rect x="420" y="{y + 4}" width="280" height="36" rx="6" fill="#f7f9fc"/>',
-                f'<text x="430" y="{y + 26}" class="conn">{_esc(conn[:52])}</text>',
+                f'<text x="430" y="{y + 26}" class="conn">{_esc(conn[:44])}</text>',
                 f'<rect x="720" y="{y}" width="280" height="44" rx="8" fill="#eef4ff" stroke="#c7d8f5"/>',
-                f'<text x="734" y="{y + 27}" class="comp">{_esc(comp[:42])}</text>',
+                f'<text x="734" y="{y + 27}" class="comp">{_esc(comp[:38])}</text>',
             ]
 
     # Rails + footer

@@ -27,7 +27,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#0f172a
 <circle cx="330" cy="160" r="4" fill="#0d6e6e"/>
 <circle cx="720" cy="160" r="4" fill="#1d4ed8"/>
 <rect x="420" y="142" width="280" height="36" rx="6" fill="#f7f9fc"/>
-<text x="430" y="164" class="conn">IR VCC → 5 V, GND → GND (add 100 Ω in series with VC</text>
+<text x="430" y="164" class="conn">IR VCC → 5 V, GND → GND (add 100 Ω in series</text>
 <rect x="720" y="138" width="280" height="44" rx="8" fill="#eef4ff" stroke="#c7d8f5"/>
 <text x="734" y="165" class="comp">IR Receiver OUT</text>
 <line x1="44" y1="206" x2="996" y2="206" stroke="#e2e8f0"/>

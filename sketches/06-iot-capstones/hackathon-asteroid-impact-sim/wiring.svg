@@ -49,7 +49,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#0f172a
 <circle cx="330" cy="268" r="4" fill="#0d6e6e"/>
 <circle cx="720" cy="268" r="4" fill="#1d4ed8"/>
 <rect x="420" y="250" width="280" height="36" rx="6" fill="#f7f9fc"/>
-<text x="430" y="272" class="conn">Strip VCC to external 5 V, GND to Arduino GND; 330 Ω</text>
+<text x="430" y="272" class="conn">Strip VCC to external 5 V, GND to Arduino GN</text>
 <rect x="720" y="246" width="280" height="44" rx="8" fill="#eef4ff" stroke="#c7d8f5"/>
 <text x="734" y="273" class="comp">WS2812 strip DIN</text>
 <rect x="44" y="300" width="286" height="44" rx="8" fill="#f0f9f8" stroke="#b6e3de"/>

@@ -38,7 +38,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#0f172a
 <circle cx="330" cy="214" r="4" fill="#0d6e6e"/>
 <circle cx="720" cy="214" r="4" fill="#1d4ed8"/>
 <rect x="420" y="196" width="280" height="36" rx="6" fill="#f7f9fc"/>
-<text x="430" y="218" class="conn">R4 WiFi uses the dedicated SDA/SCL pins for I2C (add</text>
+<text x="430" y="218" class="conn">R4 WiFi uses the dedicated SDA/SCL pins for </text>
 <rect x="720" y="192" width="280" height="44" rx="8" fill="#eef4ff" stroke="#c7d8f5"/>
 <text x="734" y="219" class="comp">SSD1306 OLED SCL</text>
 <rect x="44" y="246" width="286" height="44" rx="8" fill="#f0f9f8" stroke="#b6e3de"/>
@@ -104,7 +104,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#0f172a
 <circle cx="330" cy="538" r="4" fill="#0d6e6e"/>
 <circle cx="720" cy="538" r="4" fill="#1d4ed8"/>
 <rect x="420" y="520" width="280" height="36" rx="6" fill="#f7f9fc"/>
-<text x="430" y="542" class="conn">Built-in 8×12 LED matrix (no external wiring)</text>
+<text x="430" y="542" class="conn">Built-in 8×12 LED matrix (no external wiring</text>
 <rect x="720" y="516" width="280" height="44" rx="8" fill="#eef4ff" stroke="#c7d8f5"/>
 <text x="734" y="543" class="comp">8×12 LED matrix</text>
 <line x1="44" y1="584" x2="996" y2="584" stroke="#e2e8f0"/>
