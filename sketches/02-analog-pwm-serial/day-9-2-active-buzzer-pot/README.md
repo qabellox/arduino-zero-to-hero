@@ -29,7 +29,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A0` | Potentiometer wiper | Outer legs to 5 V and GND |
 | `8` | Active buzzer (+) | − to GND |
 
-**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-9-2-active-buzzer-pot)** — drawn inline in the browser, nothing to download.
+**[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/02-analog-pwm-serial/day-9-2-active-buzzer-pot/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-9-2-active-buzzer-pot).
 
 > Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 

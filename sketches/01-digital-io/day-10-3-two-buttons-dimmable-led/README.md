@@ -31,7 +31,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `9` | Red LED (anode via 220 Ω) | PWM pin; cathode to GND |
 | `4` | Buzzer | Buzzer + to pin 4, − to GND |
 
-**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-10-3-two-buttons-dimmable-led)** — drawn inline in the browser, nothing to download.
+**[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/01-digital-io/day-10-3-two-buttons-dimmable-led/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-10-3-two-buttons-dimmable-led).
 
 > Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 

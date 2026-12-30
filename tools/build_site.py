@@ -39,7 +39,7 @@ cap_cards = "\n".join(
       <a href="{R(cap_by_slug[slug]['path'] + '/README.md')}">Open project & wiring →</a>
     </article>''' for slug, title, desc in CAPSTONES)
 
-compact = [{"i": m["index"], "t": m["title"], "s": m["stage"], "d": m["day"],
+compact = [{"i": m["index"], "t": m["title"], "s": m["stage"], "d": m["day"], "l": m["slug"],
             "b": m["board"], "r": m["difficulty"], "p": m["path"], "c": m["concepts"][:4]} for m in manifest]
 
 page = f'''<!doctype html>
@@ -137,7 +137,7 @@ footer a{{color:#6ee7d7}} .foot-links{{display:flex;gap:18px;flex-wrap:wrap;marg
   <p class="lead">The original sketchbook contained two byte-identical mirrors, a nested replica of 10 lessons and 49 MB of vendored third-party libraries. Every file was hashed, classified and reduced to 71 distinct original works. The full evidence is published, not asserted.</p>
   <div class="grid3">
     <div class="card"><h3>Deduplication with evidence</h3><p>2,717 files in each mirror, 0 SHA-256 differences; 135 intra-tree duplicate clusters, 205 redundant copies removed, 2 variants archived for transparency.</p><a href="{R('REPLICATION_AUDIT.md')}">Read the replication audit →</a></div>
-    <div class="card"><h3>Schematic index</h3><p>All 71 sheets on a single page, drawn as inline SVG: it cannot be blocked by an image proxy, served with the wrong type, or lost to a broken download. Use it whenever a schematic preview misbehaves.</p><a href="schematics.html">Open the schematic index →</a></div>
+    <div class="card"><h3>Interactive circuits</h3><p>Every project has its own page: press a button and the circuit closes, the LED it drives lights up, the wire carries an animated current. Drag a part to move it, hover a net to trace it — no plugins, no images.</p><a href="sketches/01-digital-io/day-1-traffic-buttons/">Open Day 1 →</a> · <a href="schematics.html">all 71 sheets →</a></div>
     <div class="card"><h3>Per-project wiring guides</h3><p>Each README documents the board, exact pin map, step-by-step hookup, a schematic that draws the board and every part with a reference designator, a JSON netlist and every fix made to the original code.</p><a href="{R('WIRING_GUIDE.md')}">Read the safety & wiring guide →</a></div>
     <div class="card"><h3>Built for teaching</h3><p>Proficiency ladder mapped to real projects, concept index, ~54-hour course plan, parts list by stage and a six-session workshop guide.</p><a href="{R('OUTCOMES.md')}">See learning outcomes →</a></div>
   </div>
@@ -153,7 +153,7 @@ footer a{{color:#6ee7d7}} .foot-links{{display:flex;gap:18px;flex-wrap:wrap;marg
 <section id="projects"><div class="wrap">
   <div class="eyebrow">Full index</div>
   <h2>All 71 projects</h2>
-  <p class="lead">Filter by stage or search by concept, component or board. Every card links to its README and its polished sketch.</p>
+  <p class="lead">Filter by stage or search by concept, component or board. Every card opens its interactive circuit, its README and its polished sketch.</p>
   <div class="controls">
     <div class="chips" id="chips"></div>
     <input id="q" type="search" placeholder="Search title, board, concept (e.g. servo, OLED, UDP)…" aria-label="Search projects">
@@ -216,7 +216,8 @@ function render(){{
     <h4>${{d.t}}</h4>
     <div class="tags">${{d.c.map(c => `<span class="tag">${{c}}</span>`).join('')}}</div>
     <div class="meta"><span>${{d.d}}</span><span>${{d.b}}</span></div>
-    <a href="${{REPO}}/blob/main/${{d.p}}/README.md">Wiring & explanation →</a>
+    <a href="sketches/${{d.s}}/${{d.l}}/"><strong>Interactive circuit →</strong></a>
+    <a href="${{REPO}}/blob/main/${{d.p}}/README.md">Wiring &amp; explanation →</a>
   </article>`).join('') || '<p>No projects match that search.</p>';
 }}
 chip('All 71', 'all');

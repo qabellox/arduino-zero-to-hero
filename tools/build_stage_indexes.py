@@ -7,6 +7,7 @@ import os
 import sys
 import json
 
+BASE = "https://qabellox.github.io/arduino-zero-to-hero"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 manifest = json.load(open(os.path.join(ROOT, "manifest.json"), encoding="utf-8"))
 
@@ -41,6 +42,7 @@ STAGES = [
 def build_doc(sid, title, diff, hours, topics, prereq, milestone, items):
     rows = "\n".join(
         f"| {m['index']:02d} | [{m['title']}]({m['slug']}/README.md) | "
+        f"[interactive]({BASE}/sketches/{sid}/{m['slug']}/) | "
         f"[{m['slug']}/{m['slug']}.ino]({m['slug']}/{m['slug']}.ino) | "
         f"{m['day']} | {m['board']} | {m['difficulty']}/5 |"
         for m in items)
@@ -56,14 +58,17 @@ def build_doc(sid, title, diff, hours, topics, prereq, milestone, items):
 **Prerequisites:** {prereq}
 **Milestone build:** {milestone}
 
-Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic source), `wiring.png` (the same sheet as an image that previews anywhere), `wiring.json` (netlist) and the polished `.ino` code.
+Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic source), `wiring.png` (raster preview), `wiring.json` (netlist), the polished `.ino` code, and a live interactive page for the circuit.
 
-All 71 sheets are also collected on one rendered page: [https://qabellox.github.io/arduino-zero-to-hero/schematics.html](https://qabellox.github.io/arduino-zero-to-hero/schematics.html).
+Every project also has its own page — press the buttons, trace a net, drag a part —
+at `https://qabellox.github.io/arduino-zero-to-hero/sketches/<stage>/<project>/`
+(the **Schematic** column above), and all 71 sheets are collected on one page:
+[schematics.html](https://qabellox.github.io/arduino-zero-to-hero/schematics.html).
 
 ## Projects in this stage ({len(items)})
 
-| # | Project (wiring + explanation) | Code | Original | Board | Difficulty |
-|---|---|---|---|---|---|
+| # | Project (wiring + explanation) | Schematic | Code | Original | Board | Difficulty |
+|---|---|---|---|---|---|---|
 {rows}
 
 ## Common rules

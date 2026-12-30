@@ -30,7 +30,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `48` | Built-in NeoPixel data | On-board RGB LED on UNO R4 WiFi |
 | `T2` | Built-in capacitive touch pad | Touch threshold > 20000 |
 
-**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-42-r4-touch-rainbow-neopixel)** — drawn inline in the browser, nothing to download.
+**[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/06-iot-capstones/day-42-r4-touch-rainbow-neopixel/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-42-r4-touch-rainbow-neopixel).
 
 > Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 

@@ -121,7 +121,7 @@ index_table = full_index()
 # ---- README.md ----
 readme = f"""# Arduino Zero to Hero — A Complete Physical-Computing Portfolio
 
-**[Schematic index (live)](https://qabellox.github.io/arduino-zero-to-hero/schematics.html)** · **[Portfolio site (live)](https://qabellox.github.io/arduino-zero-to-hero/)** · [CI status](https://github.com/qabellox/arduino-zero-to-hero/actions/workflows/qa.yml) · [MIT licence](LICENSE)
+**[Schematic index (live)](https://qabellox.github.io/arduino-zero-to-hero/schematics.html)** · **[Portfolio site (live)](https://qabellox.github.io/arduino-zero-to-hero/)** · **[Interactive example (Day 1)](https://qabellox.github.io/arduino-zero-to-hero/sketches/01-digital-io/day-1-traffic-buttons/)** · [CI status](https://github.com/qabellox/arduino-zero-to-hero/actions/workflows/qa.yml) · [MIT licence](LICENSE)
 
 > No images are loaded from anywhere outside this repository: every badge that used
 > to sit here was an external SVG that renders as a broken icon on networks that
@@ -136,7 +136,7 @@ An A-to-Z, project-driven Arduino curriculum rebuilt from **71 original student 
 | Metric | Value |
 |---|---|
 | Canonical polished sketches | **{len(manifest)}** |
-| Schematic sheets & netlists | **71 schematics drawn part by part** (board outline, header pads, each component as its own symbol with a reference designator) as `wiring.png` + `wiring.svg`, plus 71 `wiring.json` netlists — all rendered on one page: [https://qabellox.github.io/arduino-zero-to-hero/schematics.html](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) |
+| Schematic sheets & netlists | **71 schematics drawn part by part** (board outline, header pads, each component as its own symbol with a reference designator) as `wiring.png` + `wiring.svg`, plus 71 `wiring.json` netlists. **Every project has its own interactive page** — press a button and the circuit closes, the LED it drives lights up, wires carry an animated current, parts can be dragged out of the way: `https://qabellox.github.io/arduino-zero-to-hero/sketches/<stage>/<project>/`. All 71 sheets on one page: [schematics.html](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) |
 | Automated checks | **71 projects × 10 rule families** in `tools/qa.py` + 72 unit tests, run in CI |
 | Learning stages | **6** (difficulty 1 → 5) |
 | Target boards | Arduino UNO, Arduino UNO R4 WiFi, AI-Thinker ESP32-CAM |
@@ -209,7 +209,7 @@ What the suite proves on every push ([`qa.yml`](.github/workflows/qa.yml)):
 | hardware | no `analogWrite()` on a pin without PWM, no unbounded `pulseIn()`, no unchecked `udp.read()` |
 | secrets | no credentials, no committed `secrets.h`, `secrets.example.h` required next to every WiFi sketch |
 | links | every relative Markdown and image link resolves |
-| freshness | README, ROADMAP, audit docs, stage indexes, site and all 71 schematics equal their generators' output |
+| freshness | README, ROADMAP, audit docs, stage indexes, site, all 71 schematics and all 71 interactive pages equal their generators' output |
 | hygiene | no vendored libraries, no build artefacts |
 
 Add `arduino-cli` compile verification with [`compile.yml`](.github/workflows/compile.yml)

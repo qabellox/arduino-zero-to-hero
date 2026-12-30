@@ -45,7 +45,8 @@ README_OPTIONAL_SECTIONS = ("Previous / alternate version", "Additional files in
 
 # Rendered at every project's "Pin map & wiring" section: the escape hatch for a
 # viewer that will not display an SVG or a PNG.
-GALLERY_URL = "https://qabellox.github.io/arduino-zero-to-hero/schematics.html"
+SITE_URL = "https://qabellox.github.io/arduino-zero-to-hero"
+GALLERY_URL = SITE_URL + "/schematics.html"
 
 PWM_PINS = {
     "avr": {3, 5, 6, 9, 10, 11},
@@ -446,6 +447,28 @@ def check_project(rep, m, texts):
     if GALLERY_URL not in rd:
         rep.error("structure.artifacts",
                   f"{slug}: README does not link the schematic index ({GALLERY_URL})")
+
+    # ---- and it must link its own interactive page, in the page of its own folder
+    page_url = f"{SITE_URL}/sketches/{m['stage']}/{slug}/"
+    if page_url not in rd:
+        rep.error("structure.artifacts",
+                  f"{slug}: README does not link this project's own page ({page_url})")
+    page = os.path.join(ROOT, "docs", m["path"], "index.html")
+    if not os.path.isfile(page):
+        rep.error("structure.pages", f"{slug}: no interactive page at docs/{m['path']}/index.html")
+    else:
+        page_html = open(page, encoding="utf-8").read()
+        if 'class="row"' not in page_html and 'data-empty="1"' not in page_html:
+            rep.error("structure.pages",
+                      f"{slug}: interactive page has neither net rows nor an empty-state note")
+        if "<script>" not in page_html:
+            rep.error("structure.pages", f"{slug}: interactive page has no behaviour")
+        if "aria-live" not in page_html:
+            rep.error("structure.pages", f"{slug}: interactive page announces nothing to a screen reader")
+        for bad in ('src="http', "@import url(http", '<link rel="stylesheet" href="http'):
+            if bad in page_html:
+                rep.error("structure.pages",
+                          f"{slug}: interactive page loads an external asset ({bad})")
 
     # ---- the schematic must exist in a format that actually previews
     svg_path = os.path.join(folder, "wiring.svg")

@@ -30,7 +30,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `9` | Servo signal (orange/yellow) | Servo power to external 5 V, brown/black to GND |
 | `5 V / GND` | Common ground | Arduino GND must connect to external supply GND |
 
-**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-11-servo-from-serial)** — drawn inline in the browser, nothing to download.
+**[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/03-actuators-sensors/day-11-servo-from-serial/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-11-servo-from-serial).
 
 > Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 

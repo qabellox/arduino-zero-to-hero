@@ -29,7 +29,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `2` | Push button signal | Button to 5 V; 10 kΩ resistor from pin 2 to GND (external pull-down) |
 | `8` | LED (anode via 220 Ω) | Cathode to GND |
 
-**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-10-pushbutton-read)** — drawn inline in the browser, nothing to download.
+**[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/01-digital-io/day-10-pushbutton-read/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-10-pushbutton-read).
 
 > Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 

@@ -32,7 +32,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A4` | BMP085 SDA (shared I2C bus) | BMP085 VCC → 3.3 V (5 V tolerant on many breakouts), GND → GND |
 | `A5` | BMP085 SCL (shared I2C bus) | Both I2C devices share SDA/SCL; address 0x77 |
 
-**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-36-bmp085-oled-weather)** — drawn inline in the browser, nothing to download.
+**[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/04-displays-comm/day-36-bmp085-oled-weather/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-36-bmp085-oled-weather).
 
 > Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
