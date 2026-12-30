@@ -33,6 +33,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A5` | BMP085 SCL (shared I2C) | BMP085 I2C address 0x77 |
 | `3` | Set-base button | Other side to GND (INPUT_PULLUP) |
 
+![Wiring diagram for Barometric Altimeter with Exponential Smoothing](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Share SDA (A4) and SCL (A5) between the SSD1306 and BMP085; connect a button between pin 3 and GND.

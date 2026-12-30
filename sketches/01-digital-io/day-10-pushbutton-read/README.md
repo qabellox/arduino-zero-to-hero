@@ -29,6 +29,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `2` | Push button signal | Button to 5 V; 10 kΩ resistor from pin 2 to GND (external pull-down) |
 | `8` | LED (anode via 220 Ω) | Cathode to GND |
 
+![Wiring diagram for Reading a Push Button over Serial](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect one side of the button to 5 V and the other to pin 2.

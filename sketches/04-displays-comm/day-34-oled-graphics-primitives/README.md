@@ -30,6 +30,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A4` | OLED SDA (I2C) | SSD1306 VCC → 5 V (or 3.3 V per module), GND → GND |
 | `A5` | OLED SCL (I2C) | On UNO R4 WiFi use SDA/SCL pins (A4/A5 work on UNO) |
 
+![Wiring diagram for SSD1306 OLED Graphics Toolkit](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. SSD1306 I2C OLED: VCC → 5 V, GND → GND, SDA → A4, SCL → A5 (address 0x3C).

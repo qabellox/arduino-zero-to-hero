@@ -1,0 +1,16 @@
+{
+  "project": "Grades Calculator (Arrays & Sorting)",
+  "slug": "day-29-grades-calculator",
+  "original_source": "Day_29_Grades_Calculator/Day_29_Grades_Calculator.ino",
+  "day": "Day 29",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [],
+  "headers": [],
+  "pins": [],
+  "wiring_steps": [
+    "No external hardware — enter the number of grades (1–25), then each grade in Serial Monitor at 9600 baud."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — interactive prompts for count and grades, then the sorted list and statistics.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

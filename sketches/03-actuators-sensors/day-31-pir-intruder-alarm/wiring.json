@@ -1,0 +1,29 @@
+{
+  "project": "PIR Motion Intruder Alarm",
+  "slug": "day-31-pir-intruder-alarm",
+  "original_source": "Day_31_PIR_Motion_Sensor/Day_31_PIR_Motion_Sensor.ino",
+  "day": "Day 31",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "2",
+      "component": "PIR OUT",
+      "connection": "PIR VCC → 5 V (or 9 V per module), GND → GND"
+    },
+    {
+      "pin": "3",
+      "component": "Buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "HC-SR501: VCC → 5 V, GND → GND, OUT → pin 2. Allow ~30–60 s warm-up after power-on.",
+    "Buzzer + to pin 3, − to GND.",
+    "Wave in front of the PIR: Serial prints 'Intruder Detected' and the buzzer sounds; when clear it prints 'Monitoring......Area Clear'."
+  ],
+  "serial_usage": "9600 baud — prints motion status every 100 ms.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

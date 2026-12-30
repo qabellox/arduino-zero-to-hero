@@ -1,0 +1,30 @@
+{
+  "project": "Reading a Push Button over Serial",
+  "slug": "day-10-pushbutton-read",
+  "original_source": "Day_10_Pushbuttons_with_LED/Day_10_Pushbuttons_with_LED.ino",
+  "day": "Day 10",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "2",
+      "component": "Push button signal",
+      "connection": "Button to 5 V; 10 kΩ resistor from pin 2 to GND (external pull-down)"
+    },
+    {
+      "pin": "8",
+      "component": "LED (anode via 220 Ω)",
+      "connection": "Cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Connect one side of the button to 5 V and the other to pin 2.",
+    "Add a 10 kΩ pull-down resistor from pin 2 to GND so the input is LOW when the button is open.",
+    "Connect LED anode through 220 Ω to pin 8, cathode to GND.",
+    "Open Serial Monitor at 9600 baud; unpressed reads `0`, pressed reads `1`."
+  ],
+  "serial_usage": "9600 baud — prints the raw digital state (`0` or `1`) every 500 ms.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

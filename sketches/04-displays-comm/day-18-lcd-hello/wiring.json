@@ -1,0 +1,53 @@
+{
+  "project": "First 16×2 LCD Message",
+  "slug": "day-18-lcd-hello",
+  "original_source": "Day_18_LCD_Screen/Day_18_LCD_Screen.ino",
+  "day": "Day 18",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [
+    "LiquidCrystal (built-in)"
+  ],
+  "headers": [
+    "LiquidCrystal.h"
+  ],
+  "pins": [
+    {
+      "pin": "7",
+      "component": "LCD RS",
+      "connection": "LCD VSS → GND, VDD → 5 V"
+    },
+    {
+      "pin": "8",
+      "component": "LCD E",
+      "connection": "LCD V0 → 10 kΩ contrast potentiometer wiper"
+    },
+    {
+      "pin": "9",
+      "component": "LCD D4",
+      "connection": "LCD LED+ via 220 Ω to 5 V, LED− to GND"
+    },
+    {
+      "pin": "10",
+      "component": "LCD D5",
+      "connection": "HD44780 in 4-bit mode"
+    },
+    {
+      "pin": "11",
+      "component": "LCD D6",
+      "connection": "—"
+    },
+    {
+      "pin": "12",
+      "component": "LCD D7",
+      "connection": "—"
+    }
+  ],
+  "wiring_steps": [
+    "Connect LCD VSS → GND, VDD → 5 V, V0 → wiper of a 10 kΩ potentiometer between 5 V and GND (adjust for contrast).",
+    "Wire RS → 7, E → 8, D4 → 9, D5 → 10, D6 → 11, D7 → 12; backlight LED+ via 220 Ω to 5 V, LED− to GND.",
+    "The sketch calls `lcd.begin(16, 2)` and continuously prints the message at cursor (0,0)."
+  ],
+  "serial_usage": "No Serial output — display goes to the LCD.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

@@ -1,0 +1,33 @@
+{
+  "project": "Potentiometer-Controlled Servo",
+  "slug": "day-24-servo-potentiometer",
+  "original_source": "Day_24_Servo_With_Potentiometer/Day_24_Servo_With_Potentiometer.ino",
+  "day": "Day 24",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [
+    "Servo (built-in)"
+  ],
+  "headers": [
+    "Servo.h"
+  ],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "Potentiometer wiper",
+      "connection": "Outer legs to 5 V and GND"
+    },
+    {
+      "pin": "11",
+      "component": "Servo signal",
+      "connection": "External 5 V; common GND"
+    }
+  ],
+  "wiring_steps": [
+    "Potentiometer wiper to A0, outer legs to 5 V / GND.",
+    "Servo signal to pin 11, servo power to external 5 V, common GND with Arduino.",
+    "Turning the knob toward 5 V moves the servo toward 0°; toward GND moves it toward 180°."
+  ],
+  "serial_usage": "9600 baud initialised (no required input).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

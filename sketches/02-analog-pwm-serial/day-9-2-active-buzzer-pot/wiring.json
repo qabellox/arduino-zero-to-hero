@@ -1,0 +1,28 @@
+{
+  "project": "Potentiometer Threshold Alarm (Active Buzzer)",
+  "slug": "day-9-2-active-buzzer-pot",
+  "original_source": "Day_9.2_Active_Buzzer_with_Potentiometer/Day_9.2_Active_Buzzer_with_Potentiometer.ino",
+  "day": "Day 9.2",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "Potentiometer wiper",
+      "connection": "Outer legs to 5 V and GND"
+    },
+    {
+      "pin": "8",
+      "component": "Active buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Potentiometer wiper to A0, outer legs to 5 V / GND.",
+    "Active buzzer + to pin 8, − to GND. Turn the knob past ~4.9 V to trigger."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — prints the raw A0 reading.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

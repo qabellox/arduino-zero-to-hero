@@ -31,6 +31,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `10` | RGB green anode (via 220 Ω) | Common cathode to GND |
 | `11` | RGB blue anode (via 220 Ω) | Common cathode to GND |
 
+![Wiring diagram for WiFi UDP Full RGB LED (r,g,b)](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Same RGB circuit as Day 38 (pins 9/10/11, common cathode to GND).

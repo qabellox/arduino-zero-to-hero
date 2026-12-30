@@ -1,0 +1,23 @@
+{
+  "project": "Passive Buzzer Pulse Experiment",
+  "slug": "passive-buzzer-standalone",
+  "original_source": "Passive_Buzzer/Passive_Buzzer.ino",
+  "day": "Standalone experiment",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "3",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Passive buzzer + to pin 3, − to GND.",
+    "The comment suggests swapping `delay()` for `delayMicroseconds()` to reach audible ultrasonic-range frequencies."
+  ],
+  "serial_usage": "No Serial output.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

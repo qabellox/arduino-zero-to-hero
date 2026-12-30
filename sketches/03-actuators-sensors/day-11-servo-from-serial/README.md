@@ -30,6 +30,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `9` | Servo signal (orange/yellow) | Servo power to external 5 V, brown/black to GND |
 | `5 V / GND` | Common ground | Arduino GND must connect to external supply GND |
 
+![Wiring diagram for Serial-Controlled Servo Angle](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect the servo signal wire to pin 9.

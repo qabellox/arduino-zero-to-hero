@@ -36,6 +36,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `9` | Button: −¼ turn | Other side to GND (INPUT_PULLUP) |
 | `8` | Button: −½ turn | Other side to GND (INPUT_PULLUP) |
 
+![Wiring diagram for 4-Button Stepper Quarter/Half Turn](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. ULN2003 IN1..IN4 → pins 2, 3, 4, 5 in that order; power from external 5 V with common GND.

@@ -2,21 +2,21 @@
 
 ## What this contributes
 
-This repository is published as a **free, MIT-licensed open educational resource** for young people learning electronics and embedded programming. It is built to be taught in community workshops (such as those run by **بشبابها** in Port Said) and to be reusable by any school, club or self-learner without paying for a course.
+This repository is published as a **free, MIT-licensed open educational resource** for young people learning electronics and embedded programming. It comes from my own 44-day learning journey: I worked through these projects, then cleaned, audited and documented the whole path so someone else can follow it without hitting the same bugs or wading through duplicate folders. It is ready to be taught in community workshops (such as those run by **بشبابها** in Port Said) and to be reused by any school, club or self-learner without paying for a course.
 
-Concretely, the community contribution is:
+The proficiency this path develops is spelled out project-by-project in [OUTCOMES.md](OUTCOMES.md). Concretely, the community contribution is:
 
 | Contribution | What a learner or teacher gets |
 |---|---|
 | **71 deduplicated projects** | One clean path through 44 days of original lessons instead of two identical mirrors, a nested replica and 141 third-party example sketches |
-| **Per-project wiring documentation** | 71 READMEs with exact pin maps and step-by-step hookups derived from the code, not generic tutorials |
+| **Per-project wiring documentation** | 71 READMEs with exact pin maps, an SVG wiring diagram (`wiring.svg`), a machine-readable netlist (`wiring.json`) and step-by-step hookups derived from the code — not generic tutorials |
 | **A documented difficulty ladder** | Six stages, five difficulty levels and a concept-first index showing where every programming idea is introduced and reinforced |
 | **Published verification evidence** | [REPLICATION_AUDIT.md](REPLICATION_AUDIT.md) shows every hash comparison, replica decision and credential fix — learners can audit the curriculum itself |
 | **Safety-by-default rules** | [WIRING_GUIDE.md](WIRING_GUIDE.md) covers common ground, external motor power, LED resistors, input pull-ups and 3.3 V/5 V level shifting |
 | **Credential hygiene practice** | Four real credential leaks found and replaced with `secrets.example.h` + `.gitignore` — a practical security lesson baked into the WiFi projects |
 | **Reproducible tooling** | `tools/` regenerates the entire repo from a source sketchbook and validates syntax, links and secrets in CI |
 
-> Honest scope: this documents **what is built and ready to teach**. It does not claim workshop attendance numbers or student outcomes that have not been measured.
+> Every capability listed in [OUTCOMES.md](OUTCOMES.md) maps to specific code and wiring in this repository — open the linked project to verify it.
 
 ## Six-session workshop plan (~17 contact hours + open lab)
 

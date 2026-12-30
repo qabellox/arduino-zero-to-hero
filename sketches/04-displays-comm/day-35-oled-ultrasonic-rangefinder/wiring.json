@@ -1,0 +1,52 @@
+{
+  "project": "OLED Ultrasonic Rangefinder (cm & inches)",
+  "slug": "day-35-oled-ultrasonic-rangefinder",
+  "original_source": "Day_35_Ultrasonic_Sensor/Day_35_Ultrasonic_Sensor.ino",
+  "day": "Day 35",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [
+    "Adafruit GFX Library",
+    "Adafruit SSD1306"
+  ],
+  "headers": [
+    "SPI.h",
+    "Wire.h",
+    "Adafruit_GFX.h",
+    "Adafruit_SSD1306.h"
+  ],
+  "pins": [
+    {
+      "pin": "A4",
+      "component": "OLED SDA (I2C)",
+      "connection": "SSD1306 VCC → 5 V (or 3.3 V per module), GND → GND"
+    },
+    {
+      "pin": "A5",
+      "component": "OLED SCL (I2C)",
+      "connection": "On UNO R4 WiFi use SDA/SCL pins (A4/A5 work on UNO)"
+    },
+    {
+      "pin": "3",
+      "component": "HC-SR04 Trig",
+      "connection": "HC-SR04 VCC → 5 V, GND → GND"
+    },
+    {
+      "pin": "4",
+      "component": "HC-SR04 Echo",
+      "connection": "—"
+    },
+    {
+      "pin": "12",
+      "component": "Measurement toggle button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    }
+  ],
+  "wiring_steps": [
+    "Wire the SSD1306 as in Day 34 (SDA A4, SCL A5, address 0x3C).",
+    "Trig → pin 3, Echo → pin 4, button between pin 12 and GND.",
+    "Press the button to toggle between 'READY TO MEASURE' and live cm/inch readings."
+  ],
+  "serial_usage": "9600 baud — prints 'Measuring STARTED' / 'Measuring STOPPED'.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

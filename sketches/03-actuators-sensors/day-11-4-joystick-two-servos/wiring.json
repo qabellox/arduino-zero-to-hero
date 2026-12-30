@@ -1,0 +1,53 @@
+{
+  "project": "2-Axis Joystick Pan-Tilt with Buzzer",
+  "slug": "day-11-4-joystick-two-servos",
+  "original_source": "Day_11.4_Joystick_with_Servos/Day_11.4_Joystick_with_Servos.ino",
+  "day": "Day 11.4",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [
+    "Servo (built-in)"
+  ],
+  "headers": [
+    "Servo.h"
+  ],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "Joystick VRx → Servo 1",
+      "connection": "Joystick 5 V / GND"
+    },
+    {
+      "pin": "A1",
+      "component": "Joystick VRy → Servo 2",
+      "connection": "Joystick 5 V / GND"
+    },
+    {
+      "pin": "2",
+      "component": "Joystick SW",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "9",
+      "component": "Servo 1 signal (X-axis)",
+      "connection": "External 5 V; common GND"
+    },
+    {
+      "pin": "10",
+      "component": "Servo 2 signal (Y-axis)",
+      "connection": "External 5 V; common GND"
+    },
+    {
+      "pin": "3",
+      "component": "Buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Wire joystick VRx → A0, VRy → A1, SW → pin 2, +5V/GND appropriately.",
+    "Attach servo 1 signal to pin 9 and servo 2 signal to pin 10; power both from external 5 V with common GND.",
+    "Buzzer + to pin 3, − to GND. Moving the stick aims the two servos; pressing the stick sounds the buzzer."
+  ],
+  "serial_usage": "9600 baud initialised (no required input).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

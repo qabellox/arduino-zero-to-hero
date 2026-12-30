@@ -1,0 +1,27 @@
+{
+  "project": "LED Matrix Custom Bitmaps (Smiley & Heart)",
+  "slug": "day-26-led-matrix-bitmaps",
+  "original_source": "Day_26_LED_Trial/Day_26_LED_Trial.ino",
+  "day": "Day 26",
+  "board": "Arduino UNO R4 WiFi",
+  "difficulty": 2,
+  "libraries": [
+    "Arduino_LED_Matrix (built-in on R4)"
+  ],
+  "headers": [
+    "Arduino_LED_Matrix.h"
+  ],
+  "pins": [
+    {
+      "pin": "On-board",
+      "component": "8×12 LED matrix",
+      "connection": "Built-in 8×12 LED matrix (no external wiring)"
+    }
+  ],
+  "wiring_steps": [
+    "No wiring — upload to an Arduino UNO R4 WiFi.",
+    "Each frame is `const uint32_t[3]`: 3 × 32 bits = 96 bits, enough for 8×12 = 96 LEDs."
+  ],
+  "serial_usage": "115200 baud initialised (no required input).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

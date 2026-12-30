@@ -29,6 +29,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 |---|---|---|
 | `4` | IR Receiver OUT | IR VCC → 5 V, GND → GND (add 100 Ω in series with VCC and 10 kΩ pull-up if required by module) |
 
+![Wiring diagram for IR Remote Button Decoder](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. IR receiver: VCC → 5 V, GND → GND, OUT → pin 4.

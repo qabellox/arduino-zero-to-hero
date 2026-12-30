@@ -33,6 +33,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `11` | ULN2003 IN4 | — |
 | `2` | Push button | Other side to GND (INPUT_PULLUP) |
 
+![Wiring diagram for 28BYJ-48 Stepper One Revolution per Press](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect ULN2003 inputs IN1..IN4 to pins 8, 9, 10, 11 in that exact order (`Stepper myStepper(spr, 8,9,10,11)`).

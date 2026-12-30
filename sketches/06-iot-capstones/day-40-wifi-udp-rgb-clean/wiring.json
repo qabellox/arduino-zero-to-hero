@@ -1,0 +1,39 @@
+{
+  "project": "WiFi UDP RGB LED — Cleaned-Up Revision",
+  "slug": "day-40-wifi-udp-rgb-clean",
+  "original_source": "Day_40_WIFI_RGB_LED_Improved/Day_40_WIFI_RGB_LED_Improved.ino",
+  "day": "Day 40",
+  "board": "Arduino UNO R4 WiFi",
+  "difficulty": 4,
+  "libraries": [
+    "WiFiS3 (built-in on R4 WiFi)"
+  ],
+  "headers": [
+    "WiFiS3.h",
+    "secrets.h"
+  ],
+  "pins": [
+    {
+      "pin": "8",
+      "component": "RGB red anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "9",
+      "component": "RGB green anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "10",
+      "component": "RGB blue anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "RGB LED common cathode → GND; red anode via 220 Ω → pin 8, green → 9, blue → 10.",
+    "Copy `secrets.example.h` → `secrets.h`, fill in credentials, upload, and read the IP at 9600 baud.",
+    "Send UDP `255,128,0` on port 12345; malformed packets are ignored."
+  ],
+  "serial_usage": "9600 baud — prints connection info, packet length, payload and applied colour.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

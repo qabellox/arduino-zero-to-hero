@@ -34,6 +34,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `10` | Servo 2 signal (Y-axis) | External 5 V; common GND |
 | `3` | Buzzer (+) | − to GND |
 
+![Wiring diagram for 2-Axis Joystick Pan-Tilt with Buzzer](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Wire joystick VRx → A0, VRy → A1, SW → pin 2, +5V/GND appropriately.

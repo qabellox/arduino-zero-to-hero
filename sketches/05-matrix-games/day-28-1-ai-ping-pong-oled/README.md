@@ -36,6 +36,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `6` | Passive buzzer (+) | − to GND |
 | `On-board` | 8×12 LED matrix | Built-in 8×12 LED matrix (no external wiring) |
 
+![Wiring diagram for AI Ping Pong — 5-Level Game with OLED HUD](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Wire the SSD1306 OLED to the R4 WiFi's SDA/SCL pins and 5 V/GND; the sketch probes both I2C addresses 0x3C and 0x3D.

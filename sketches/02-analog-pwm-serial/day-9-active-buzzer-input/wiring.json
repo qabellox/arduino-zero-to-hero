@@ -1,0 +1,23 @@
+{
+  "project": "Serial-Triggered Active Buzzer",
+  "slug": "day-9-active-buzzer-input",
+  "original_source": "Day_9_ Active Buzzer/Day_9_Buzzer.ino",
+  "day": "Day 9",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "8",
+      "component": "Active buzzer (+)",
+      "connection": "− to GND; HIGH = ON"
+    }
+  ],
+  "wiring_steps": [
+    "Active buzzer + to pin 8, − to GND.",
+    "Send any integer > 10 in Serial Monitor to sound the buzzer for 2 s."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — sends 'Please input your number' and waits for an integer.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

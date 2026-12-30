@@ -1,0 +1,29 @@
+{
+  "project": "PWM Dimmable LED with a Potentiometer",
+  "slug": "day-5-pwm-dimmable-led",
+  "original_source": "Day_5_Dimmable_LED/Day_5_Dimmable_LED.ino",
+  "day": "Day 5",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "Potentiometer wiper",
+      "connection": "Outer legs to 5 V and GND"
+    },
+    {
+      "pin": "9",
+      "component": "Red LED (anode via 220 Ω)",
+      "connection": "PWM pin; cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Potentiometer outer legs to 5 V / GND, wiper to A0.",
+    "LED anode via 220 Ω to PWM pin 9, cathode to GND.",
+    "Turn the knob: the printed brightness value goes from 0 to 255 and the LED follows."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. Prints the computed PWM value once per second.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

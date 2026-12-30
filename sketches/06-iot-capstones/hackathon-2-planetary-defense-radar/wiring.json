@@ -1,0 +1,61 @@
+{
+  "project": "Hackathon 2 — Planetary Defense Radar",
+  "slug": "hackathon-2-planetary-defense-radar",
+  "original_source": "Hackathon-2/Hackathon-2.ino",
+  "day": "Hackathon 2",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 5,
+  "libraries": [
+    "Servo (built-in)",
+    "Stepper (built-in)"
+  ],
+  "headers": [
+    "Servo.h",
+    "Stepper.h"
+  ],
+  "pins": [
+    {
+      "pin": "9",
+      "component": "HC-SR04 Trig",
+      "connection": "HC-SR04 VCC → 5 V, GND → GND"
+    },
+    {
+      "pin": "8",
+      "component": "HC-SR04 Echo",
+      "connection": "—"
+    },
+    {
+      "pin": "10",
+      "component": "Radar servo signal",
+      "connection": "External 5 V; common GND"
+    },
+    {
+      "pin": "2",
+      "component": "ULN2003 IN1",
+      "connection": "Defense stepper; external 5 V"
+    },
+    {
+      "pin": "4",
+      "component": "ULN2003 IN2",
+      "connection": "—"
+    },
+    {
+      "pin": "3",
+      "component": "ULN2003 IN3",
+      "connection": "—"
+    },
+    {
+      "pin": "5",
+      "component": "ULN2003 IN4",
+      "connection": "Common GND with Arduino"
+    }
+  ],
+  "wiring_steps": [
+    "HC-SR04: VCC → 5 V, GND → GND, Trig → 9, Echo → 8.",
+    "Radar servo signal → pin 10; power servo and ULN2003 from external 5 V supplies with all grounds joined to Arduino GND.",
+    "ULN2003 IN1..IN4 → pins 2, 4, 3, 5 in that exact order (`Stepper defenseStepper(2048, 2, 4, 3, 5)`).",
+    "Streams `angle,distance.` to Serial at 9600 baud so `visualizers/Radar_Processing_Visual.pde` can plot it."
+  ],
+  "serial_usage": "9600 baud — prints `angle,distance.` sweep data plus '⚠️ Meteor detected!' / 'Defense complete ✅' events.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

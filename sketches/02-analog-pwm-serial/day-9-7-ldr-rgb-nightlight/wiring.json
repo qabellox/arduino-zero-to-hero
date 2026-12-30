@@ -1,0 +1,38 @@
+{
+  "project": "Light-Activated RGB Night Light",
+  "slug": "day-9-7-ldr-rgb-nightlight",
+  "original_source": "Day_9.7_Photoresistors_with_RGB_LED/Day_9.7_Photoresistors_with_RGB_LED.ino",
+  "day": "Day 9.7",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "LDR divider midpoint",
+      "connection": "5 V → LDR → A0 → 10 kΩ → GND"
+    },
+    {
+      "pin": "8",
+      "component": "RGB red anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "9",
+      "component": "RGB green anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "10",
+      "component": "RGB blue anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Wire the LDR divider as in Day 9.6 (A0).",
+    "Wire a common-cathode RGB LED: common cathode to GND; red via 220 Ω to pin 8, green to pin 9, blue to pin 10."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — prints the live light reading.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

@@ -1,0 +1,33 @@
+{
+  "project": "Light-Tracking Servo (Sun Tracker)",
+  "slug": "day-11-2-servo-photoresistor",
+  "original_source": "Day_11.2_Servos_with_Photoresistor/Day_11.2_Servos_with_Photoresistor.ino",
+  "day": "Day 11.2",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [
+    "Servo (built-in)"
+  ],
+  "headers": [
+    "Servo.h"
+  ],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "LDR divider midpoint",
+      "connection": "5 V → LDR → A0 → 10 kΩ → GND"
+    },
+    {
+      "pin": "9",
+      "component": "Servo signal",
+      "connection": "External 5 V supply; common GND"
+    }
+  ],
+  "wiring_steps": [
+    "Build the LDR divider into A0 as in Day 9.6.",
+    "Connect servo signal to pin 9, servo power to external 5 V, and tie grounds together.",
+    "Shine a torch on the LDR and watch the servo sweep proportionally; Serial prints both values."
+  ],
+  "serial_usage": "9600 baud — prints `Light: <0-1023> | Servo Angle: <0-180>` every second.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

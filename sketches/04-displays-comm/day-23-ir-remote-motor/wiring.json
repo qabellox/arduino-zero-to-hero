@@ -1,0 +1,43 @@
+{
+  "project": "IR Remote Motor Controller",
+  "slug": "day-23-ir-remote-motor",
+  "original_source": "Day_23_IR_Sensor_With_Motor/Day_23_IR_Sensor_With_Motor.ino",
+  "day": "Day 23",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [
+    "IRremote by Armin Joachimsmeyer"
+  ],
+  "headers": [
+    "IRremote.hpp"
+  ],
+  "pins": [
+    {
+      "pin": "6",
+      "component": "IR Receiver OUT",
+      "connection": "IR VCC → 5 V, GND → GND"
+    },
+    {
+      "pin": "5",
+      "component": "Driver EN / PWM",
+      "connection": "External motor supply"
+    },
+    {
+      "pin": "4",
+      "component": "Driver IN1 (dir1)",
+      "connection": "Motor to OUT1/OUT2; common GND"
+    },
+    {
+      "pin": "3",
+      "component": "Driver IN2 (dir2)",
+      "connection": "—"
+    }
+  ],
+  "wiring_steps": [
+    "IR receiver OUT → pin 6 (moved off pin 4 to avoid colliding with the motor driver).",
+    "Motor driver: EN → 5, IN1 → 4, IN2 → 3; motor + battery to driver; tie driver GND to Arduino GND.",
+    "Press ONE (0xC) for forward at full speed, TWO (0x18) for reverse, OFF (0x45) to stop."
+  ],
+  "serial_usage": "115200 baud — prints the remote key name; change Serial Monitor baud to 115200.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

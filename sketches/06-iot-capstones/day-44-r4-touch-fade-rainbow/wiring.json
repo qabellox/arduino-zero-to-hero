@@ -1,0 +1,32 @@
+{
+  "project": "Touch Rainbow with Smooth Fade-Out",
+  "slug": "day-44-r4-touch-fade-rainbow",
+  "original_source": "Day_44_Faded_HUE_LED/Day_44_Faded_HUE_LED.ino",
+  "day": "Day 44",
+  "board": "Arduino UNO R4 WiFi",
+  "difficulty": 4,
+  "libraries": [
+    "Adafruit NeoPixel"
+  ],
+  "headers": [
+    "Adafruit_NeoPixel.h"
+  ],
+  "pins": [
+    {
+      "pin": "48",
+      "component": "Built-in NeoPixel data",
+      "connection": "On-board RGB LED"
+    },
+    {
+      "pin": "T2",
+      "component": "Built-in capacitive touch pad",
+      "connection": "Touch threshold > 20000"
+    }
+  ],
+  "wiring_steps": [
+    "No external wiring — upload to an Arduino UNO R4 WiFi.",
+    "Touch T2 repeatedly to hold full brightness; let go and watch the 5-second hold followed by a gradual fade-out."
+  ],
+  "serial_usage": "115200 baud — prints brightness and whether the rainbow is active.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

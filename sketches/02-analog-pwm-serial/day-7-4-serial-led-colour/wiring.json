@@ -1,0 +1,33 @@
+{
+  "project": "Pick an LED Colour by Serial Command",
+  "slug": "day-7-4-serial-led-colour",
+  "original_source": "Day_7.4_LED_and_Serial_Monitor/Day_7.4_LED_and_Serial_Monitor.ino",
+  "day": "Day 7.4",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "2",
+      "component": "Red LED (anode via 220 Ω)",
+      "connection": "Cathode to GND"
+    },
+    {
+      "pin": "7",
+      "component": "Blue LED (anode via 220 Ω)",
+      "connection": "Cathode to GND"
+    },
+    {
+      "pin": "12",
+      "component": "Yellow LED (anode via 220 Ω)",
+      "connection": "Cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Connect each LED cathode to GND and anode via 220 Ω to pins 2, 7 and 12.",
+    "Send a colour name in Serial Monitor; invalid input prints 'Please Try Again'."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — accepts Red/red, Blue/blue, Yellow/yellow.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

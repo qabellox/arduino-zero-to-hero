@@ -29,6 +29,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 |---|---|---|
 | `On-board` | 8×12 LED matrix | Built-in 8×12 LED matrix (no external wiring) |
 
+![Wiring diagram for LED Matrix Scrolling Name Banner](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. No wiring: select **Tools → Board → Arduino UNO R4 WiFi** and upload.

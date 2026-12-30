@@ -1,0 +1,45 @@
+{
+  "project": "74HC595 Shift Register 8-LED Chaser",
+  "slug": "day-17-shift-register-8-led",
+  "original_source": "Day_17_Shift_Register/Day_17_Shift_Register.ino",
+  "day": "Day 17",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "11",
+      "component": "74HC595 RCLK (latch)",
+      "connection": "Pin 12 of IC"
+    },
+    {
+      "pin": "9",
+      "component": "74HC595 SRCLK (clock)",
+      "connection": "Pin 11 of IC"
+    },
+    {
+      "pin": "12",
+      "component": "74HC595 SER (data)",
+      "connection": "Pin 14 of IC"
+    },
+    {
+      "pin": "74HC595 Q0–Q7",
+      "component": "8 LEDs via 220 Ω",
+      "connection": "Each output to an LED anode; cathodes to GND"
+    },
+    {
+      "pin": "74HC595 VCC/GND",
+      "component": "5 V / GND",
+      "connection": "Pin 16 → 5 V, pin 8 → GND, pin 13 (OE) → GND, pin 10 (SRCLR) → 5 V"
+    }
+  ],
+  "wiring_steps": [
+    "74HC595 pin 16 → 5 V, pin 8 → GND, pin 13 (OE) → GND, pin 10 (SRCLR) → 5 V; add 0.1 µF across VCC/GND.",
+    "SER (14) → pin 12, SRCLK (11) → pin 9, RCLK (12) → pin 11.",
+    "Connect Q0–Q7 each through 220 Ω to an LED anode; all cathodes to GND.",
+    "Each pattern is latched low→high, so the LEDs chase one at a time every 750 ms."
+  ],
+  "serial_usage": "No Serial output (the original only called `Serial.print(9600)` in setup).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

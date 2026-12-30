@@ -1,0 +1,38 @@
+{
+  "project": "Tilt-Switch Safety Cutoff for DC Motor",
+  "slug": "day-16-2-dc-motor-tilt",
+  "original_source": "Day_16_DC_motor_with_Tilt_Switch/Day_16_DC_motor_with_Tilt_Switch.ino",
+  "day": "Day 16 (variant)",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "7",
+      "component": "Tilt switch",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "5",
+      "component": "Driver EN / PWM",
+      "connection": "External motor supply"
+    },
+    {
+      "pin": "4",
+      "component": "Driver IN1",
+      "connection": "Motor to OUT1/OUT2"
+    },
+    {
+      "pin": "3",
+      "component": "Driver IN2",
+      "connection": "Common GND"
+    }
+  ],
+  "wiring_steps": [
+    "Tilt switch between pin 7 and GND; motor driver IN1 → 4, IN2 → 3, EN → 5; common GND.",
+    "Tilt the enclosure to start/stop — a simple tip-over safety interlock."
+  ],
+  "serial_usage": "No Serial output.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

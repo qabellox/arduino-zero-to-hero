@@ -1,0 +1,32 @@
+{
+  "project": "Capacitive-Touch Rainbow on Built-in NeoPixel",
+  "slug": "day-42-r4-touch-rainbow-neopixel",
+  "original_source": "Day_42_Built_in_RGB_LED/Day_42_Built_in_RGB_LED.ino",
+  "day": "Day 42",
+  "board": "Arduino UNO R4 WiFi",
+  "difficulty": 3,
+  "libraries": [
+    "Adafruit NeoPixel"
+  ],
+  "headers": [
+    "Adafruit_NeoPixel.h"
+  ],
+  "pins": [
+    {
+      "pin": "48",
+      "component": "Built-in NeoPixel data",
+      "connection": "On-board RGB LED on UNO R4 WiFi"
+    },
+    {
+      "pin": "T2",
+      "component": "Built-in capacitive touch pad",
+      "connection": "Touch threshold > 20000"
+    }
+  ],
+  "wiring_steps": [
+    "No external wiring — upload to an Arduino UNO R4 WiFi.",
+    "Touch the board's T2 pad; the rainbow runs for 10 s after the last touch, then turns off."
+  ],
+  "serial_usage": "115200 baud — prints 'Rainbow running...' / 'LED off'.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

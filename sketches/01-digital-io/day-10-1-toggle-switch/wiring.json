@@ -1,0 +1,29 @@
+{
+  "project": "Push Button as a Toggle Switch (Edge Detection)",
+  "slug": "day-10-1-toggle-switch",
+  "original_source": "Day_10.1_PushButton_as_a_Toggle_Switch/Day_10.1_PushButton_as_a_Toggle_Switch.ino",
+  "day": "Day 10.1",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "2",
+      "component": "Push button",
+      "connection": "Other side to GND (internal pull-up enabled)"
+    },
+    {
+      "pin": "8",
+      "component": "Red LED (anode via 220 Ω)",
+      "connection": "Cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Connect the LED anode through a 220 Ω resistor to pin 8 and cathode to GND.",
+    "Wire the button between pin 2 and GND. The sketch uses `INPUT_PULLUP`, so no external resistor is needed.",
+    "Press and release: the LED changes state once per release, not continuously while held."
+  ],
+  "serial_usage": "9600 baud — reserved for debugging; no required input.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

@@ -1,0 +1,53 @@
+{
+  "project": "Serial Calculator with LCD Output",
+  "slug": "day-19-lcd-calculator",
+  "original_source": "Day_19_LCD_Calculator/Day_19_LCD_Calculator.ino",
+  "day": "Day 19",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [
+    "LiquidCrystal (built-in)"
+  ],
+  "headers": [
+    "LiquidCrystal.h"
+  ],
+  "pins": [
+    {
+      "pin": "7",
+      "component": "LCD RS",
+      "connection": "LCD VSS → GND, VDD → 5 V"
+    },
+    {
+      "pin": "8",
+      "component": "LCD E",
+      "connection": "LCD V0 → 10 kΩ contrast potentiometer wiper"
+    },
+    {
+      "pin": "9",
+      "component": "LCD D4",
+      "connection": "LCD LED+ via 220 Ω to 5 V, LED− to GND"
+    },
+    {
+      "pin": "10",
+      "component": "LCD D5",
+      "connection": "HD44780 in 4-bit mode"
+    },
+    {
+      "pin": "11",
+      "component": "LCD D6",
+      "connection": "—"
+    },
+    {
+      "pin": "12",
+      "component": "LCD D7",
+      "connection": "—"
+    }
+  ],
+  "wiring_steps": [
+    "Wire the LCD exactly as in Day 18 (RS 7, E 8, D4–D7 → 9–12, contrast pot, backlight resistor).",
+    "Open Serial Monitor at 9600 baud and send the first number, second number, then `+`, `-`, `*` or `/` when prompted.",
+    "After showing the answer for 5 seconds the calculator restarts."
+  ],
+  "serial_usage": "9600 baud — interactive: number, number, operator. Set line ending to 'Newline' or press Send.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

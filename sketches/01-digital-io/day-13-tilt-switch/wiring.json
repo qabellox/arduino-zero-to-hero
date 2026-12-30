@@ -1,0 +1,34 @@
+{
+  "project": "Tilt Sensor LED Indicator",
+  "slug": "day-13-tilt-switch",
+  "original_source": "Day_13_Tilt_Switches_/Day_13_Tilt_Switches_.ino",
+  "day": "Day 13",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "2",
+      "component": "Tilt switch",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "3",
+      "component": "Red LED (anode via 220 Ω)",
+      "connection": "Cathode to GND — level state"
+    },
+    {
+      "pin": "4",
+      "component": "Blue LED (anode via 220 Ω)",
+      "connection": "Cathode to GND — tilted state"
+    }
+  ],
+  "wiring_steps": [
+    "Connect one leg of the tilt switch to pin 2 and the other to GND.",
+    "Connect red LED anode via 220 Ω to pin 3, blue LED anode via 220 Ω to pin 4, both cathodes to GND.",
+    "Tilt the board: the printed `0`/`1` at 9600 baud changes and the active LED swaps."
+  ],
+  "serial_usage": "9600 baud — prints `0` when tilted (LOW) and `1` when level (HIGH), every 100 ms.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

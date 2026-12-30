@@ -1,0 +1,64 @@
+{
+  "project": "Hackathon — Asteroid Impact Simulator",
+  "slug": "hackathon-asteroid-impact-sim",
+  "original_source": "Hackathon-Arduino-simulation/Hackathon-Arduino-simulation.ino",
+  "day": "Hackathon",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 5,
+  "libraries": [
+    "Adafruit GFX Library",
+    "Adafruit SSD1306",
+    "Adafruit NeoPixel"
+  ],
+  "headers": [
+    "Wire.h",
+    "Adafruit_GFX.h",
+    "Adafruit_SSD1306.h",
+    "Adafruit_NeoPixel.h"
+  ],
+  "pins": [
+    {
+      "pin": "SDA",
+      "component": "SSD1306 OLED SDA",
+      "connection": "OLED VCC → 5 V, GND → GND"
+    },
+    {
+      "pin": "SCL",
+      "component": "SSD1306 OLED SCL",
+      "connection": "I2C address 0x3C (0x3D fallback)"
+    },
+    {
+      "pin": "6",
+      "component": "WS2812 strip DIN",
+      "connection": "Strip VCC to external 5 V, GND to Arduino GND; 330 Ω on data line, 1000 µF across strip power"
+    },
+    {
+      "pin": "2",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    },
+    {
+      "pin": "3",
+      "component": "Land / Ocean toggle button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "A0",
+      "component": "Size potentiometer wiper",
+      "connection": "Outer legs to 5 V and GND"
+    },
+    {
+      "pin": "A1",
+      "component": "Velocity potentiometer wiper",
+      "connection": "Outer legs to 5 V and GND"
+    }
+  ],
+  "wiring_steps": [
+    "Wire SSD1306 OLED to A4/A5 (SDA/SCL on UNO) and 5 V/GND; address 0x3C with 0x3D fallback.",
+    "WS2812 strip DIN → pin 6 via 330 Ω; power strip from external 5 V, tie GND to Arduino GND and add 1000 µF across strip power/GND.",
+    "Buzzer + → pin 2, − → GND; button between pin 3 and GND; size pot wiper → A0, velocity pot wiper → A1 (outer legs to 5 V/GND).",
+    "Turn the pots to change impact energy; press the button to toggle Land/Ocean mode."
+  ],
+  "serial_usage": "9600 baud — prints size, velocity, energy, intensity % and Land/Ocean mode.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

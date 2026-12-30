@@ -30,6 +30,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `7` | Blue LED (anode via 220 Ω) | Cathode to GND |
 | `12` | Yellow LED (anode via 220 Ω) | Cathode to GND |
 
+![Wiring diagram for Pick an LED Colour by Serial Command](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect each LED cathode to GND and anode via 220 Ω to pins 2, 7 and 12.

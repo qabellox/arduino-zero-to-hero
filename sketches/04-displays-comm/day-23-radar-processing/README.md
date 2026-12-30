@@ -33,6 +33,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `7` | Passive buzzer (+) | − to GND |
 | `8` | Alarm LED (via 220 Ω) | Cathode to GND |
 
+![Wiring diagram for Sweeping Ultrasonic Radar + Processing Plot](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. HC-SR04: VCC → 5 V, GND → GND, Trig → pin 10, Echo → pin 11.

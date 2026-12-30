@@ -1,0 +1,29 @@
+{
+  "project": "Bouncing Ball Frame-Buffer Animation",
+  "slug": "day-27-bouncing-ball",
+  "original_source": "Day_27_Bouncing_Ball/Day_27_Bouncing_Ball.ino",
+  "day": "Day 27",
+  "board": "Arduino UNO R4 WiFi",
+  "difficulty": 3,
+  "libraries": [
+    "ArduinoGraphics (built-in on R4)",
+    "Arduino_LED_Matrix (built-in on R4)"
+  ],
+  "headers": [
+    "ArduinoGraphics.h",
+    "Arduino_LED_Matrix.h"
+  ],
+  "pins": [
+    {
+      "pin": "On-board",
+      "component": "8×12 LED matrix",
+      "connection": "Built-in 8×12 LED matrix (no external wiring)"
+    }
+  ],
+  "wiring_steps": [
+    "No wiring — upload to an Arduino UNO R4 WiFi.",
+    "Change `dt = 100` to speed up or slow down the ball; change `deltaX`/`deltaY` for diagonal vs steeper bounces."
+  ],
+  "serial_usage": "9600 baud initialised (no required input).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

@@ -1,0 +1,23 @@
+{
+  "project": "Blink LED N Times from Serial Input",
+  "slug": "day-7-serial-blink-count",
+  "original_source": "Day_7_Reading_Numbers_From_Serial_Monitor/Day_7_Reading_Numbers_From_Serial_Monitor.ino",
+  "day": "Day 7",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "12",
+      "component": "Red LED (anode via 220 Ω)",
+      "connection": "Cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "LED anode via 220 Ω to pin 12, cathode to GND.",
+    "Type a number in Serial Monitor (with 'Send' or Enter) to set the blink count."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — sends 'How Many Times Do You Want The LED to Blink?' and waits for a number.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

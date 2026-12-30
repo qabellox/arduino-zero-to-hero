@@ -1,0 +1,39 @@
+{
+  "project": "Touch-Activated RGB Hue Cycle (No Library)",
+  "slug": "day-43-r4-touch-rgb-hue",
+  "original_source": "Day_43_RGB_Hue/Day_43_RGB_Hue.ino",
+  "day": "Day 43",
+  "board": "Arduino UNO R4 WiFi",
+  "difficulty": 3,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "15",
+      "component": "RGB red anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "16",
+      "component": "RGB green anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "17",
+      "component": "RGB blue anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "T2",
+      "component": "Capacitive touch pad",
+      "connection": "Touch threshold > 20000"
+    }
+  ],
+  "wiring_steps": [
+    "Common-cathode RGB LED: cathode to GND; red via 220 Ω to pin 15, green to 16, blue to 17.",
+    "Hold a finger on T2 to run the 768-step hue cycle; release to turn all three channels off.",
+    "Compare with Day 42: this sketch builds the rainbow from raw PWM instead of HSV/NeoPixel library calls."
+  ],
+  "serial_usage": "115200 baud initialised (no required input).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

@@ -31,6 +31,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `4` | Mode button | Other side to GND (INPUT_PULLUP) |
 | `A0` | Speed potentiometer wiper | Outer legs to 5 V and GND |
 
+![Wiring diagram for 3-State DC Motor Controller (Forward / Stop / Reverse)](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. IN1 → pin 10, IN2 → pin 9; motor and battery to the driver; tie driver GND to Arduino GND.

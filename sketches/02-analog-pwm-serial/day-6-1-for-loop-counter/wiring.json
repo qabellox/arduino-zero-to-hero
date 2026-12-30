@@ -1,0 +1,16 @@
+{
+  "project": "For Loop Counter on Serial Monitor",
+  "slug": "day-6-1-for-loop-counter",
+  "original_source": "Day_6.1_For Loops/Day_6.1_For Loops.ino",
+  "day": "Day 6.1",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [],
+  "wiring_steps": [
+    "No external hardware — just connect the board by USB and open Serial Monitor."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. Prints 1…10 followed by an empty line each cycle.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

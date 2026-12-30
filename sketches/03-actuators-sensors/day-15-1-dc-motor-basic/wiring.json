@@ -1,0 +1,34 @@
+{
+  "project": "DC Motor Forward at Full Speed",
+  "slug": "day-15-1-dc-motor-basic",
+  "original_source": "Day_15__DC_Motor/Day_15__DC_Motor.ino",
+  "day": "Day 15",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "5",
+      "component": "Driver EN / PWM speed",
+      "connection": "Driver motor supply to external battery"
+    },
+    {
+      "pin": "4",
+      "component": "Driver IN1 (dir1)",
+      "connection": "Motor across driver OUT1/OUT2"
+    },
+    {
+      "pin": "3",
+      "component": "Driver IN2 (dir2)",
+      "connection": "Common GND with Arduino"
+    }
+  ],
+  "wiring_steps": [
+    "Connect motor to the driver's OUT1/OUT2 terminals and an external battery to the driver's motor supply.",
+    "Wire IN1 → pin 4, IN2 → pin 3, EN/PWM → pin 5, and tie driver GND to Arduino GND.",
+    "IN1=HIGH / IN2=LOW selects forward; swapping them reverses the motor."
+  ],
+  "serial_usage": "9600 baud initialised (no required input).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

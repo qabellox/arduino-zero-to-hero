@@ -1,0 +1,34 @@
+{
+  "project": "Serial-Controlled RGB LED (12 Colours)",
+  "slug": "day-8-serial-rgb-led",
+  "original_source": "Day_8_RGB_LED/Day_8_RGB_LED/Day_8_RGB_LED.ino",
+  "day": "Day 8",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "11",
+      "component": "RGB red anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "9",
+      "component": "RGB green anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "10",
+      "component": "RGB blue anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Common-cathode RGB LED: connect the longest pin (common cathode) to GND.",
+    "Put a 220 Ω resistor on each colour anode: red → pin 11, green → pin 9, blue → pin 10 (all PWM pins).",
+    "Send colour names in Serial Monitor at 9600 baud; type 'off' to turn everything off."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — sends 'What Colour Do You Want?' and accepts the colour list above.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

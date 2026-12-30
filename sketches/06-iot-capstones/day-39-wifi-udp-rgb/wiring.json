@@ -1,0 +1,39 @@
+{
+  "project": "WiFi UDP Full RGB LED (r,g,b)",
+  "slug": "day-39-wifi-udp-rgb",
+  "original_source": "Day_39_WIFI_RGB_LED/Day_39_WIFI_RGB_LED.ino",
+  "day": "Day 39",
+  "board": "Arduino UNO R4 WiFi",
+  "difficulty": 4,
+  "libraries": [
+    "WiFiS3 (built-in on R4 WiFi)"
+  ],
+  "headers": [
+    "WiFiS3.h",
+    "secrets.h"
+  ],
+  "pins": [
+    {
+      "pin": "9",
+      "component": "RGB red anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "10",
+      "component": "RGB green anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "11",
+      "component": "RGB blue anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Same RGB circuit as Day 38 (pins 9/10/11, common cathode to GND).",
+    "Copy `secrets.example.h` → `secrets.h`, fill in WiFi credentials, upload, and note the IP at 9600 baud.",
+    "Send `255,0,128` (RGB) or `100` (all channels) to UDP port 12345."
+  ],
+  "serial_usage": "9600 baud — prints the received packet and the reply string.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

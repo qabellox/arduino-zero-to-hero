@@ -33,6 +33,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `4` | HC-SR04 Echo | — |
 | `12` | Measurement toggle button | Other side to GND (INPUT_PULLUP) |
 
+![Wiring diagram for OLED Ultrasonic Rangefinder (cm & inches)](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Wire the SSD1306 as in Day 34 (SDA A4, SCL A5, address 0x3C).

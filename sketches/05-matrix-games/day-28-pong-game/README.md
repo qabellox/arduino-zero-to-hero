@@ -32,6 +32,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `6` | Passive buzzer (+) | − to GND |
 | `On-board` | 8×12 LED matrix | Built-in 8×12 LED matrix (no external wiring) |
 
+![Wiring diagram for Pong on the LED Matrix (2 Buttons + Buzzer)](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Button 1 between pin 8 and GND (move paddle up); button 2 between pin 7 and GND (move paddle down).

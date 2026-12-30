@@ -1,0 +1,28 @@
+{
+  "project": "Light-Controlled Buzzer Pulse",
+  "slug": "day-9-8-ldr-buzzer-pulse",
+  "original_source": "Day_9.8_Photoresistor_with_Buzzer/Day_9.8_Photoresistor_with_Buzzer.ino",
+  "day": "Day 9.8",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "LDR divider midpoint",
+      "connection": "5 V → LDR → A0 → 10 kΩ → GND"
+    },
+    {
+      "pin": "8",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Wire the LDR voltage divider to A0 and passive buzzer + to pin 8, − to GND.",
+    "Cover the LDR and uncover it to hear the buzz cadence change."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — prints the raw light level.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

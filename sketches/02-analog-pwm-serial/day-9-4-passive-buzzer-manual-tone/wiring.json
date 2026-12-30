@@ -1,0 +1,28 @@
+{
+  "project": "Manual Square-Wave Pitch with Potentiometer",
+  "slug": "day-9-4-passive-buzzer-manual-tone",
+  "original_source": "Day_9.4_Passive_Buzzer_with_Potentiometer/Day_9.4_Passive_Buzzer_with_Potentiometer.ino",
+  "day": "Day 9.4",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "Potentiometer wiper",
+      "connection": "Outer legs to 5 V and GND"
+    },
+    {
+      "pin": "8",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Potentiometer wiper to A0, outer legs to 5 V / GND; passive buzzer + to pin 8, − to GND.",
+    "Turning the knob changes the delay and hence the pitch continuously."
+  ],
+  "serial_usage": "No Serial output.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

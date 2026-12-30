@@ -30,6 +30,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `3` | Red LED (anode via 220 Ω) | Cathode to GND — level state |
 | `4` | Blue LED (anode via 220 Ω) | Cathode to GND — tilted state |
 
+![Wiring diagram for Tilt Sensor LED Indicator](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect one leg of the tilt switch to pin 2 and the other to GND.

@@ -64,6 +64,7 @@ An A-to-Z, project-driven Arduino curriculum rebuilt from **71 original student 
 | Metric | Value |
 |---|---|
 | Canonical polished sketches | **{len(manifest)}** |
+| Wiring diagrams & netlists | **71 `wiring.svg` + 71 `wiring.json`** |
 | Learning stages | **6** (difficulty 1 → 5) |
 | Target boards | Arduino UNO, Arduino UNO R4 WiFi, AI-Thinker ESP32-CAM |
 | Companion desktop visualizers | 2 Processing `.pde` radar plots |
@@ -80,6 +81,7 @@ The original folders contained a full **mirror copy** of the entire sketchbook, 
 
 | Document | Purpose |
 |---|---|
+| [OUTCOMES.md](OUTCOMES.md) | Proficiency ladder by stage, mapped to the exact projects that demonstrate each skill |
 | [PRESENTATION.md](PRESENTATION.md) | 10-minute university talk track, slide-by-slide script, live demo options and Q&A |
 | [SHOWCASE.md](SHOWCASE.md) | Five capstone systems with architecture diagrams, exact line counts and skills demonstrated |
 | [COMMUNITY_IMPACT.md](COMMUNITY_IMPACT.md) | Six-session workshop plan (~17 h), rough parts budget, facilitator safety checklist |
@@ -97,7 +99,7 @@ The original folders contained a full **mirror copy** of the entire sketchbook, 
 
 ## Start here
 
-1. Read [ROADMAP.md](ROADMAP.md) for the recommended order, difficulty curve and concept ladder.
+1. Read [OUTCOMES.md](OUTCOMES.md) for what this path teaches, then [ROADMAP.md](ROADMAP.md) for the recommended order, difficulty curve and concept ladder.
 2. Read [HARDWARE.md](HARDWARE.md) and [WIRING_GUIDE.md](WIRING_GUIDE.md) before your first circuit.
 3. Read [LIBRARIES.md](LIBRARIES.md) and install the libraries you need (none are vendored here).
 4. Open any sketch folder's `README.md` — each one lists the board, parts, exact pin map, step-by-step wiring, Serial Monitor usage, and what was fixed from the original.

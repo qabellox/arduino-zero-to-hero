@@ -1,0 +1,44 @@
+{
+  "project": "Two-Button DC Motor Speed & Direction",
+  "slug": "day-15-2-dc-motor-two-buttons",
+  "original_source": "Day_15_DC_Motor_with_Push_Buttons/Day_15_DC_Motor_with_Push_Buttons.ino",
+  "day": "Day 15",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "5",
+      "component": "Driver EN / PWM",
+      "connection": "External motor supply"
+    },
+    {
+      "pin": "4",
+      "component": "Driver IN1",
+      "connection": "Motor to OUT1/OUT2"
+    },
+    {
+      "pin": "3",
+      "component": "Driver IN2",
+      "connection": "Common GND"
+    },
+    {
+      "pin": "8",
+      "component": "Forward button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "9",
+      "component": "Reverse button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    }
+  ],
+  "wiring_steps": [
+    "Connect IN1 → pin 4, IN2 → pin 3, EN/PWM → pin 5; motor and battery to the driver; common GND with Arduino.",
+    "Button 1 between pin 8 and GND (forward), button 2 between pin 9 and GND (reverse).",
+    "Hold a button to ramp speed quickly by 100 up to 100, then by 10 to 255; release both to stop."
+  ],
+  "serial_usage": "9600 baud initialised (no required input).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

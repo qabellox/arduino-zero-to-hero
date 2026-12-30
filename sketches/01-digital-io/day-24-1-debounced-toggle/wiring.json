@@ -1,0 +1,28 @@
+{
+  "project": "Clean Debounced Toggle Switch",
+  "slug": "day-24-1-debounced-toggle",
+  "original_source": "Day_24.1_Toggle_Switch/Day_24.1_Toggle_Switch.ino",
+  "day": "Day 24.1",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "7",
+      "component": "Push button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "2",
+      "component": "Red LED (anode via 220 Ω)",
+      "connection": "Cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Button between pin 7 and GND; LED anode via 220 Ω to pin 2, cathode to GND.",
+    "Each clean press flips the LED ON or OFF exactly once."
+  ],
+  "serial_usage": "No Serial output.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

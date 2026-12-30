@@ -29,6 +29,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `2` | Push button | Other side to GND (internal pull-up enabled) |
 | `8` | Red LED (anode via 220 Ω) | Cathode to GND |
 
+![Wiring diagram for Push Button as a Toggle Switch (Edge Detection)](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect the LED anode through a 220 Ω resistor to pin 8 and cathode to GND.

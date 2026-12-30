@@ -28,6 +28,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 |---|---|---|
 | `A0` | LDR divider midpoint | 5 V → LDR → A0 → 10 kΩ → GND |
 
+![Wiring diagram for Reading a Photoresistor (LDR)](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Build a voltage divider: 5 V to one leg of the LDR, the other leg to A0.

@@ -29,6 +29,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `2` | PIR OUT | PIR VCC → 5 V (or 9 V per module), GND → GND |
 | `3` | Buzzer (+) | − to GND |
 
+![Wiring diagram for PIR Motion Intruder Alarm](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. HC-SR501: VCC → 5 V, GND → GND, OUT → pin 2. Allow ~30–60 s warm-up after power-on.

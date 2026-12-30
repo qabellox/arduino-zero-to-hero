@@ -10,7 +10,7 @@ ADC, voltage dividers, PWM dimming, for/while loops, String parsing, functions, 
 **Prerequisites:** Stage 1 (digitalRead / digitalWrite).
 **Milestone build:** Light-to-pitch theremin (`day-9-9-photo-buzzer-smoothed`) and grades sorter (`day-29-grades-calculator`)
 
-Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage, and the fixes made to the original sketch.
+Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (wiring diagram), `wiring.json` (netlist) and the polished `.ino` code.
 
 ## Projects in this stage (25)
 

@@ -32,6 +32,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A4` | BMP085 SDA (shared I2C bus) | BMP085 VCC → 3.3 V (5 V tolerant on many breakouts), GND → GND |
 | `A5` | BMP085 SCL (shared I2C bus) | Both I2C devices share SDA/SCL; address 0x77 |
 
+![Wiring diagram for BMP085 Pressure & Temperature on OLED](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Wire the SSD1306 and BMP085 in parallel onto the I2C bus: SDA → A4, SCL → A5, common 5 V/GND (use 3.3 V for a bare BMP085).

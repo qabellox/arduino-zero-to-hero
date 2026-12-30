@@ -1,0 +1,62 @@
+{
+  "project": "4-Button Stepper Quarter/Half Turn",
+  "slug": "day-33-stepper-four-buttons",
+  "original_source": "Day_33_Stepper_Motor/Day_33_Stepper_Motor.ino",
+  "day": "Day 33",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [
+    "Stepper (built-in)"
+  ],
+  "headers": [
+    "Stepper.h"
+  ],
+  "pins": [
+    {
+      "pin": "2",
+      "component": "ULN2003 IN1",
+      "connection": "ULN2003 VCC → external 5 V, GND → Arduino GND"
+    },
+    {
+      "pin": "3",
+      "component": "ULN2003 IN2",
+      "connection": "Motor to driver"
+    },
+    {
+      "pin": "4",
+      "component": "ULN2003 IN3",
+      "connection": "—"
+    },
+    {
+      "pin": "5",
+      "component": "ULN2003 IN4",
+      "connection": "—"
+    },
+    {
+      "pin": "11",
+      "component": "Button: +¼ turn",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "10",
+      "component": "Button: +½ turn",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "9",
+      "component": "Button: −¼ turn",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "8",
+      "component": "Button: −½ turn",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    }
+  ],
+  "wiring_steps": [
+    "ULN2003 IN1..IN4 → pins 2, 3, 4, 5 in that order; power from external 5 V with common GND.",
+    "Wire buttons from pins 11, 10, 9, 8 to GND (quarter forward, half forward, quarter back, half back)."
+  ],
+  "serial_usage": "No Serial output.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

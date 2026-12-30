@@ -32,6 +32,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `4` | Driver IN1 (dir1) | Motor to OUT1/OUT2; common GND |
 | `3` | Driver IN2 (dir2) | — |
 
+![Wiring diagram for IR Remote Motor Controller](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. IR receiver OUT → pin 6 (moved off pin 4 to avoid colliding with the motor driver).

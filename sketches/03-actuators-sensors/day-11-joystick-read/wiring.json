@@ -1,0 +1,34 @@
+{
+  "project": "Reading a 2-Axis Joystick",
+  "slug": "day-11-joystick-read",
+  "original_source": "Day_11_Joystick/Day_11_Joystick.ino",
+  "day": "Day 11",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "Joystick VRx",
+      "connection": "Joystick 5 V and GND"
+    },
+    {
+      "pin": "A1",
+      "component": "Joystick VRy",
+      "connection": "Joystick 5 V and GND"
+    },
+    {
+      "pin": "2",
+      "component": "Joystick SW (button)",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    }
+  ],
+  "wiring_steps": [
+    "Connect VRx → A0, VRy → A1, joystick +5V → 5 V, GND → GND.",
+    "Connect the button pin SW → pin 2 (the other switch side to GND; `INPUT_PULLUP` handles the pull-up).",
+    "Move the stick and press it; watch X, Y and switch state at 9600 baud (centre ≈ 512)."
+  ],
+  "serial_usage": "9600 baud — prints `X Value`, `Y Value` and `Switch State is` every 500 ms.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

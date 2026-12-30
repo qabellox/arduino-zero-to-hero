@@ -1,0 +1,23 @@
+{
+  "project": "Two-Speed Active Buzzer Pulses",
+  "slug": "day-9-3-active-buzzer-two-rates",
+  "original_source": "Day_9.3_Changing_Tone_of_Active_Buzzer/Day_9.3_Changing_Tone_of_Active_Buzzer.ino",
+  "day": "Day 9.3",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "8",
+      "component": "Active buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Active buzzer + to pin 8, − to GND.",
+    "Compare the brisk and slower pulse trains; note this is rate modulation, not true frequency synthesis."
+  ],
+  "serial_usage": "No Serial output.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

@@ -8,7 +8,7 @@ Checks:
 - no vendored third-party library folders
 """
 import os, sys, re, json
-from collections import Counter
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*.*?\*/|//[^\n]*', re.S)
@@ -45,6 +45,24 @@ def check():
         for a, b in [("{", "}"), ("(", ")"), ("[", "]")]:
             if body.count(a) != body.count(b):
                 errors.append(f"{m['slug']}: unbalanced {a}{b} ({body.count(a)} vs {body.count(b)})")
+        svg = os.path.join(folder, "wiring.svg")
+        net = os.path.join(folder, "wiring.json")
+        if not os.path.isfile(svg):
+            errors.append(f"{m['slug']}: missing wiring.svg")
+        else:
+            try:
+                ET.parse(svg)
+            except ET.ParseError as exc:
+                errors.append(f"{m['slug']}: invalid wiring.svg ({exc})")
+        if not os.path.isfile(net):
+            errors.append(f"{m['slug']}: missing wiring.json")
+        else:
+            try:
+                data = json.load(open(net, encoding="utf-8"))
+                if data.get("slug") != m["slug"] or "pins" not in data:
+                    errors.append(f"{m['slug']}: wiring.json mismatch")
+            except json.JSONDecodeError as exc:
+                errors.append(f"{m['slug']}: invalid wiring.json ({exc})")
 
     for rel, txt in texts:
         if rel.endswith(".md"):
@@ -73,4 +91,4 @@ if __name__ == "__main__":
         for e in errs:
             print(" -", e)
         sys.exit(1)
-    print("QA PASSED: 71 sketches, balanced syntax, all links valid, no credentials, no vendored libraries.")
+    print("QA PASSED: 71 sketches, 71 SVG wiring diagrams, 71 netlists, balanced syntax, all links valid, no credentials, no vendored libraries.")

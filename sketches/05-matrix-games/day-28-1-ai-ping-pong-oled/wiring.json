@@ -1,0 +1,71 @@
+{
+  "project": "AI Ping Pong — 5-Level Game with OLED HUD",
+  "slug": "day-28-1-ai-ping-pong-oled",
+  "original_source": "Day_28.1_AI_Ping_Pong/Day_28.1_AI_Ping_Pong.ino",
+  "day": "Day 28.1",
+  "board": "Arduino UNO R4 WiFi",
+  "difficulty": 5,
+  "libraries": [
+    "ArduinoGraphics (built-in on R4)",
+    "Arduino_LED_Matrix (built-in on R4)",
+    "Adafruit GFX Library",
+    "Adafruit SSD1306"
+  ],
+  "headers": [
+    "ArduinoGraphics.h",
+    "Arduino_LED_Matrix.h",
+    "Wire.h",
+    "Adafruit_GFX.h",
+    "Adafruit_SSD1306.h"
+  ],
+  "pins": [
+    {
+      "pin": "SDA",
+      "component": "SSD1306 OLED SDA",
+      "connection": "OLED VCC → 5 V, GND → GND"
+    },
+    {
+      "pin": "SCL",
+      "component": "SSD1306 OLED SCL",
+      "connection": "R4 WiFi uses the dedicated SDA/SCL pins for I2C (address 0x3C/0x3D)"
+    },
+    {
+      "pin": "8",
+      "component": "Up button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "7",
+      "component": "Down button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "5",
+      "component": "YES / Pause button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "4",
+      "component": "NO / Pause button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "6",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    },
+    {
+      "pin": "On-board",
+      "component": "8×12 LED matrix",
+      "connection": "Built-in 8×12 LED matrix (no external wiring)"
+    }
+  ],
+  "wiring_steps": [
+    "Wire the SSD1306 OLED to the R4 WiFi's SDA/SCL pins and 5 V/GND; the sketch probes both I2C addresses 0x3C and 0x3D.",
+    "Buttons: 8 (up), 7 (down), 5 (YES/pause), 4 (NO/pause), each between its pin and GND.",
+    "Passive buzzer + to pin 6, − to GND.",
+    "Press any button to start; win 11 points to advance a level (up to level 5); YES/NO confirm restart or next level. If no OLED is found the game still runs on the matrix with an error beep."
+  ],
+  "serial_usage": "9600 baud — prints 'SSD1306 OLED not found!' if the optional display is missing.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

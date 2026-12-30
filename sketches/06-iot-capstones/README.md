@@ -10,7 +10,7 @@ WiFiS3 UDP control, capacitive touch, HSV/NeoPixel fades, ESP32-CAM web stream, 
 **Prerequisites:** Stages 1–5; copy `secrets.example.h` → `secrets.h` locally for any WiFi sketch.
 **Milestone build:** ESP32-CAM web streamer (`esp32-cam-web-server`) and Asteroid Impact Simulator (`hackathon-asteroid-impact-sim`)
 
-Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage, and the fixes made to the original sketch.
+Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (wiring diagram), `wiring.json` (netlist) and the polished `.ino` code.
 
 ## Projects in this stage (9)
 

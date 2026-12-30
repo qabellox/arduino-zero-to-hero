@@ -31,6 +31,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `4` | Driver IN1 | Motor to OUT1/OUT2 |
 | `3` | Driver IN2 | Common GND |
 
+![Wiring diagram for Joystick Speed & Direction DC Motor](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect joystick VRy → A1, +5V/GND appropriately.

@@ -1,0 +1,23 @@
+{
+  "project": "Passive Buzzer First Beep",
+  "slug": "day-9-3-passive-buzzer-basic",
+  "original_source": "Day 9.3 Passive_Buzzer/Passive_Buzzer.ino",
+  "day": "Day 9.3",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "8",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Passive buzzer + to pin 8, − to GND (current-limiting 100 Ω resistor optional).",
+    "The 5 ms HIGH / 5 ms LOW cycle produces a 100 Hz tone."
+  ],
+  "serial_usage": "No Serial output.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

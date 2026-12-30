@@ -1,0 +1,42 @@
+{
+  "project": "ESP32-CAM WiFi Camera Web Server",
+  "slug": "esp32-cam-web-server",
+  "original_source": "ESP32_CAM/ESP32_CAM.ino",
+  "day": "ESP32-CAM module",
+  "board": "AI-Thinker ESP32-CAM",
+  "difficulty": 5,
+  "libraries": [
+    "esp_camera, esp_http_server (ESP32 Arduino core — ESP32 boards package ≥ 2.0)"
+  ],
+  "headers": [
+    "esp_camera.h",
+    "WiFi.h",
+    "board_config.h",
+    "secrets.h"
+  ],
+  "pins": [
+    {
+      "pin": "GPIO 0",
+      "component": "Download mode",
+      "connection": "Hold LOW to GND while resetting to flash; leave unconnected for normal run"
+    },
+    {
+      "pin": "U0R / U0T",
+      "component": "FTDI RX / TX",
+      "connection": "FTDI TX → U0R, FTDI RX → U0T; use 3.3 V logic"
+    },
+    {
+      "pin": "5 V / GND",
+      "component": "Power",
+      "connection": "External 5 V ≥ 2 A; do NOT power from FTDI 3.3 V"
+    }
+  ],
+  "wiring_steps": [
+    "Select **Tools → Board → ESP32 Arduino → AI-Thinker ESP32-CAM**, partition scheme 'Huge APP (3MB No OTA)' and enable PSRAM if your module has it.",
+    "For flashing: wire FTDI TX → U0R, RX → U0T, GND → GND; hold GPIO0 to GND while pressing RST, then release GPIO0 after upload starts.",
+    "Copy `secrets.example.h` → `secrets.h` and set `SSID` / `PASS`; power the camera from a separate 5 V 2 A supply (the camera draws >500 mA during capture).",
+    "Open the printed `http://<IP>` URL in a browser to view and configure the stream."
+  ],
+  "serial_usage": "115200 baud — prints WiFi connection progress and the camera stream URL.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

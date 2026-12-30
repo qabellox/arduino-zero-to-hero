@@ -1,0 +1,54 @@
+{
+  "project": "Barometric Altimeter with Exponential Smoothing",
+  "slug": "day-37-barometric-altimeter",
+  "original_source": "Day_37/Day_37.ino",
+  "day": "Day 37",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 5,
+  "libraries": [
+    "Adafruit GFX Library",
+    "Adafruit SSD1306",
+    "Adafruit BMP085 Library"
+  ],
+  "headers": [
+    "SPI.h",
+    "Wire.h",
+    "Adafruit_GFX.h",
+    "Adafruit_SSD1306.h",
+    "Adafruit_BMP085.h"
+  ],
+  "pins": [
+    {
+      "pin": "A4",
+      "component": "OLED SDA (I2C)",
+      "connection": "SSD1306 VCC → 5 V (or 3.3 V per module), GND → GND"
+    },
+    {
+      "pin": "A5",
+      "component": "OLED SCL (I2C)",
+      "connection": "On UNO R4 WiFi use SDA/SCL pins (A4/A5 work on UNO)"
+    },
+    {
+      "pin": "A4",
+      "component": "BMP085 SDA (shared I2C)",
+      "connection": "BMP085 VCC → 3.3 V, GND → GND"
+    },
+    {
+      "pin": "A5",
+      "component": "BMP085 SCL (shared I2C)",
+      "connection": "BMP085 I2C address 0x77"
+    },
+    {
+      "pin": "3",
+      "component": "Set-base button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    }
+  ],
+  "wiring_steps": [
+    "Share SDA (A4) and SCL (A5) between the SSD1306 and BMP085; connect a button between pin 3 and GND.",
+    "Place the unit at your base height and press the button to capture `basePressure`.",
+    "The OLED shows raw altitude ('Now'), smoothed altitude ('Avg') in feet, and the base pressure in hPa."
+  ],
+  "serial_usage": "9600 baud initialised (no required input).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

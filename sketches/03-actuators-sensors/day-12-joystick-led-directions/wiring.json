@@ -1,0 +1,59 @@
+{
+  "project": "Joystick 4-Direction LED + Button Tone",
+  "slug": "day-12-joystick-led-directions",
+  "original_source": "Day_12_Joystick_with_LED/Day_12_Joystick_with_LED.ino",
+  "day": "Day 12",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "Joystick VRx",
+      "connection": "Joystick 5 V / GND"
+    },
+    {
+      "pin": "A1",
+      "component": "Joystick VRy",
+      "connection": "Joystick 5 V / GND"
+    },
+    {
+      "pin": "2",
+      "component": "Joystick SW",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "13",
+      "component": "Red LED (down)",
+      "connection": "Via 220 Ω to GND"
+    },
+    {
+      "pin": "10",
+      "component": "Yellow LED (up)",
+      "connection": "Via 220 Ω to GND"
+    },
+    {
+      "pin": "9",
+      "component": "Blue LED (left)",
+      "connection": "Via 220 Ω to GND"
+    },
+    {
+      "pin": "12",
+      "component": "Green LED (right)",
+      "connection": "Via 220 Ω to GND"
+    },
+    {
+      "pin": "3",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Wire joystick VRx → A0, VRy → A1, SW → pin 2.",
+    "Each LED anode via 220 Ω to its pin (see table), cathodes to GND.",
+    "Buzzer + to pin 3, − to GND. Push the stick to each extreme to light the matching LED; press the stick for a 200 ms tone."
+  ],
+  "serial_usage": "9600 baud — prints live `X:` and `Y:` values for threshold calibration.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

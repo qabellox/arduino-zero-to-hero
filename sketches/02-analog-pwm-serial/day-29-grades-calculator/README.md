@@ -28,6 +28,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 |---|---|---|
 | — | — | No external electrical connections |
 
+![Wiring diagram for Grades Calculator (Arrays & Sorting)](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. No external hardware — enter the number of grades (1–25), then each grade in Serial Monitor at 9600 baud.

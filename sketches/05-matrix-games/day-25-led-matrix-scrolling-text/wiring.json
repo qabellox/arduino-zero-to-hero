@@ -1,0 +1,30 @@
+{
+  "project": "LED Matrix Scrolling Name Banner",
+  "slug": "day-25-led-matrix-scrolling-text",
+  "original_source": "Day_25_LED_Matrix/Day_25_LED_Matrix.ino",
+  "day": "Day 25",
+  "board": "Arduino UNO R4 WiFi",
+  "difficulty": 2,
+  "libraries": [
+    "Arduino_LED_Matrix (built-in on R4)",
+    "ArduinoGraphics (built-in on R4)"
+  ],
+  "headers": [
+    "Arduino_LED_Matrix.h",
+    "ArduinoGraphics.h"
+  ],
+  "pins": [
+    {
+      "pin": "On-board",
+      "component": "8×12 LED matrix",
+      "connection": "Built-in 8×12 LED matrix (no external wiring)"
+    }
+  ],
+  "wiring_steps": [
+    "No wiring: select **Tools → Board → Arduino UNO R4 WiFi** and upload.",
+    "Edit the `text` string to display your own name; `beginText(0, 1, 255, 0, 0)` sets red RGB (255,0,0).",
+    "An alternate version that adds a heart bitmap and 'Welcome to Qabeel's Pharmacy' is preserved in `variants/`."
+  ],
+  "serial_usage": "9600 baud initialised (no required input).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

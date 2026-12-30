@@ -28,6 +28,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 |---|---|---|
 | `2` | Push button | Other side to GND (INPUT_PULLUP) |
 
+![Wiring diagram for Button Without an External Resistor (INPUT_PULLUP)](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect one side of the push button to pin 2 and the other side to GND. No resistor needed.

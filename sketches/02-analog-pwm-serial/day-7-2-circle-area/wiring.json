@@ -1,0 +1,16 @@
+{
+  "project": "Circle Area Calculator over Serial",
+  "slug": "day-7-2-circle-area",
+  "original_source": "Day_7.2_Area_of_Circle_on_Serial_Monitor/Day_7.2_Area_of_Circle_on_Serial_Monitor.ino",
+  "day": "Day 7.2",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [],
+  "wiring_steps": [
+    "No external hardware required."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — enter a radius, read the computed area.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

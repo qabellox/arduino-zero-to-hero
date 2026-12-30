@@ -1,0 +1,28 @@
+{
+  "project": "IR Remote Button Decoder",
+  "slug": "day-22-ir-remote-decoder",
+  "original_source": "Day_22_IR_Sensor/Day_22_IR_Sensor.ino",
+  "day": "Day 22",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [
+    "IRremote by Armin Joachimsmeyer"
+  ],
+  "headers": [
+    "IRremote.hpp"
+  ],
+  "pins": [
+    {
+      "pin": "4",
+      "component": "IR Receiver OUT",
+      "connection": "IR VCC → 5 V, GND → GND (add 100 Ω in series with VCC and 10 kΩ pull-up if required by module)"
+    }
+  ],
+  "wiring_steps": [
+    "IR receiver: VCC → 5 V, GND → GND, OUT → pin 4.",
+    "Open Serial Monitor at 9600 baud and press remote buttons; note the 14 hardcoded NEC hex commands (0xC, 0x18, 0x5E, …).",
+    "If your remote uses different codes, uncomment the two commented `Serial.print` lines to discover them."
+  ],
+  "serial_usage": "9600 baud — prints the decoded button name.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

@@ -1,0 +1,39 @@
+{
+  "project": "WiFi UDP Single-Intensity RGB LED",
+  "slug": "day-38-wifi-udp-led",
+  "original_source": "Day_38_WiFi_LED/Day_38_WiFi_LED.ino",
+  "day": "Day 38",
+  "board": "Arduino UNO R4 WiFi",
+  "difficulty": 4,
+  "libraries": [
+    "WiFiS3 (built-in on R4 WiFi)"
+  ],
+  "headers": [
+    "WiFiS3.h",
+    "secrets.h"
+  ],
+  "pins": [
+    {
+      "pin": "9",
+      "component": "RGB red anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "10",
+      "component": "RGB green anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    },
+    {
+      "pin": "11",
+      "component": "RGB blue anode (via 220 Ω)",
+      "connection": "Common cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Common-cathode RGB LED: cathode to GND; red anode via 220 Ω to pin 9, green to 10, blue to 11.",
+    "Copy `secrets.example.h` → `secrets.h` and enter your WiFi SSID/password (`SSID`, `PASS`), then upload.",
+    "Read the board's local IP at 9600 baud and send a UDP string like `180` to port 12345; all three channels dim to 180/255."
+  ],
+  "serial_usage": "9600 baud — prints connection progress, local IP and the UDP port.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

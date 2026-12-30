@@ -34,6 +34,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `11` | LCD D6 | — |
 | `12` | LCD D7 | — |
 
+![Wiring diagram for First 16×2 LCD Message](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect LCD VSS → GND, VDD → 5 V, V0 → wiper of a 10 kΩ potentiometer between 5 V and GND (adjust for contrast).

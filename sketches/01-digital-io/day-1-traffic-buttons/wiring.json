@@ -1,0 +1,50 @@
+{
+  "project": "Traffic Light with Three Push Buttons",
+  "slug": "day-1-traffic-buttons",
+  "original_source": "Day_1/Day_1.ino",
+  "day": "Day 1",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "13",
+      "component": "Red LED (anode via 220 Ω)",
+      "connection": "Button 1 controls it"
+    },
+    {
+      "pin": "9",
+      "component": "Yellow LED (anode via 220 Ω)",
+      "connection": "Button 2 controls it"
+    },
+    {
+      "pin": "3",
+      "component": "Blue LED (anode via 220 Ω)",
+      "connection": "Button 3 controls it"
+    },
+    {
+      "pin": "2",
+      "component": "Push button 1",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "4",
+      "component": "Push button 2",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "5",
+      "component": "Push button 3",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    }
+  ],
+  "wiring_steps": [
+    "Place the three LEDs on the breadboard. Connect each cathode (short leg, flat side) to GND.",
+    "Put a 220 Ω resistor in series with each anode (long leg) and connect to pins 13 (red), 9 (yellow) and 3 (blue).",
+    "Wire one side of each push button to pins 2, 4 and 5 respectively and the opposite side to GND. `INPUT_PULLUP` supplies the pull-up internally, so no extra resistor is needed.",
+    "Upload the sketch and press each button to light its matching LED."
+  ],
+  "serial_usage": "No Serial output in this first sketch.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

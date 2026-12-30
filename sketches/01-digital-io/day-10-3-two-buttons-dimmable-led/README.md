@@ -31,6 +31,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `9` | Red LED (anode via 220 Ω) | PWM pin; cathode to GND |
 | `4` | Buzzer | Buzzer + to pin 4, − to GND |
 
+![Wiring diagram for Two-Button Dimmable LED with Buzzer Limits](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Wire each button between its input pin (7, 2) and GND, with a 10 kΩ pull-up resistor from that pin to 5 V. Pressing reads LOW, matching `if (buttonVal == LOW)`.

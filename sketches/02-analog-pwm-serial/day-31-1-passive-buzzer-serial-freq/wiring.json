@@ -1,0 +1,23 @@
+{
+  "project": "Serial Frequency Genie (Function with Return)",
+  "slug": "day-31-1-passive-buzzer-serial-freq",
+  "original_source": "Day_31.1_Passive_Buzzer/Day_31.1_Passive_Buzzer.ino",
+  "day": "Day 31.1",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "8",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Passive buzzer + to pin 8, − to GND.",
+    "Enter a frequency such as 440 (A4) at 9600 baud to hear it for 1 s."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — prompts 'Input tone frequency (100-5000):' and waits for an integer.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

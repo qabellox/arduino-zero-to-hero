@@ -1,0 +1,29 @@
+{
+  "project": "Dimmable LED Split into Functions",
+  "slug": "day-30-dimmable-led-functions",
+  "original_source": "Day_30_Dimmable_LED_With_Functions/Day_30_Dimmable_LED_With_Functions.ino",
+  "day": "Day 30",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "Potentiometer wiper",
+      "connection": "Outer legs to 5 V and GND"
+    },
+    {
+      "pin": "9",
+      "component": "Red LED (anode via 220 Ω)",
+      "connection": "PWM pin; cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Potentiometer wiper to A0, outer legs to 5 V / GND.",
+    "LED anode via 220 Ω to PWM pin 9, cathode to GND.",
+    "Turn the knob; raw ADC values print at 9600 baud while brightness is mapped 0–1023 → 0–255."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — prints the raw potentiometer reading.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

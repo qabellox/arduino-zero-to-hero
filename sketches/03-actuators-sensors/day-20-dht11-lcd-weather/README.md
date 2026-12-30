@@ -35,6 +35,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `11` | LCD D6 | LCD D7 → pin 12 |
 | `12` | LCD D7 | LCD LED+ via 220 Ω to 5 V, LED− to GND |
 
+![Wiring diagram for DHT11 Temperature & Humidity on 16×2 LCD](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. DHT11: VCC → 5 V, GND → GND, DATA → pin 2 (add 4.7 kΩ DATA→5 V for a bare sensor).

@@ -31,6 +31,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `9` | RGB green anode (via 220 Ω) | Common cathode to GND |
 | `10` | RGB blue anode (via 220 Ω) | Common cathode to GND |
 
+![Wiring diagram for Light-Activated RGB Night Light](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Wire the LDR divider as in Day 9.6 (A0).

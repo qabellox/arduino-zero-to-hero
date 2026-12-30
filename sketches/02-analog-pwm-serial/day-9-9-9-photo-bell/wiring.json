@@ -1,0 +1,28 @@
+{
+  "project": "Light-Controlled Bell (Timed Tone)",
+  "slug": "day-9-9-9-photo-bell",
+  "original_source": "Day_9.9.9_Photo-Buzzer_Bell_Sound_Deepseek/Day_9.9.9_Photo-Buzzer_Bell_Sound_Deepseek.ino",
+  "day": "Day 9.9.9",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "LDR divider midpoint",
+      "connection": "5 V → LDR → A0 → 10 kΩ → GND"
+    },
+    {
+      "pin": "8",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Wire the LDR divider to A0 and passive buzzer + to pin 8, − to GND.",
+    "Compare the staccato bell effect with the continuous tone in Day 9.9."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — prints `Light: ... | Freq: ...` every 100 ms.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

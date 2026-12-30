@@ -1,0 +1,16 @@
+{
+  "project": "Read a Name from Serial Monitor",
+  "slug": "day-7-3-serial-name",
+  "original_source": "Day_7.3_Writing_Your_Name/Day_7.3_Writing_Your_Name.ino",
+  "day": "Day 7.3",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 1,
+  "libraries": [],
+  "headers": [],
+  "pins": [],
+  "wiring_steps": [
+    "No external hardware required; type your name and press Send/Enter."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — sends 'What is your name?' and waits for text.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

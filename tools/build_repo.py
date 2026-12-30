@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(__file__))
 from catalogs import ENTRIES
 from common import walk, canonical_sketches
+from wiring_diagram import build_svg, build_netlist
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.environ.get("ARDUINO_SOURCE", "")
@@ -141,6 +142,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 |---|---|---|
 {pin_rows}
 
+![Wiring diagram for {e['title']}](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 {wiring}
@@ -196,6 +201,12 @@ def main():
             f.write(polished)
         with open(os.path.join(folder, "README.md"), "w", encoding="utf-8", newline="\n") as f:
             f.write(build_readme(e, idx, polished))
+        headers = re.findall(r'^\s*#include\s*[<"]([^>"]+)[>"]', polished, re.M)
+        with open(os.path.join(folder, "wiring.svg"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(build_svg(e))
+        with open(os.path.join(folder, "wiring.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(build_netlist(e, headers), f, indent=2, ensure_ascii=False)
+            f.write("\n")
         manifest.append({
             "index": idx, "slug": e["slug"], "title": e["title"], "orig": e["orig"],
             "stage": e["stage"], "day": e["day"], "board": e["board"],

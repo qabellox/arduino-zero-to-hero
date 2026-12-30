@@ -1,0 +1,39 @@
+{
+  "project": "3-State DC Motor Controller (Forward / Stop / Reverse)",
+  "slug": "day-32-dc-motor-3state",
+  "original_source": "Day_32_DC_Motor_pushbutton_Potentiometer/Day_32_DC_Motor_pushbutton_Potentiometer.ino",
+  "day": "Day 32",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "10",
+      "component": "Driver IN1 (forward)",
+      "connection": "External motor supply"
+    },
+    {
+      "pin": "9",
+      "component": "Driver IN2 (reverse)",
+      "connection": "Motor to OUT1/OUT2; common GND"
+    },
+    {
+      "pin": "4",
+      "component": "Mode button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "A0",
+      "component": "Speed potentiometer wiper",
+      "connection": "Outer legs to 5 V and GND"
+    }
+  ],
+  "wiring_steps": [
+    "IN1 → pin 10, IN2 → pin 9; motor and battery to the driver; tie driver GND to Arduino GND.",
+    "Button between pin 4 and GND; potentiometer wiper to A0, outer legs to 5 V / GND.",
+    "Each press advances the 3-state cycle (Forward, Stop, Reverse); the pot sets speed 0–255."
+  ],
+  "serial_usage": "9600 baud initialised (no required input).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

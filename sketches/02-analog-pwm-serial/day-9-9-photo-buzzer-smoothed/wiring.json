@@ -1,0 +1,28 @@
+{
+  "project": "Light-to-Pitch Theremin (Change Filter)",
+  "slug": "day-9-9-photo-buzzer-smoothed",
+  "original_source": "Day_9.9_Photo_Buzzer_Deepseek/Day_9.9_Photo_Buzzer_Deepseek.ino",
+  "day": "Day 9.9",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "LDR divider midpoint",
+      "connection": "5 V → LDR → A0 → 10 kΩ → GND"
+    },
+    {
+      "pin": "8",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Wire the LDR divider to A0 and passive buzzer + to pin 8, − to GND.",
+    "Wave your hand over the LDR for a smooth, click-free pitch change."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. — prints `Light: ... | Freq: ...` only when the pitch updates.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

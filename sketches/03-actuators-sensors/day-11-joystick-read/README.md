@@ -30,6 +30,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A1` | Joystick VRy | Joystick 5 V and GND |
 | `2` | Joystick SW (button) | Other side to GND (INPUT_PULLUP) |
 
+![Wiring diagram for Reading a 2-Axis Joystick](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect VRx → A0, VRy → A1, joystick +5V → 5 V, GND → GND.

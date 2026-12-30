@@ -1,0 +1,29 @@
+{
+  "project": "While Loop Light Gate with Potentiometer",
+  "slug": "day-6-2-while-loop-threshold",
+  "original_source": "Day_6.2_While_Loop/Day_6.2_While_Loop.ino",
+  "day": "Day 6.2",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "Potentiometer wiper",
+      "connection": "Outer legs to 5 V and GND"
+    },
+    {
+      "pin": "7",
+      "component": "Red LED (anode via 220 Ω)",
+      "connection": "Cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Potentiometer wiper to A0, outer legs to 5 V / GND.",
+    "LED anode via 220 Ω to pin 7, cathode to GND.",
+    "Turn above 1000 to enter the blocking `while` loop; lower the knob to exit and turn the LED off."
+  ],
+  "serial_usage": "9600 baud — interactive prompts and live readings. Streams the live ADC value.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

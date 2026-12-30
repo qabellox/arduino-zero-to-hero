@@ -31,6 +31,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `U0R / U0T` | FTDI RX / TX | FTDI TX → U0R, FTDI RX → U0T; use 3.3 V logic |
 | `5 V / GND` | Power | External 5 V ≥ 2 A; do NOT power from FTDI 3.3 V |
 
+![Wiring diagram for ESP32-CAM WiFi Camera Web Server](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Select **Tools → Board → ESP32 Arduino → AI-Thinker ESP32-CAM**, partition scheme 'Huge APP (3MB No OTA)' and enable PSRAM if your module has it.

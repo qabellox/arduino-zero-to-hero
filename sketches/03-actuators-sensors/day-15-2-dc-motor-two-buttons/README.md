@@ -32,6 +32,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `8` | Forward button | Other side to GND (INPUT_PULLUP) |
 | `9` | Reverse button | Other side to GND (INPUT_PULLUP) |
 
+![Wiring diagram for Two-Button DC Motor Speed & Direction](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect IN1 → pin 4, IN2 → pin 3, EN/PWM → pin 5; motor and battery to the driver; common GND with Arduino.

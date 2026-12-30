@@ -1,0 +1,40 @@
+{
+  "project": "Two-Button Dimmable LED with Buzzer Limits",
+  "slug": "day-10-3-two-buttons-dimmable-led",
+  "original_source": "Day_10.3_Push_Buttons_with_Dimmable_LED/Day_10.3_Push_Buttons_with_Dimmable_LED.ino",
+  "day": "Day 10.3",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "7",
+      "component": "Button 1 (brighter)",
+      "connection": "Button to GND; 10 kΩ pull-up from pin to 5 V (active LOW)"
+    },
+    {
+      "pin": "2",
+      "component": "Button 2 (dimmer)",
+      "connection": "Button to GND; 10 kΩ pull-up from pin to 5 V (active LOW)"
+    },
+    {
+      "pin": "9",
+      "component": "Red LED (anode via 220 Ω)",
+      "connection": "PWM pin; cathode to GND"
+    },
+    {
+      "pin": "4",
+      "component": "Buzzer",
+      "connection": "Buzzer + to pin 4, − to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Wire each button between its input pin (7, 2) and GND, with a 10 kΩ pull-up resistor from that pin to 5 V. Pressing reads LOW, matching `if (buttonVal == LOW)`.",
+    "LED anode via 220 Ω to PWM pin 9, cathode to GND.",
+    "Connect buzzer positive lead to pin 4 and negative to GND (HIGH triggers the limit warning).",
+    "Hold the buttons to ramp brightness between 0 and 255; the Serial Monitor shows both button states."
+  ],
+  "serial_usage": "9600 baud — prints `Button 1 = ...` and `Button 2 = ...` on every loop.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

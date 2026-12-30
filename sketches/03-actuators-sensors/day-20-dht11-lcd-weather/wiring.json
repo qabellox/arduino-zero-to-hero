@@ -1,0 +1,60 @@
+{
+  "project": "DHT11 Temperature & Humidity on 16×2 LCD",
+  "slug": "day-20-dht11-lcd-weather",
+  "original_source": "Day_20_DHT_11_Sensor/Day_20_DHT_11_Sensor.ino",
+  "day": "Day 20",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 3,
+  "libraries": [
+    "DHT sensor library",
+    "LiquidCrystal (built-in)"
+  ],
+  "headers": [
+    "DHT.h",
+    "LiquidCrystal.h"
+  ],
+  "pins": [
+    {
+      "pin": "2",
+      "component": "DHT11 DATA",
+      "connection": "DHT11 VCC → 5 V, GND → GND; 4.7 kΩ pull-up from DATA to 5 V if needed"
+    },
+    {
+      "pin": "7",
+      "component": "LCD RS",
+      "connection": "LCD VSS → GND, VDD → 5 V"
+    },
+    {
+      "pin": "8",
+      "component": "LCD E",
+      "connection": "LCD V0 → 10 kΩ contrast pot wiper"
+    },
+    {
+      "pin": "9",
+      "component": "LCD D4",
+      "connection": "LCD D5 → pin 10"
+    },
+    {
+      "pin": "10",
+      "component": "LCD D5",
+      "connection": "LCD D6 → pin 11"
+    },
+    {
+      "pin": "11",
+      "component": "LCD D6",
+      "connection": "LCD D7 → pin 12"
+    },
+    {
+      "pin": "12",
+      "component": "LCD D7",
+      "connection": "LCD LED+ via 220 Ω to 5 V, LED− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "DHT11: VCC → 5 V, GND → GND, DATA → pin 2 (add 4.7 kΩ DATA→5 V for a bare sensor).",
+    "LCD in 4-bit mode: RS → 7, E → 8, D4–D7 → 9–12; V0 to a 10 kΩ contrast potentiometer; backlight anode via 220 Ω to 5 V.",
+    "Wait 5 s for the DHT11 to stabilise; line 1 shows humidity, line 2 shows °C and °F."
+  ],
+  "serial_usage": "No Serial output — results go to the LCD.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

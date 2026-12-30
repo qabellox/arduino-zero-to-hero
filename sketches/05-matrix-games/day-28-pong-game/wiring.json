@@ -1,0 +1,45 @@
+{
+  "project": "Pong on the LED Matrix (2 Buttons + Buzzer)",
+  "slug": "day-28-pong-game",
+  "original_source": "Day_28_Pong_Game/Day_28_Pong_Game.ino",
+  "day": "Day 28",
+  "board": "Arduino UNO R4 WiFi",
+  "difficulty": 4,
+  "libraries": [
+    "ArduinoGraphics (built-in on R4)",
+    "Arduino_LED_Matrix (built-in on R4)"
+  ],
+  "headers": [
+    "ArduinoGraphics.h",
+    "Arduino_LED_Matrix.h"
+  ],
+  "pins": [
+    {
+      "pin": "8",
+      "component": "Up button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "7",
+      "component": "Down button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    },
+    {
+      "pin": "6",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    },
+    {
+      "pin": "On-board",
+      "component": "8×12 LED matrix",
+      "connection": "Built-in 8×12 LED matrix (no external wiring)"
+    }
+  ],
+  "wiring_steps": [
+    "Button 1 between pin 8 and GND (move paddle up); button 2 between pin 7 and GND (move paddle down).",
+    "Passive buzzer + to pin 6, − to GND.",
+    "Open Serial Monitor at 9600 baud to read 'Game Over', 'Final Score' and 'Highest Score' after 3 missed balls."
+  ],
+  "serial_usage": "9600 baud — prints final and highest score on game over.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

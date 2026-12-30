@@ -1,0 +1,34 @@
+{
+  "project": "Serial-Controlled Servo Angle",
+  "slug": "day-11-servo-from-serial",
+  "original_source": "Day_11_Servos/Day_11_Servos.ino",
+  "day": "Day 11",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [
+    "Servo (built-in)"
+  ],
+  "headers": [
+    "Servo.h"
+  ],
+  "pins": [
+    {
+      "pin": "9",
+      "component": "Servo signal (orange/yellow)",
+      "connection": "Servo power to external 5 V, brown/black to GND"
+    },
+    {
+      "pin": "5 V / GND",
+      "component": "Common ground",
+      "connection": "Arduino GND must connect to external supply GND"
+    }
+  ],
+  "wiring_steps": [
+    "Connect the servo signal wire to pin 9.",
+    "Power the servo from an external 5 V supply (a USB port usually cannot supply stall current).",
+    "Join the external supply GND to Arduino GND — without a common ground the servo will jitter or not move.",
+    "Send an integer 0–180 in Serial Monitor; the sketch prints 'What Angle for the Servo?' first."
+  ],
+  "serial_usage": "9600 baud — enter an angle when prompted. On ESP32 use ESP32Servo instead of Servo.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

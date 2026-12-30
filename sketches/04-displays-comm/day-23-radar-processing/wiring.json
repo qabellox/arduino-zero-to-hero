@@ -1,0 +1,49 @@
+{
+  "project": "Sweeping Ultrasonic Radar + Processing Plot",
+  "slug": "day-23-radar-processing",
+  "original_source": "Day_23_Radar/Day_23_Radar.ino",
+  "day": "Day 23",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 4,
+  "libraries": [
+    "Servo (built-in)"
+  ],
+  "headers": [
+    "Servo.h"
+  ],
+  "pins": [
+    {
+      "pin": "10",
+      "component": "HC-SR04 Trig",
+      "connection": "HC-SR04 VCC → 5 V, GND → GND"
+    },
+    {
+      "pin": "11",
+      "component": "HC-SR04 Echo",
+      "connection": "Echo is 5 V on classic HC-SR04 (level-shift for 3.3 V boards)"
+    },
+    {
+      "pin": "12",
+      "component": "Servo signal",
+      "connection": "External 5 V; common GND"
+    },
+    {
+      "pin": "7",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    },
+    {
+      "pin": "8",
+      "component": "Alarm LED (via 220 Ω)",
+      "connection": "Cathode to GND"
+    }
+  ],
+  "wiring_steps": [
+    "HC-SR04: VCC → 5 V, GND → GND, Trig → pin 10, Echo → pin 11.",
+    "Servo signal → pin 12; power from external 5 V with common GND.",
+    "Buzzer + → pin 7, − → GND; LED anode via 220 Ω → pin 8, cathode → GND.",
+    "Upload, close Serial Monitor, then open `visualizers/Radar_Processing_Visual.pde` in Processing and set the COM port to see the live sweep."
+  ],
+  "serial_usage": "9600 baud — emits `<angle>,<distance>.` packets terminated by `.` for the Processing visualizers in `visualizers/`.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

@@ -30,6 +30,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `4` | Driver IN1 (dir1) | Motor across driver OUT1/OUT2 |
 | `3` | Driver IN2 (dir2) | Common GND with Arduino |
 
+![Wiring diagram for DC Motor Forward at Full Speed](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Connect motor to the driver's OUT1/OUT2 terminals and an external battery to the driver's motor supply.

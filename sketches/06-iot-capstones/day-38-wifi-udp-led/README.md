@@ -31,6 +31,10 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `10` | RGB green anode (via 220 Ω) | Common cathode to GND |
 | `11` | RGB blue anode (via 220 Ω) | Common cathode to GND |
 
+![Wiring diagram for WiFi UDP Single-Intensity RGB LED](wiring.svg)
+
+> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+
 ### Step-by-step hookup
 
 1. Common-cathode RGB LED: cathode to GND; red anode via 220 Ω to pin 9, green to 10, blue to 11.

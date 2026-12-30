@@ -1,0 +1,28 @@
+{
+  "project": "Potentiometer Pitch with tone()",
+  "slug": "day-9-5-passive-buzzer-tone-fn",
+  "original_source": "Day_9.5_Passive_Buzzer_with_Potentiometer__Deepseek_/Day_9.5_Passive_Buzzer_with_Potentiometer__Deepseek_.ino",
+  "day": "Day 9.5",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [],
+  "headers": [],
+  "pins": [
+    {
+      "pin": "A0",
+      "component": "Potentiometer wiper",
+      "connection": "Outer legs to 5 V and GND"
+    },
+    {
+      "pin": "8",
+      "component": "Passive buzzer (+)",
+      "connection": "− to GND"
+    }
+  ],
+  "wiring_steps": [
+    "Potentiometer wiper to A0, outer legs to 5 V / GND; passive buzzer + to pin 8, − to GND.",
+    "Compare the smooth pitch sweep with Day 9.4's manual square wave."
+  ],
+  "serial_usage": "No Serial output.",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}

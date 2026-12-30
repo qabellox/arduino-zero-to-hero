@@ -47,7 +47,7 @@ for sid, title, diff, hours, topics, prereq, milestone in STAGES:
 **Prerequisites:** {prereq}
 **Milestone build:** {milestone}
 
-Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage, and the fixes made to the original sketch.
+Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (wiring diagram), `wiring.json` (netlist) and the polished `.ino` code.
 
 ## Projects in this stage ({len(items)})
 

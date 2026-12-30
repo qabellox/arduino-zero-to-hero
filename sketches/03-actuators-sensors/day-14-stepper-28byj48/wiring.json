@@ -1,0 +1,48 @@
+{
+  "project": "28BYJ-48 Stepper One Revolution per Press",
+  "slug": "day-14-stepper-28byj48",
+  "original_source": "Day_14_Stepper_Motors/Day_14_Stepper_Motors.ino",
+  "day": "Day 14",
+  "board": "Arduino UNO (or compatible)",
+  "difficulty": 2,
+  "libraries": [
+    "Stepper (built-in)"
+  ],
+  "headers": [
+    "Stepper.h"
+  ],
+  "pins": [
+    {
+      "pin": "8",
+      "component": "ULN2003 IN1",
+      "connection": "ULN2003 VCC to external 5 V, GND to Arduino GND"
+    },
+    {
+      "pin": "9",
+      "component": "ULN2003 IN2",
+      "connection": "Motor to ULN2003 connector"
+    },
+    {
+      "pin": "10",
+      "component": "ULN2003 IN3",
+      "connection": "—"
+    },
+    {
+      "pin": "11",
+      "component": "ULN2003 IN4",
+      "connection": "—"
+    },
+    {
+      "pin": "2",
+      "component": "Push button",
+      "connection": "Other side to GND (INPUT_PULLUP)"
+    }
+  ],
+  "wiring_steps": [
+    "Connect ULN2003 inputs IN1..IN4 to pins 8, 9, 10, 11 in that exact order (`Stepper myStepper(spr, 8,9,10,11)`).",
+    "Power the ULN2003 from an external 5 V supply; join its GND to Arduino GND.",
+    "Button between pin 2 and GND. Press for +2048 steps, release for −2048 steps."
+  ],
+  "serial_usage": "9600 baud initialised (no required input).",
+  "note": "Wiring map derived from the sketch source. Check polarity and share ground with any external supply."
+}
