@@ -4,14 +4,33 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
+    name: Static QA + unit tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run static portfolio QA
-        run: python tools/qa.py
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install test dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Unit tests (generators, schematic geometry, QA rules)
+        run: python -m pytest tests -q
+      - name: Static portfolio QA (structure, netlists, hardware rules, links, freshness)
+        run: python tools/qa.py --strict
+      - name: Schematic sheets are reproducible
+        run: python tools/render_schematics.py --check
+      - name: Generated documents and site are reproducible
+        run: |
+          python tools/build_docs.py --check
+          python tools/build_stage_indexes.py --check
+          python tools/build_site.py --check

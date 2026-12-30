@@ -1,0 +1,42 @@
+name: Build help / hardware question
+description: Ask about wiring, parts or a sketch that behaves unexpectedly.
+title: "[build] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: [QUICKSTART.md](../blob/main/QUICKSTART.md) has the usual fixes,
+        and [WIRING_GUIDE.md](../blob/main/WIRING_GUIDE.md) explains the electronics.
+  - type: input
+    id: project
+    attributes:
+      label: Which project are you building?
+      placeholder: sketches/03-actuators-sensors/day-20-dht11-lcd-weather
+    validations:
+      required: true
+  - type: textarea
+    id: wiring
+    attributes:
+      label: How is it wired?
+      description: List the connections you made, or describe where they differ from the README pin table / wiring.svg.
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: parts
+    attributes:
+      label: Exact parts used
+      placeholder: "e.g. 16×2 LCD with I2C backpack (PCF8574), DHT11 (bare, 4.7k pull-up)"
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: Nothing is powered from an I/O pin that should not be (motors, servos, strips)
+        - label: All grounds are shared between the board and any external supply
