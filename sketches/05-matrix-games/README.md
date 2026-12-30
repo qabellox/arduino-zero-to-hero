@@ -12,6 +12,8 @@ Arduino UNO R4 WiFi 8×12 LED matrix, packed bitmaps, frame buffers, Pong, 5-lev
 
 Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic source), `wiring.png` (the same sheet as an image that previews anywhere), `wiring.json` (netlist) and the polished `.ino` code.
 
+All 71 sheets are also collected on one rendered page: [https://qabellox.github.io/arduino-zero-to-hero/schematics.html](https://qabellox.github.io/arduino-zero-to-hero/schematics.html).
+
 ## Projects in this stage (5)
 
 | # | Project (wiring + explanation) | Code | Original | Board | Difficulty |

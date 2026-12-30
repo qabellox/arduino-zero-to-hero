@@ -16,7 +16,7 @@ netlist     wiring.json <-> README pin table <-> pins actually used in the sketc
 hardware    analogWrite() on pins without PWM, unbounded pulseIn(), UDP buffers
 secrets     no credentials, no committed secrets.h, example header required
 links       every relative Markdown/image link resolves
-freshness   README/ROADMAP/site/stage indexes/schematics match their generators
+freshness   README/ROADMAP/site/stage indexes/schematics/gallery match their generators
 hygiene     no vendored libraries, no build artefacts, LF newlines, final newline
 """
 import argparse
@@ -26,6 +26,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+import build_gallery
 import rasterize_schematics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +42,10 @@ README_SECTIONS = ("What it does", "What you learn", "Hardware required", "Libra
                    "Pin map & wiring", "Upload & run",
                    "Polishing notes (changes from the original sketch)")
 README_OPTIONAL_SECTIONS = ("Previous / alternate version", "Additional files in this folder")
+
+# Rendered at every project's "Pin map & wiring" section: the escape hatch for a
+# viewer that will not display an SVG or a PNG.
+GALLERY_URL = "https://qabellox.github.io/arduino-zero-to-hero/schematics.html"
 
 PWM_PINS = {
     "avr": {3, 5, 6, 9, 10, 11},
@@ -437,6 +442,11 @@ def check_project(rep, m, texts):
         if s.startswith("'") and s.count("'") >= 2:
             rep.error("docs.fragment", f"{slug}: dangling quoted fragment in README: {s[:60]}")
 
+    # ---- the project must appear on the schematic index page
+    if GALLERY_URL not in rd:
+        rep.error("structure.artifacts",
+                  f"{slug}: README does not link the schematic index ({GALLERY_URL})")
+
     # ---- the schematic must exist in a format that actually previews
     svg_path = os.path.join(folder, "wiring.svg")
     png_path = os.path.join(folder, "wiring.png")
@@ -529,6 +539,16 @@ def check_freshness(rep):
             rep.error("freshness.site", "docs/index.html: out of date — run `python tools/build_site.py`")
     except Exception as exc:  # noqa: BLE001
         rep.error("freshness.site", f"cannot render the site: {exc}")
+
+    try:
+        import build_gallery
+        path = os.path.join(ROOT, "docs", "schematics.html")
+        current = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+        if current != build_gallery.render():
+            rep.error("freshness.gallery",
+                      "docs/schematics.html: out of date — run `python tools/build_gallery.py`")
+    except Exception as exc:  # noqa: BLE001
+        rep.error("freshness.gallery", f"cannot render the schematic gallery: {exc}")
 
     try:
         import render_schematics

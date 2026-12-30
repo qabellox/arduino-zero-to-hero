@@ -38,6 +38,8 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 > Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
+> Schematic not rendering? [Open the full schematic index](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) — all 71 sheets drawn inline on one page.
+
 ### Step-by-step hookup
 
 1. Wire the LCD exactly as in Day 18 (RS 7, E 8, D4–D7 → 9–12, contrast pot, backlight resistor).

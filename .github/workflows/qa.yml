@@ -35,4 +35,5 @@ jobs:
         run: |
           python tools/build_docs.py --check
           python tools/build_stage_indexes.py --check
+          python tools/build_gallery.py --check
           python tools/build_site.py --check

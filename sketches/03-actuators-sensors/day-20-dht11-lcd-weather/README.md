@@ -39,6 +39,8 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 > Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
+> Schematic not rendering? [Open the full schematic index](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) — all 71 sheets drawn inline on one page.
+
 ### Step-by-step hookup
 
 1. DHT11: VCC → 5 V, GND → GND, DATA → pin 2 (add 4.7 kΩ DATA→5 V for a bare sensor).

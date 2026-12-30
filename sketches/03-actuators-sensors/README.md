@@ -12,6 +12,8 @@ Servos, joystick, H-bridge DC motors, 28BYJ-48 stepper, 74HC595 shift register, 
 
 Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic source), `wiring.png` (the same sheet as an image that previews anywhere), `wiring.json` (netlist) and the polished `.ino` code.
 
+All 71 sheets are also collected on one rendered page: [https://qabellox.github.io/arduino-zero-to-hero/schematics.html](https://qabellox.github.io/arduino-zero-to-hero/schematics.html).
+
 ## Projects in this stage (16)
 
 | # | Project (wiring + explanation) | Code | Original | Board | Difficulty |

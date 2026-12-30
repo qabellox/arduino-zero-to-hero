@@ -36,6 +36,8 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 > Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
+> Schematic not rendering? [Open the full schematic index](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) — all 71 sheets drawn inline on one page.
+
 ### Step-by-step hookup
 
 1. Wire the SSD1306 and BMP085 in parallel onto the I2C bus: SDA → A4, SCL → A5, common 5 V/GND (use 3.3 V for a bare BMP085).
