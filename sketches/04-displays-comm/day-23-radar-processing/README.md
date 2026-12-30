@@ -54,7 +54,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **Serial Monitor:** 9600 baud — emits `<angle>,<distance>.` packets terminated by `.` for the Processing visualizers in `visualizers/`.
 
-Objects closer than 20 cm light the LED and trigger a 1 kHz tone; the Processing window draws red blips on a green radar sweep.
+**Expected result:** Objects closer than 20 cm light the LED and trigger a 1 kHz tone; the Processing window draws red blips on a green radar sweep.
 
 ## Polishing notes (changes from the original sketch)
 

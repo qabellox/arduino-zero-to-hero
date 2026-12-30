@@ -47,7 +47,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
 3. Compile and upload, then open Serial Monitor.
 
-**Serial Monitor:** 9600 baud — interactive prompts and live readings. Prints the computed PWM value once per second.
+**Serial Monitor:** 9600 baud — prints the computed PWM value once per second.
 
 
 
@@ -55,4 +55,4 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 - Removed `pinMode(pinVal, OUTPUT)`: `pinVal` is an uninitialized `float` brightness value, not a pin. Calling `pinMode` on it corrupted pin 0.
 - Documented the 255/1023 scaling that converts ADC resolution to 8-bit PWM.
-
+- Declared `pinMode(redPin, OUTPUT)` in `setup()` instead — the pin that is actually driven now gets the mode it needs.

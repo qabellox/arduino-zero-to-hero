@@ -5,7 +5,7 @@
 
 ## What it does
 
-Generates a 768-step red→green→blue→red colour wheel on external PWM pins 15/16/17 while T2 is touched; no NeoPixel library needed.
+Generates a 768-step red→green→blue→red colour wheel on the hardware-PWM pins 9/10/11 while T2 is touched; no NeoPixel library needed.
 
 ## What you learn
 
@@ -14,7 +14,7 @@ manual RGB colour wheel, PWM, touchRead, modulo counter
 ## Hardware required
 
 - Arduino UNO R4 WiFi
-- Arduino UNO R4 WiFi, external common-cathode RGB LED, 3 × 220 Ω resistors
+- External common-cathode RGB LED, 3 × 220 Ω resistors
 
 ## Libraries
 
@@ -26,9 +26,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 | Board pin | Component / signal | Connect to |
 |---|---|---|
-| `15` | RGB red anode (via 220 Ω) | Common cathode to GND |
-| `16` | RGB green anode (via 220 Ω) | Common cathode to GND |
-| `17` | RGB blue anode (via 220 Ω) | Common cathode to GND |
+| `9` | RGB red anode (via 220 Ω) | Common cathode to GND |
+| `10` | RGB green anode (via 220 Ω) | Common cathode to GND |
+| `11` | RGB blue anode (via 220 Ω) | Common cathode to GND |
 | `T2` | Capacitive touch pad | Touch threshold > 20000 |
 
 ![Wiring diagram for Touch-Activated RGB Hue Cycle (No Library)](wiring.svg)
@@ -37,7 +37,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 ### Step-by-step hookup
 
-1. Common-cathode RGB LED: cathode to GND; red via 220 Ω to pin 15, green to 16, blue to 17.
+1. Common-cathode RGB LED: cathode to GND; red via 220 Ω to pin 9, green to 10, blue to 11 (the R4's hardware-PWM pins).
 2. Hold a finger on T2 to run the 768-step hue cycle; release to turn all three channels off.
 3. Compare with Day 42: this sketch builds the rainbow from raw PWM instead of HSV/NeoPixel library calls.
 
@@ -55,5 +55,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 ## Polishing notes (changes from the original sketch)
 
+- Moved the LED from pins 15/16/17 (A1/A2/A3) to pins 9/10/11: the UNO R4 WiFi only supports `analogWrite()` PWM on D3, D5, D6, D9, D10 and D11, so the advertised 768-step fade was really on/off on the analog header.
+- Replaced the hardcoded `analogWrite(15/16/17, 0)` in the idle branch with the `RED_PIN`/`GREEN_PIN`/`BLUE_PIN` macros, so the pin map only lives in one place.
 - Documented the three 256-step segments of the 768-step colour wheel and the `step = (step + 1) % 768` wrap-around.
 

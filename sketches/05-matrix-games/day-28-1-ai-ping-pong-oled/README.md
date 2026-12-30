@@ -14,7 +14,7 @@ AI opponent, state machine, millis() debouncing, 5 difficulty levels, OLED HUD, 
 ## Hardware required
 
 - Arduino UNO R4 WiFi
-- Arduino UNO R4 WiFi, 128×64 SSD1306 I2C OLED, 4 push buttons, passive buzzer
+- 128×64 SSD1306 I2C OLED, 4 push buttons, passive buzzer
 
 ## Libraries
 
@@ -57,7 +57,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **Serial Monitor:** 9600 baud — prints 'SSD1306 OLED not found!' if the optional display is missing.
 
-Countdown → live match with OLED score/level/effects HUD → 'YOU WIN!' / 'GAME OVER' prompts and a victory fanfare after level 5.
+**Expected result:** Countdown → live match with OLED score/level/effects HUD → 'YOU WIN!' / 'GAME OVER' prompts and a victory fanfare after level 5.
 
 ## Polishing notes (changes from the original sketch)
 

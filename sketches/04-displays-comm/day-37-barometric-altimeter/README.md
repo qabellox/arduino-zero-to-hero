@@ -53,10 +53,12 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **Serial Monitor:** 9600 baud initialised (no required input).
 
-First screen prompts 'Place on Base, press button'; after calibration it shows live altitude changes as you go up or down.
+**Expected result:** First screen prompts 'Place on Base, press button'; after calibration it shows live altitude changes as you go up or down.
 
 ## Polishing notes (changes from the original sketch)
 
 - Documented the barometric formula `h = (T0/L)·(1 − (P/P0)^(R·L/(M·g)))` and the `0.95·Height + 0.05·HeightNow` low-pass filter that suppresses pressure jitter.
 - Added comments on the Pa→hPa conversion (÷100) and metres→feet conversion (×3.28084).
-
+- `findHeight()` no longer re-reads the sensor internally and ignore its own `p0` argument: it now takes the current pressure and the base pressure and returns 0 for an invalid reference instead of NaN.
+- Seeded the exponential moving average with the first real reading — starting from 0 made the averaged altitude begin at 5 % of the truth and take about a minute to converge.
+- Checked `BP.begin()` and `oled.begin()`; a missing sensor now prints the reason and flashes the on-board LED instead of showing a blank screen.

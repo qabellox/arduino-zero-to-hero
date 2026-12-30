@@ -1,6 +1,23 @@
 """Stage 02 — Analog Input, PWM, Serial & Sound (25 canonical sketches)."""
 
-SERIAL9600 = "9600 baud — interactive prompts and live readings."
+SERIAL_BAUD = "9600 baud"
+
+
+def serial(tail=""):
+    """Build a README "Serial Monitor" line: one baud rate, one sentence, no repeats.
+
+    The catalogs previously prefixed every entry with the same
+    "9600 baud — interactive prompts and live readings." boilerplate and some entries
+    then appended their own "— ..." clause, which produced lines such as
+    "9600 baud — interactive prompts and live readings. — prints the raw A0 reading."
+    """
+    tail = tail.strip().lstrip("—–-, ").strip()
+    if tail and tail[0].isupper() and not tail.startswith("`") and not tail[1:2].isupper():
+        tail = tail[0].lower() + tail[1:]        # "Prints the value" -> "prints the value"
+    return f"{SERIAL_BAUD} — {tail}" if tail else f"{SERIAL_BAUD} — open the Serial Monitor to watch the output."
+
+
+SERIAL9600 = SERIAL_BAUD  # kept for backwards compatibility with older catalog entries
 UNO = "Arduino UNO (or compatible)"
 LED = "LED, 220 Ω resistor, breadboard, jumper wires"
 POT = "10 kΩ potentiometer"
@@ -18,7 +35,7 @@ ENTRIES = [
         wiring=["Wire potentiometer outer legs to 5 V and GND; wiper to A0.",
                 "LED anode via 220 Ω to pin 9; cathode to GND. Active buzzer + to pin 8, − to GND.",
                 "Open Serial Monitor at 9600 baud and turn the knob past 4.00 V to trigger the alarm."],
-        serial_usage=SERIAL9600,
+        serial_usage=serial(),
         expected_result="'The potentiometer voltage is X.XX' streams continuously; above 4 V the buzzer turns on and the LED blinks.",
         fixes=[(" float Vpin=A0;\n float readVal;", " const int Vpin = A0;\n int readVal;")],
         polish_notes=["Changed the analog pin and raw ADC reading from `float` to `int` — they are integer values.",
@@ -35,9 +52,10 @@ ENTRIES = [
         wiring=["Potentiometer outer legs to 5 V / GND, wiper to A0.",
                 "LED anode via 220 Ω to PWM pin 9, cathode to GND.",
                 "Turn the knob: the printed brightness value goes from 0 to 255 and the LED follows."],
-        serial_usage=SERIAL9600 + " Prints the computed PWM value once per second.",
+        serial_usage=serial("Prints the computed PWM value once per second."),
         fixes=[("pinMode (pinVal,OUTPUT);\n", "")],
         polish_notes=["Removed `pinMode(pinVal, OUTPUT)`: `pinVal` is an uninitialized `float` brightness value, not a pin. Calling `pinMode` on it corrupted pin 0.",
+                      "Declared `pinMode(redPin, OUTPUT)` in `setup()` instead — the pin that is actually driven now gets the mode it needs.",
                       "Documented the 255/1023 scaling that converts ADC resolution to 8-bit PWM."],
     ),
     dict(
@@ -61,7 +79,7 @@ ENTRIES = [
         summary="Counts from 1 to 10 on the Serial Monitor using a `for` loop, then prints a blank line and repeats.",
         pins=[],
         wiring=["No external hardware — just connect the board by USB and open Serial Monitor."],
-        serial_usage=SERIAL9600 + " Prints 1…10 followed by an empty line each cycle.",
+        serial_usage=serial("Prints 1…10 followed by an empty line each cycle."),
         polish_notes=["Added explanatory comments; no logic change."],
     ),
     dict(
@@ -75,7 +93,7 @@ ENTRIES = [
         wiring=["Potentiometer wiper to A0, outer legs to 5 V / GND.",
                 "LED anode via 220 Ω to pin 7, cathode to GND.",
                 "Turn above 1000 to enter the blocking `while` loop; lower the knob to exit and turn the LED off."],
-        serial_usage=SERIAL9600 + " Streams the live ADC value.",
+        serial_usage=serial("Streams the live ADC value."),
         polish_notes=["Documented that the `while` loop deliberately blocks `loop()` until the threshold is crossed — good for learning, and the reason non-blocking `millis()` timing is introduced later."],
     ),
     dict(
@@ -87,7 +105,7 @@ ENTRIES = [
         pins=[("12", "Red LED (anode via 220 Ω)", "Cathode to GND")],
         wiring=["LED anode via 220 Ω to pin 12, cathode to GND.",
                 "Type a number in Serial Monitor (with 'Send' or Enter) to set the blink count."],
-        serial_usage=SERIAL9600 + " — sends 'How Many Times Do You Want The LED to Blink?' and waits for a number.",
+        serial_usage=serial("— sends 'How Many Times Do You Want The LED to Blink?' and waits for a number."),
         polish_notes=["Added comments on `while (Serial.available() == 0)` and `parseInt()`."],
     ),
     dict(
@@ -97,7 +115,7 @@ ENTRIES = [
         libraries=[], parts="USB cable only",
         summary="Reads a radius from Serial Monitor and prints π × r² using float arithmetic.",
         pins=[], wiring=["No external hardware required."],
-        serial_usage=SERIAL9600 + " — enter a radius, read the computed area.",
+        serial_usage=serial("— enter a radius, read the computed area."),
         expected_result="'The Area of Your Circle is ...' followed by a separator line.",
         polish_notes=["Fixed the typo 'Cirlce' → 'Circle' in the prompt string.", "Documented `String` literals and `parseFloat()`."],
     ),
@@ -108,7 +126,7 @@ ENTRIES = [
         libraries=[], parts="USB cable only",
         summary="Prompts for your name with `Serial.readString()` and replies with a personalised welcome message.",
         pins=[], wiring=["No external hardware required; type your name and press Send/Enter."],
-        serial_usage=SERIAL9600 + " — sends 'What is your name?' and waits for text.",
+        serial_usage=serial("— sends 'What is your name?' and waits for text."),
         polish_notes=["Added comments on `String` variables and blocking serial reads; no logic change."],
     ),
     dict(
@@ -122,7 +140,7 @@ ENTRIES = [
               ("12", "Yellow LED (anode via 220 Ω)", "Cathode to GND")],
         wiring=["Connect each LED cathode to GND and anode via 220 Ω to pins 2, 7 and 12.",
                 "Send a colour name in Serial Monitor; invalid input prints 'Please Try Again'."],
-        serial_usage=SERIAL9600 + " — accepts Red/red, Blue/blue, Yellow/yellow.",
+        serial_usage=serial("— accepts Red/red, Blue/blue, Yellow/yellow."),
         polish_notes=["Documented `.trim()` (removes the newline sent by Serial Monitor) and explicit mutual exclusion of LEDs."],
     ),
     dict(
@@ -137,7 +155,7 @@ ENTRIES = [
         wiring=["Common-cathode RGB LED: connect the longest pin (common cathode) to GND.",
                 "Put a 220 Ω resistor on each colour anode: red → pin 11, green → pin 9, blue → pin 10 (all PWM pins).",
                 "Send colour names in Serial Monitor at 9600 baud; type 'off' to turn everything off."],
-        serial_usage=SERIAL9600 + " — sends 'What Colour Do You Want?' and accepts the colour list above.",
+        serial_usage=serial("— sends 'What Colour Do You Want?' and accepts the colour list above."),
         fixes=[("int redPin = 8;", "int redPin = 11;  // PWM pin (pin 8 on UNO is NOT PWM)")],
         polish_notes=["Moved the red channel from non-PWM pin 8 to PWM pin 11 so all three channels support true `analogWrite()` dimming.",
                       "Documented the common-cathode assumption (a common-anode RGB LED needs inverted PWM values)."],
@@ -153,8 +171,9 @@ ENTRIES = [
         wiring=["Potentiometer wiper to A0, outer legs to 5 V / GND.",
                 "LED anode via 220 Ω to PWM pin 9, cathode to GND.",
                 "Turn the knob; raw ADC values print at 9600 baud while brightness is mapped 0–1023 → 0–255."],
-        serial_usage=SERIAL9600 + " — prints the raw potentiometer reading.",
-        polish_notes=["Added comments describing each function's input, output and responsibility as the first modular-code example."],
+        serial_usage=serial("— prints the raw potentiometer reading."),
+        polish_notes=["Added comments describing each function's input, output and responsibility as the first modular-code example.",
+                      "Declared `pinMode(redPin, OUTPUT)` in `setup()`: the refactor had moved every pin-mode call out of the sketch, so the PWM pin was never configured."],
     ),
     dict(
         slug="day-29-grades-calculator", orig="Day_29_Grades_Calculator/Day_29_Grades_Calculator.ino",
@@ -163,7 +182,7 @@ ENTRIES = [
         libraries=[], parts="USB cable only",
         summary="Collects up to 25 grades over Serial, sorts them, then prints average, highest and lowest grade.",
         pins=[], wiring=["No external hardware — enter the number of grades (1–25), then each grade in Serial Monitor at 9600 baud."],
-        serial_usage=SERIAL9600 + " — interactive prompts for count and grades, then the sorted list and statistics.",
+        serial_usage=serial("— interactive prompts for count and grades, then the sorted list and statistics."),
         fixes=[("int tmp;", "float tmp;  // grades are float: an int temporary would truncate decimal parts"),
                ("for (i = 0; i < numGrades - j; i++) {", "for (i = 0; i < numGrades - j - 1; i++) {  // safe upper bound for grades[i + 1]")],
         polish_notes=["Changed the swap temporary `tmp` from `int` to `float` so decimal grades are not truncated.",
@@ -179,7 +198,7 @@ ENTRIES = [
         pins=[("8", "Active buzzer (+)", "− to GND; HIGH = ON")],
         wiring=["Active buzzer + to pin 8, − to GND.",
                 "Send any integer > 10 in Serial Monitor to sound the buzzer for 2 s."],
-        serial_usage=SERIAL9600 + " — sends 'Please input your number' and waits for an integer.",
+        serial_usage=serial("— sends 'Please input your number' and waits for an integer."),
         polish_notes=["Documented why an active buzzer only needs `digitalWrite` (it generates its own tone), unlike the passive-buzzer sketches that follow."],
     ),
     dict(
@@ -216,7 +235,7 @@ ENTRIES = [
               ("8", "Active buzzer (+)", "− to GND")],
         wiring=["Potentiometer wiper to A0, outer legs to 5 V / GND.",
                 "Active buzzer + to pin 8, − to GND. Turn the knob past ~4.9 V to trigger."],
-        serial_usage=SERIAL9600 + " — prints the raw A0 reading.",
+        serial_usage=serial("— prints the raw A0 reading."),
         polish_notes=["Added comments on the threshold and the difference from passive-buzzer pitch control."],
     ),
     dict(
@@ -266,7 +285,7 @@ ENTRIES = [
         pins=[("A0", "LDR divider midpoint", "5 V → LDR → A0 → 10 kΩ → GND")],
         wiring=["Build a voltage divider: 5 V to one leg of the LDR, the other leg to A0.",
                 "Connect a 10 kΩ resistor from A0 to GND. More light lowers LDR resistance, raising the reading."],
-        serial_usage=SERIAL9600 + " — prints raw light level 0–1023 every 250 ms.",
+        serial_usage=serial("— prints raw light level 0–1023 every 250 ms."),
         polish_notes=["Added a voltage-divider wiring diagram in comments; no logic change."],
     ),
     dict(
@@ -274,15 +293,17 @@ ENTRIES = [
         stage="02-analog-pwm-serial", order=21, title="Light-Activated RGB Night Light", day="Day 9.7",
         board=UNO, difficulty=2, concepts=["LDR threshold", "RGB PWM", "if / else if"],
         libraries=[], parts="LDR, 10 kΩ resistor, common-cathode RGB LED, 3 × 220 Ω resistors",
-        summary="Turns an RGB LED green when light reading > 200, red when darker — a light-level indicator.",
+        summary="Turns an RGB LED green when the light reading is 200 or more, red when darker — a light-level indicator.",
         pins=[("A0", "LDR divider midpoint", "5 V → LDR → A0 → 10 kΩ → GND"),
-              ("8", "RGB red anode (via 220 Ω)", "Common cathode to GND"),
+              ("11", "RGB red anode (via 220 Ω)", "Common cathode to GND; pin 11 is PWM-capable"),
               ("9", "RGB green anode (via 220 Ω)", "Common cathode to GND"),
               ("10", "RGB blue anode (via 220 Ω)", "Common cathode to GND")],
         wiring=["Wire the LDR divider as in Day 9.6 (A0).",
-                "Wire a common-cathode RGB LED: common cathode to GND; red via 220 Ω to pin 8, green to pin 9, blue to pin 10."],
-        serial_usage=SERIAL9600 + " — prints the live light reading.",
-        polish_notes=["Documented the 200 threshold and how to calibrate it to your room's lighting."],
+                "Wire a common-cathode RGB LED: common cathode to GND; red via 220 Ω to pin 11, green to pin 9, blue to pin 10. Pins 9, 10 and 11 are all PWM-capable on the UNO, so the three channels dim independently."],
+        serial_usage=serial("prints the live LDR reading once per 250 ms."),
+        polish_notes=["Moved the red channel from pin 8 to pin 11: pin 8 has no PWM timer on the ATmega328P, so `analogWrite()` there can only switch fully on or off.",
+                      "Replaced the `> 200` / `< 200` pair with `>= 200` / `else`, so a reading of exactly 200 no longer leaves the previous colour latched.",
+                      "Documented the 200 threshold and how to calibrate it to your room's lighting."],
     ),
     dict(
         slug="day-9-8-ldr-buzzer-pulse", orig="Day_9.8_Photoresistor_with_Buzzer/Day_9.8_Photoresistor_with_Buzzer.ino",
@@ -294,7 +315,7 @@ ENTRIES = [
               ("8", "Passive buzzer (+)", "− to GND")],
         wiring=["Wire the LDR voltage divider to A0 and passive buzzer + to pin 8, − to GND.",
                 "Cover the LDR and uncover it to hear the buzz cadence change."],
-        serial_usage=SERIAL9600 + " — prints the raw light level.",
+        serial_usage=serial("— prints the raw light level."),
         fixes=[("digitalWrite(buzzPin,HIGH);", "delayT = constrain(delayT, 1, 1000);  // delay() takes unsigned long: never pass a negative value\n  digitalWrite(buzzPin, HIGH);")],
         polish_notes=["Clamped `delayT` to 1–1000 ms: for low light readings the original formula produced a negative `int`, which converts to a huge `unsigned long` in `delay()` and locks the buzzer for minutes.",
                       "Documented the linear equation `delayT = (9/550)·lightVal − (9·200/550) + 1`."],
@@ -309,7 +330,7 @@ ENTRIES = [
               ("8", "Passive buzzer (+)", "− to GND")],
         wiring=["Wire the LDR divider to A0 and passive buzzer + to pin 8, − to GND.",
                 "Wave your hand over the LDR for a smooth, click-free pitch change."],
-        serial_usage=SERIAL9600 + " — prints `Light: ... | Freq: ...` only when the pitch updates.",
+        serial_usage=serial("— prints `Light: ... | Freq: ...` only when the pitch updates."),
         polish_notes=["Documented `lastFrequency` and `threshold` as a simple hysteresis/dead-band filter against sensor noise; this is the first 'theremin' build."],
     ),
     dict(
@@ -322,7 +343,7 @@ ENTRIES = [
               ("8", "Passive buzzer (+)", "− to GND")],
         wiring=["Wire the LDR divider to A0 and passive buzzer + to pin 8, − to GND.",
                 "Compare the staccato bell effect with the continuous tone in Day 9.9."],
-        serial_usage=SERIAL9600 + " — prints `Light: ... | Freq: ...` every 100 ms.",
+        serial_usage=serial("— prints `Light: ... | Freq: ...` every 100 ms."),
         polish_notes=["Documented the three-argument `tone(pin, frequency, duration)` form and how it differs from continuous `tone()`."],
     ),
     dict(
@@ -334,7 +355,7 @@ ENTRIES = [
         pins=[("8", "Passive buzzer (+)", "− to GND")],
         wiring=["Passive buzzer + to pin 8, − to GND.",
                 "Enter a frequency such as 440 (A4) at 9600 baud to hear it for 1 s."],
-        serial_usage=SERIAL9600 + " — prompts 'Input tone frequency (100-5000):' and waits for an integer.",
+        serial_usage=serial("— prompts 'Input tone frequency (100-5000):' and waits for an integer."),
         fixes=[("int freq;\n  playTone(freq);", "  playTone();"),
                ("int playTone(int freq) {\n  int f;", "int playTone() {\n  int f;")],
         polish_notes=["Removed the unused, uninitialized `freq` variable passed into `playTone()`; the function now takes no parameter and still returns the parsed frequency.",

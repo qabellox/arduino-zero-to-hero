@@ -14,7 +14,7 @@ WiFiS3, WiFiUDP, CSV packet parsing, constrain(), dual-mode fallback
 ## Hardware required
 
 - Arduino UNO R4 WiFi
-- Arduino UNO R4 WiFi, common-cathode RGB LED, 3 × 220 Ω resistors
+- Common-cathode RGB LED, 3 × 220 Ω resistors
 
 ## Libraries
 
@@ -52,7 +52,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **Serial Monitor:** 9600 baud — prints the received packet and the reply string.
 
-Send a UDP packet to the printed IP on port **12345** from any UDP client (e.g. `nc -u <IP> 12345` or a Python socket). The board replies to the sender. For `255,0,128` the board replies `RGB: 255,0,128`.
+**Expected result:** Send a UDP packet to the printed IP on port **12345** from any UDP client (e.g. `nc -u <IP> 12345` or a Python socket). The board replies to the sender. For `255,0,128` the board replies `RGB: 255,0,128`.
 
 ## Polishing notes (changes from the original sketch)
 

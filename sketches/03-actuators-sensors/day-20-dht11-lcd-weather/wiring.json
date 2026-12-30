@@ -17,37 +17,37 @@
     {
       "pin": "2",
       "component": "DHT11 DATA",
-      "connection": "DHT11 VCC → 5 V, GND → GND; 4.7 kΩ pull-up from DATA to 5 V if needed"
+      "connection": "DATA → pin 2; VCC → 5 V, GND → GND; 4.7 kΩ pull-up DATA→5 V"
     },
     {
       "pin": "7",
       "component": "LCD RS",
-      "connection": "LCD VSS → GND, VDD → 5 V"
+      "connection": "RS → pin 7; LCD VSS → GND, VDD → 5 V"
     },
     {
       "pin": "8",
       "component": "LCD E",
-      "connection": "LCD V0 → 10 kΩ contrast pot wiper"
+      "connection": "E → pin 8; V0 → 10 kΩ contrast pot wiper"
     },
     {
       "pin": "9",
       "component": "LCD D4",
-      "connection": "LCD D5 → pin 10"
+      "connection": "D4 → pin 9"
     },
     {
       "pin": "10",
       "component": "LCD D5",
-      "connection": "LCD D6 → pin 11"
+      "connection": "D5 → pin 10"
     },
     {
       "pin": "11",
       "component": "LCD D6",
-      "connection": "LCD D7 → pin 12"
+      "connection": "D6 → pin 11"
     },
     {
       "pin": "12",
       "component": "LCD D7",
-      "connection": "LCD LED+ via 220 Ω to 5 V, LED− to GND"
+      "connection": "D7 → pin 12; backlight LED+ via 220 Ω to 5 V, LED− → GND"
     }
   ],
   "wiring_steps": [

@@ -9,17 +9,17 @@
   "headers": [],
   "pins": [
     {
-      "pin": "15",
+      "pin": "9",
       "component": "RGB red anode (via 220 Ω)",
       "connection": "Common cathode to GND"
     },
     {
-      "pin": "16",
+      "pin": "10",
       "component": "RGB green anode (via 220 Ω)",
       "connection": "Common cathode to GND"
     },
     {
-      "pin": "17",
+      "pin": "11",
       "component": "RGB blue anode (via 220 Ω)",
       "connection": "Common cathode to GND"
     },
@@ -30,7 +30,7 @@
     }
   ],
   "wiring_steps": [
-    "Common-cathode RGB LED: cathode to GND; red via 220 Ω to pin 15, green to 16, blue to 17.",
+    "Common-cathode RGB LED: cathode to GND; red via 220 Ω to pin 9, green to 10, blue to 11 (the R4's hardware-PWM pins).",
     "Hold a finger on T2 to run the 768-step hue cycle; release to turn all three channels off.",
     "Compare with Day 42: this sketch builds the rainbow from raw PWM instead of HSV/NeoPixel library calls."
   ],

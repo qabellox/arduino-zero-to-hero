@@ -14,7 +14,7 @@ bit-packed frame, uint32_t bitmap, loadFrame, frame animation
 ## Hardware required
 
 - Arduino UNO R4 WiFi
-- Arduino UNO R4 WiFi only
+- No extra parts — the 8×12 LED matrix is built into the board
 
 ## Libraries
 

@@ -47,7 +47,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
 3. Compile and upload, then open Serial Monitor.
 
-**Serial Monitor:** 9600 baud — interactive prompts and live readings. — accepts Red/red, Blue/blue, Yellow/yellow.
+**Serial Monitor:** 9600 baud — accepts Red/red, Blue/blue, Yellow/yellow.
 
 
 

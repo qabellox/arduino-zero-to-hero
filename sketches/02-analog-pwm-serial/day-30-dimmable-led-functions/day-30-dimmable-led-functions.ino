@@ -18,8 +18,8 @@ int potPin = A0;
 
 // ---------- setup(): runs once at power-on / reset ----------
 void setup() {
-  // put your setup code here, to run once:
   Serial.begin(9600);
+  pinMode(redPin, OUTPUT);          // declared once, in the one place that configures the board
 }
 
 // ---------- loop(): runs forever ----------

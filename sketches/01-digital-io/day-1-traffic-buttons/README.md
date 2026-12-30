@@ -54,7 +54,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **Serial Monitor:** No Serial output in this first sketch.
 
-Pressing button 1 lights red; button 2 lights yellow and turns red off; button 3 lights blue. Releasing the buttons turns their LEDs off.
+**Expected result:** Pressing button 1 lights red; button 2 lights yellow and turns red off; button 3 lights blue. Releasing the buttons turns their LEDs off.
 
 ## Polishing notes (changes from the original sketch)
 

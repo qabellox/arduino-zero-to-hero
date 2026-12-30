@@ -14,7 +14,9 @@ esp_camera, PSRAM detection, OV2640/OV3660 tuning, camera web server, WiFi crede
 ## Hardware required
 
 - AI-Thinker ESP32-CAM
-- AI-Thinker ESP32-CAM with OV2640/OV3660, FTDI USB-TTL adapter (3.3 V TX/RX), external 5 V 2 A supply
+- On-board OV2640/OV3660 camera
+- FTDI USB-TTL adapter (3.3 V TX/RX)
+- External 5 V 2 A supply
 
 ## Libraries
 
@@ -53,7 +55,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 **Serial Monitor:** 115200 baud — prints WiFi connection progress and the camera stream URL.
 
-'Camera Ready! Use http://<IP> to connect' — open the URL for live video and face-detection settings.
+**Expected result:** 'Camera Ready! Use http://<IP> to connect' — open the URL for live video and face-detection settings.
 
 ## Polishing notes (changes from the original sketch)
 

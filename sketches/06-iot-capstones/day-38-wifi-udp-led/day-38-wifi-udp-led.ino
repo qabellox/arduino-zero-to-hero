@@ -26,6 +26,24 @@ String response;
 int redPin = 9;
 int greenPin = 10;
 int bluePin = 11;
+// Wait for the network, but never forever: a typo in secrets.h must not hang the board.
+bool connectWiFi(unsigned long timeoutMs = 20000) {
+  unsigned long start = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - start < timeoutMs) {
+    delay(250);
+    Serial.print(".");
+  }
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println();
+    Serial.println("WiFi connect TIMEOUT - check SSID/PASS in secrets.h and use a 2.4 GHz network.");
+    return false;
+  }
+  Serial.println();
+  Serial.println("Connected to WiFi");
+  Serial.println(WiFi.localIP());
+  return true;
+}
+
 // ---------- setup(): runs once at power-on / reset ----------
 void setup() {
   Serial.begin(9600);
@@ -37,13 +55,7 @@ void setup() {
   Serial.println(SSID);
   WiFi.begin(SSID, PASS);
 
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(100);
-    Serial.print(".");
-  }
-
-  Serial.println("\nConnected to WiFi");
-  Serial.println(WiFi.localIP());
+  connectWiFi();
   udp.begin(PORT);
   Serial.print("UDP Server started on port ");
   Serial.println(PORT);
@@ -57,7 +69,12 @@ void loop() {
   if (udp.parsePacket()) {
     dataLen = udp.available();
     int bytesRead = udp.read(myPacket, min(dataLen, 254));
-    myPacket[bytesRead] = 0;
+    if (bytesRead <= 0) {
+      // read() returns -1 when the datagram is gone; never index with a negative length.
+      Serial.println("UDP: empty packet ignored");
+      return;
+    }
+    myPacket[bytesRead] = 0;   // always NUL-terminate before treating it as a C string
     colorIntensity = constrain(atoi(myPacket), 0, 255);
     response = "Intensity: " + String(colorIntensity);
 

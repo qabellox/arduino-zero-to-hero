@@ -24,6 +24,8 @@ int oledReset = -1;
 #define SCREEN_ADDRESS 0x3C
 Adafruit_SSD1306 oled(screenWidth, screenHeight, &Wire, oledReset);
 
+void signalFault();
+
 int butPin = 12;
 int butVal = 1;
 int oldVal = 1;
@@ -35,6 +37,12 @@ long pingTime;
 float targDist;
 float in;
 
+// pulseIn() gives up after this long. 30 ms ≈ 5 m of round-trip sound — beyond the
+// HC-SR04's range — so a missing echo costs 30 ms instead of the 1 s default,
+// which used to freeze the button and the display for a full second.
+const unsigned long ECHO_TIMEOUT_US = 30000;
+const float NO_ECHO = -1.0;   // sentinel: nothing within range
+
 // ---------- setup(): runs once at power-on / reset ----------
 void setup() {
   Serial.begin(9600);
@@ -42,81 +50,126 @@ void setup() {
   pinMode(butPin, INPUT_PULLUP);
   pinMode(echoPin, INPUT);
 
-  // Initialize display
-  oled.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS);
+  // Initialize display. begin() allocates the 1 KB frame buffer and talks I2C:
+  // if it returns false the panel is not answering (wrong address, SDA/SCL swapped),
+  // and every later call would silently draw into a buffer nobody displays.
+  if (!oled.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+    Serial.println(F("SSD1306 init failed - check SDA/SCL wiring, or try address 0x3D"));
+    signalFault();          // flash the on-board LED: this failure is visible without Serial
+  }
 
   oled.clearDisplay();
   oled.display();
+}
+
+// Blink the built-in LED forever so a display failure is obvious even with no
+// Serial Monitor attached. 5 Hz, no display calls: nothing here can hang.
+void signalFault() {
+  pinMode(LED_BUILTIN, OUTPUT);
+  while (true) {
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(100);
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(100);
+  }
 }
 
 // ---------- loop(): runs forever ----------
+// Everything the screen shows is summarised in one small struct. The OLED is only
+// cleared and redrawn when that summary changes, which removes the flicker and the
+// 100 % I2C duty cycle of repainting an identical frame twenty times a second.
+struct ScreenState {
+  bool measuring;
+  bool pressed;
+  long distanceMm;        // -1 when there is no echo
+};
+
+ScreenState shown = {false, false, -2};   // -2 forces the first paint
+
 void loop() {
-  // Read button state
   butVal = digitalRead(butPin);
 
-  // Check for button press (falling edge)
+  // Falling edge = a new press
   if (butVal == LOW && oldVal == HIGH) {
-    // Toggle measuring state
     measuring = !measuring;
-    Serial.println(measuring ? "Measuring STARTED" : "Measuring STOPPED");
-    delay(50); // Debounce delay
+    Serial.println(measuring ? F("Measuring STARTED") : F("Measuring STOPPED"));
+    delay(50);                            // debounce
   }
 
-  // Update display
-  oled.clearDisplay();
-  oled.setCursor(0, 0);
-  oled.setTextColor(WHITE);
-  oled.setTextSize(1);
-
+  ScreenState next;
+  next.measuring = measuring;
+  next.pressed = (butVal == LOW);
   if (measuring) {
-    // Take measurement and display results
     measureDistance();
-
-    oled.println("MEASURING MODE");
-    oled.println("-------------");
-    oled.print("Distance: ");
-    oled.print(targDist);
-    oled.println(" cm");
-
-    oled.print("Distance: ");
-    oled.print(in);
-    oled.println(" in");
-
-    oled.println("");
-    oled.println("Press button to stop");
+    next.distanceMm = (targDist == NO_ECHO) ? -1 : (long)(targDist * 10.0);
   } else {
-    // Display standby message
-    oled.println("READY TO MEASURE");
-    oled.println("-------------");
-    oled.println("Press button to");
-    oled.println("start measuring");
-    oled.println("");
-    oled.println("Target: Ready");
+    next.distanceMm = -2;                 // standby screen: no distance shown
   }
 
-  // Display button state
-  oled.setCursor(0, 55);
-  oled.print("Button: ");
-  oled.println(butVal == LOW ? "PRESSED" : "READY");
-
-  oled.display();
+  if (next.measuring != shown.measuring || next.pressed != shown.pressed ||
+      next.distanceMm != shown.distanceMm) {
+    renderScreen(next);
+    shown = next;
+  }
 
   oldVal = butVal;
-  delay(100); // Short delay to stabilize readings
+  delay(50);                              // 20 Hz polling: responsive, still debounced
+}
+
+void renderScreen(const ScreenState &s) {
+  oled.clearDisplay();
+  oled.setTextColor(WHITE);
+  oled.setTextSize(1);
+  oled.setCursor(0, 0);
+
+  if (s.measuring) {
+    oled.println(F("MEASURING MODE"));
+    oled.println(F("-------------"));
+    if (s.distanceMm < 0) {
+      oled.println(F("Out of range"));
+      oled.println(F("(no echo)"));
+      oled.println(F(""));
+    } else {
+      oled.print(F("Distance: "));
+      oled.print(s.distanceMm / 10.0, 1);
+      oled.println(F(" cm"));
+
+      oled.print(F("Distance: "));
+      oled.print(s.distanceMm / 254.0, 1);
+      oled.println(F(" in"));
+    }
+    oled.println(F(""));
+    oled.println(F("Press button to stop"));
+  } else {
+    oled.println(F("READY TO MEASURE"));
+    oled.println(F("-------------"));
+    oled.println(F("Press button to"));
+    oled.println(F("start measuring"));
+    oled.println(F(""));
+    oled.println(F("Target: Ready"));
+  }
+
+  oled.setCursor(0, 55);
+  oled.print(F("Button: "));
+  oled.println(s.pressed ? F("PRESSED") : F("READY"));
+
+  oled.display();
 }
 
 void measureDistance() {
-  // Measure distance
-
+  // The HC-SR04 needs a clean 10 us trigger pulse
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
 
-  pingTime = pulseIn(echoPin, HIGH);
-  targDist = (pingTime * 0.0343) / 2; // Calculate distance in cm
-
-  // Convert to inches if needed
+  pingTime = pulseIn(echoPin, HIGH, ECHO_TIMEOUT_US);   // bounded wait (30 ms, ~5 m)
+  if (pingTime == 0) {
+    targDist = NO_ECHO;   // nothing came back within range
+    in = NO_ECHO;
+    return;
+  }
+  targDist = (pingTime * 0.0343) / 2;   // speed of sound 343 m/s, round trip
   in = targDist / 2.54;
 }

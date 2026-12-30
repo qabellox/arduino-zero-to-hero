@@ -10,7 +10,7 @@ Buttons, LEDs, pull-up/pull-down resistors, edge detection, switch debounce.
 **Prerequisites:** No prior electronics needed. Start here.
 **Milestone build:** Clean debounced toggle switch (`day-24-1-debounced-toggle`)
 
-Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (wiring diagram), `wiring.json` (netlist) and the polished `.ino` code.
+Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic), `wiring.json` (netlist) and the polished `.ino` code.
 
 ## Projects in this stage (7)
 

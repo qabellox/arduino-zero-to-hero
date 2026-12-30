@@ -14,7 +14,7 @@ fade in / fade out, millis() state timer, brightness slew rate, NeoPixel HSV
 ## Hardware required
 
 - Arduino UNO R4 WiFi
-- Arduino UNO R4 WiFi only (built-in NeoPixel pin 48, touch pad T2)
+- No extra parts — uses the built-in NeoPixel (pin 48) and the T2 touch pad
 
 ## Libraries
 
