@@ -227,10 +227,34 @@ render();
 </html>
 '''
 
-docs = os.path.join(ROOT, "docs")
-os.makedirs(docs, exist_ok=True)
-with open(os.path.join(docs, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-    f.write(page)
-with open(os.path.join(docs, ".nojekyll"), "w", encoding="utf-8", newline="\n") as f:
-    f.write("")
-print("Wrote docs/index.html (", len(page), "bytes )")
+DOCS = os.path.join(ROOT, "docs")
+
+
+def render():
+    """Return the self-contained site as a string (no disk access)."""
+    return page
+
+
+def main(argv=None):
+    check = bool(argv and "--check" in argv)
+    path = os.path.join(DOCS, "index.html")
+    if check:
+        current = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+        if current != page:
+            print("SITE OUT OF DATE: docs/index.html")
+            print("Run: python tools/build_site.py")
+            return 1
+        print(f"site OK: docs/index.html matches manifest.json ({len(page)} chars)")
+        return 0
+    os.makedirs(DOCS, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+    with open(os.path.join(DOCS, ".nojekyll"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("")
+    print("Wrote docs/index.html (", len(page), "bytes )")
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main(sys.argv[1:]))
