@@ -56,7 +56,7 @@ def build_doc(sid, title, diff, hours, topics, prereq, milestone, items):
 **Prerequisites:** {prereq}
 **Milestone build:** {milestone}
 
-Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic), `wiring.json` (netlist) and the polished `.ino` code.
+Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic source), `wiring.png` (the same sheet as an image that previews anywhere), `wiring.json` (netlist) and the polished `.ino` code.
 
 ## Projects in this stage ({len(items)})
 

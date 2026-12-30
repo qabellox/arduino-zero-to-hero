@@ -1,7 +1,10 @@
 # `tools/` — how this repository generates and verifies itself
 
-Everything in this repo is **generated or checked** by the scripts here. They are
-plain Python 3.11+ with no third-party dependencies, so they run anywhere.
+Everything in this repo is **generated or checked** by the scripts here. All of them
+are plain Python 3.11+ with no third-party dependencies, so they run anywhere — with
+one documented exception: turning the schematics into PNG previews needs Node.js
+(`tools/rasterize_schematics.py`), which is why that step is optional and never runs
+in CI. The PNGs themselves are committed.
 
 ```
 tools/
@@ -11,6 +14,7 @@ tools/
 ├── build_site.py            # docs/index.html (GitHub Pages)
 ├── schematic.py             # the schematic drawing engine (SVG)
 ├── render_schematics.py     # wiring.svg for every project, from wiring.json
+├── rasterize_schematics.py  # wiring.png previews, rasterised from those SVGs
 ├── wiring_diagram.py        # netlist writer + thin wrapper around schematic.py
 ├── build_repo.py            # full rebuild from the original sketchbook (needs the source tree)
 ├── common.py                # hashing / walking helpers
@@ -28,6 +32,8 @@ tooling deliberately works from committed data only:
 | `python tools/qa.py --strict` | no | all verification rules (see below) |
 | `python -m pytest tests -q` | no | unit + integration tests |
 | `python tools/render_schematics.py` | no | rebuilds all 71 `wiring.svg` from `wiring.json` |
+| `python tools/rasterize_schematics.py --check` | no | verifies the 71 `wiring.png` previews match their sheets |
+| `python tools/rasterize_schematics.py` | Node.js + resvg/sharp | re-renders the PNG previews |
 | `python tools/build_stage_indexes.py` | no | rebuilds the six stage indexes |
 | `python tools/build_site.py` | no | rebuilds the GitHub Pages site |
 | `python tools/build_docs.py` | no | rebuilds the root documents from `manifest.json` + `tools/data/source_inventory.json` |
@@ -38,6 +44,7 @@ committed file that no longer matches its generator fails the build:
 
 ```bash
 python tools/render_schematics.py --check
+python tools/rasterize_schematics.py --check
 python tools/build_stage_indexes.py --check
 python tools/build_site.py --check
 python tools/build_docs.py --check
@@ -50,7 +57,8 @@ tools/catalogs/*.py        ← the only hand-maintained data (71 entries: pins, 
         │
         ├── build_repo.py ──────────► sketches/<stage>/<slug>/{*.ino, README.md, wiring.json}
         │                                    │
-        │                                    └── render_schematics.py ─► wiring.svg
+        │                                    ├── render_schematics.py ──► wiring.svg
+        │                                    └── rasterize_schematics.py ► wiring.png
         │
         ├── manifest.json ──────────► build_docs.py ─► README.md, ROADMAP.md, REPLICATION_AUDIT.md, …
         │                          ─► build_stage_indexes.py ─► sketches/<stage>/README.md
@@ -66,8 +74,9 @@ its schematic, its catalog entry or the pins in the sketch.
 
 `python tools/qa.py --list` prints the rule families. In short:
 
-- **structure** — manifest schema, `folder == slug == sketch.ino`, all four files present,
-  every file a README promises actually exists
+- **structure** — manifest schema, `folder == slug == sketch.ino`, every artefact present
+  (`.ino`, `README.md`, `wiring.svg`, `wiring.png`, `wiring.json`), the PNG preview matches
+  its SVG's dimensions, and every file a README promises actually exists
 - **syntax** — balanced `{} () []` (comments and strings respected), `setup()`/`loop()`
   present, LF endings, final newline
 - **metadata** — the generated `.ino` header, the README title, the difficulty badge and

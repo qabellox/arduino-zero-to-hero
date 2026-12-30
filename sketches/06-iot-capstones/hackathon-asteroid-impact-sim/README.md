@@ -35,9 +35,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A0` | Size potentiometer wiper | Outer legs to 5 V and GND |
 | `A1` | Velocity potentiometer wiper | Outer legs to 5 V and GND |
 
-![Wiring diagram for Hackathon — Asteroid Impact Simulator](wiring.svg)
+![Wiring diagram for Hackathon — Asteroid Impact Simulator](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

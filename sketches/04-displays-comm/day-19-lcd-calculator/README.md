@@ -34,9 +34,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `11` | LCD D6 | — |
 | `12` | LCD D7 | — |
 
-![Wiring diagram for Serial Calculator with LCD Output](wiring.svg)
+![Wiring diagram for Serial Calculator with LCD Output](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

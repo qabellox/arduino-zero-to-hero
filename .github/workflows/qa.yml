@@ -29,6 +29,8 @@ jobs:
         run: python tools/qa.py --strict
       - name: Schematic sheets are reproducible
         run: python tools/render_schematics.py --check
+      - name: Schematic PNG previews match their sheets
+        run: python tools/rasterize_schematics.py --check
       - name: Generated documents and site are reproducible
         run: |
           python tools/build_docs.py --check

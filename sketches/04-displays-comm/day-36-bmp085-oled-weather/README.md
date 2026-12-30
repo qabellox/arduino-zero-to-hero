@@ -32,9 +32,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A4` | BMP085 SDA (shared I2C bus) | BMP085 VCC → 3.3 V (5 V tolerant on many breakouts), GND → GND |
 | `A5` | BMP085 SCL (shared I2C bus) | Both I2C devices share SDA/SCL; address 0x77 |
 
-![Wiring diagram for BMP085 Pressure & Temperature on OLED](wiring.svg)
+![Wiring diagram for BMP085 Pressure & Temperature on OLED](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

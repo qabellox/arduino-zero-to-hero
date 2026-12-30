@@ -10,7 +10,7 @@ Servos, joystick, H-bridge DC motors, 28BYJ-48 stepper, 74HC595 shift register, 
 **Prerequisites:** Stages 1–2, plus external 5 V supplies for motors/servos.
 **Milestone build:** DHT11 weather LCD (`day-20-dht11-lcd-weather`) and 3-state motor (`day-32-dc-motor-3state`)
 
-Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic), `wiring.json` (netlist) and the polished `.ino` code.
+Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic source), `wiring.png` (the same sheet as an image that previews anywhere), `wiring.json` (netlist) and the polished `.ino` code.
 
 ## Projects in this stage (16)
 

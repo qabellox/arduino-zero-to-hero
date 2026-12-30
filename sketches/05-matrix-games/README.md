@@ -10,7 +10,7 @@ Arduino UNO R4 WiFi 8×12 LED matrix, packed bitmaps, frame buffers, Pong, 5-lev
 **Prerequisites:** An **Arduino UNO R4 WiFi** board (built-in matrix / touch); Stages 1–4 logic.
 **Milestone build:** 5-level AI Ping Pong (`day-28-1-ai-ping-pong-oled`, 615 lines)
 
-Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic), `wiring.json` (netlist) and the polished `.ino` code.
+Every project folder below contains a `README.md` with the exact pin map, step-by-step hardware hookup, libraries, Serial Monitor usage and the fixes made to the original sketch — plus `wiring.svg` (schematic source), `wiring.png` (the same sheet as an image that previews anywhere), `wiring.json` (netlist) and the polished `.ino` code.
 
 ## Projects in this stage (5)
 

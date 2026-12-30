@@ -35,9 +35,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `12` | Green LED (right) | Via 220 Ω to GND |
 | `3` | Passive buzzer (+) | − to GND |
 
-![Wiring diagram for Joystick 4-Direction LED + Button Tone](wiring.svg)
+![Wiring diagram for Joystick 4-Direction LED + Button Tone](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

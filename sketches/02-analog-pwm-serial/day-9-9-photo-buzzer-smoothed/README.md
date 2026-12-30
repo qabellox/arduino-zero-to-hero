@@ -29,9 +29,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A0` | LDR divider midpoint | 5 V → LDR → A0 → 10 kΩ → GND |
 | `8` | Passive buzzer (+) | − to GND |
 
-![Wiring diagram for Light-to-Pitch Theremin (Change Filter)](wiring.svg)
+![Wiring diagram for Light-to-Pitch Theremin (Change Filter)](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

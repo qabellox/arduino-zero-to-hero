@@ -25,10 +25,15 @@ clarity, correctness or accessibility are welcome.
 
    ```bash
    python tools/render_schematics.py       # wiring.svg sheets
+   python tools/rasterize_schematics.py    # wiring.png previews (needs Node; see below)
    python tools/build_stage_indexes.py     # stage indexes
    python tools/build_docs.py              # root documents
    python tools/build_site.py              # docs/index.html
    ```
+
+   The PNG step needs `npm install --no-save @resvg/resvg-js sharp`; every other
+   step is plain Python. `python tools/rasterize_schematics.py --check` verifies the
+   committed PNGs without Node, and CI runs it.
 
    Editing a generated file by hand is a CI failure — `qa.py` diffs every artefact
    against its generator.
@@ -54,7 +59,7 @@ clarity, correctness or accessibility are welcome.
 
 ## How to change a pin or a wire
 
-A pin lives in **five** places and they must agree:
+A pin lives in **six** places and they must agree:
 
 | Place | Example |
 |---|---|
@@ -63,6 +68,7 @@ A pin lives in **five** places and they must agree:
 | `wiring.json` | `{"pin": "11", "component": "RGB red anode (via 220 Ω)", …}` |
 | the README pin table + step list | generated from the catalog |
 | `wiring.svg` | generated from the JSON by `tools/schematic.py` |
+| `wiring.png` | rasterised from that SVG by `tools/rasterize_schematics.py` |
 
 Change the catalog, the sketch and the README prose, then run the generators. If you
 only edit the JSON, `qa.py` reports

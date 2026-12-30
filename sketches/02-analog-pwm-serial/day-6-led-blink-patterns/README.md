@@ -29,9 +29,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `9` | Red LED (anode via 220 Ω) | Cathode to GND |
 | `6` | Yellow LED (anode via 220 Ω) | Cathode to GND |
 
-![Wiring diagram for For-Loop LED Blink Patterns](wiring.svg)
+![Wiring diagram for For-Loop LED Blink Patterns](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

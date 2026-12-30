@@ -30,9 +30,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `48` | Built-in NeoPixel data | On-board RGB LED on UNO R4 WiFi |
 | `T2` | Built-in capacitive touch pad | Touch threshold > 20000 |
 
-![Wiring diagram for Capacitive-Touch Rainbow on Built-in NeoPixel](wiring.svg)
+![Wiring diagram for Capacitive-Touch Rainbow on Built-in NeoPixel](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 

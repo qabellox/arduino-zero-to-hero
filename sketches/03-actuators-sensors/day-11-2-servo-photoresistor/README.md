@@ -30,9 +30,9 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A0` | LDR divider midpoint | 5 V → LDR → A0 → 10 kΩ → GND |
 | `9` | Servo signal | External 5 V supply; common GND |
 
-![Wiring diagram for Light-Tracking Servo (Sun Tracker)](wiring.svg)
+![Wiring diagram for Light-Tracking Servo (Sun Tracker)](wiring.png)
 
-> Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
+> Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
 ### Step-by-step hookup
 
