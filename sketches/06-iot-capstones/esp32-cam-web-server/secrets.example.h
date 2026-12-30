@@ -1,0 +1,2 @@
+#define SSID "YOUR_WIFI_NAME"
+#define PASS "YOUR_WIFI_PASSWORD"

@@ -1,0 +1,53 @@
+# 32. Serial Frequency Genie (Function with Return)
+
+> Part of [Arduino Zero to Hero](../../../README.md) — Stage 2 — Analog Input, PWM & Serial
+> Original source: `Day_31.1_Passive_Buzzer/Day_31.1_Passive_Buzzer.ino` · Day 31.1 · Difficulty **2/5**
+
+## What it does
+
+Prompts for a frequency (100–5000 Hz) in Serial Monitor and plays it for 1 second, then stops.
+
+## What you learn
+
+user-defined function, return value, Serial.parseInt, tone() / noTone()
+
+## Hardware required
+
+- Arduino UNO (or compatible)
+- Passive buzzer
+
+## Libraries
+
+None beyond the Arduino core
+
+Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
+
+## Pin map & wiring
+
+| Board pin | Component / signal | Connect to |
+|---|---|---|
+| `8` | Passive buzzer (+) | − to GND |
+
+### Step-by-step hookup
+
+1. Passive buzzer + to pin 8, − to GND.
+2. Enter a frequency such as 440 (A4) at 9600 baud to hear it for 1 s.
+
+> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+
+## Upload & run
+
+1. Open `day-31-1-passive-buzzer-serial-freq.ino` in Arduino IDE (or `arduino-cli`).
+2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
+3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
+4. Compile and upload, then open Serial Monitor.
+
+**Serial Monitor:** 9600 baud — interactive prompts and live readings. — prompts 'Input tone frequency (100-5000):' and waits for an integer.
+
+
+
+## Polishing notes (changes from the original sketch)
+
+- Removed the unused, uninitialized `freq` variable passed into `playTone()`; the function now takes no parameter and still returns the parsed frequency.
+- Documented `tone()` + `noTone()` pairing and the return-value pattern.
+

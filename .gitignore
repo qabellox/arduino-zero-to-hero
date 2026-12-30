@@ -1,0 +1,18 @@
+# Local WiFi credentials — never commit
+**/secrets.h
+secrets.h
+
+# Arduino / Processing build junk
+*.hex
+*.elf
+*.bin
+*.o
+*.d
+*.class
+.DS_Store
+Thumbs.db
+
+# Generator workspace (absolute-path inventory & scratch)
+build/
+__pycache__/
+*.pyc

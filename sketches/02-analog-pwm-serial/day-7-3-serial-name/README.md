@@ -1,0 +1,51 @@
+# 15. Read a Name from Serial Monitor
+
+> Part of [Arduino Zero to Hero](../../../README.md) — Stage 2 — Analog Input, PWM & Serial
+> Original source: `Day_7.3_Writing_Your_Name/Day_7.3_Writing_Your_Name.ino` · Day 7.3 · Difficulty **1/5**
+
+## What it does
+
+Prompts for your name with `Serial.readString()` and replies with a personalised welcome message.
+
+## What you learn
+
+Serial.readString, String concatenation, interactive prompts
+
+## Hardware required
+
+- Arduino UNO (or compatible)
+- USB cable only
+
+## Libraries
+
+None beyond the Arduino core
+
+Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
+
+## Pin map & wiring
+
+| Board pin | Component / signal | Connect to |
+|---|---|---|
+| — | — | No external electrical connections |
+
+### Step-by-step hookup
+
+1. No external hardware required; type your name and press Send/Enter.
+
+> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+
+## Upload & run
+
+1. Open `day-7-3-serial-name.ino` in Arduino IDE (or `arduino-cli`).
+2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
+3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
+4. Compile and upload, then open Serial Monitor.
+
+**Serial Monitor:** 9600 baud — interactive prompts and live readings. — sends 'What is your name?' and waits for text.
+
+
+
+## Polishing notes (changes from the original sketch)
+
+- Added comments on `String` variables and blocking serial reads; no logic change.
+

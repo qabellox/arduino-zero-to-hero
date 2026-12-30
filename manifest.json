@@ -1,0 +1,1372 @@
+[
+  {
+    "index": 1,
+    "slug": "day-1-traffic-buttons",
+    "title": "Traffic Light with Three Push Buttons",
+    "orig": "Day_1/Day_1.ino",
+    "stage": "01-digital-io",
+    "day": "Day 1",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "pinMode",
+      "digitalWrite",
+      "digitalRead",
+      "INPUT_PULLUP",
+      "if / else"
+    ],
+    "libraries": [],
+    "path": "sketches/01-digital-io/day-1-traffic-buttons"
+  },
+  {
+    "index": 2,
+    "slug": "day-10-pushbutton-read",
+    "title": "Reading a Push Button over Serial",
+    "orig": "Day_10_Pushbuttons_with_LED/Day_10_Pushbuttons_with_LED.ino",
+    "stage": "01-digital-io",
+    "day": "Day 10",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "digitalRead",
+      "Serial.begin",
+      "Serial.println",
+      "INPUT vs pull-down resistor"
+    ],
+    "libraries": [],
+    "path": "sketches/01-digital-io/day-10-pushbutton-read"
+  },
+  {
+    "index": 3,
+    "slug": "day-10-1-toggle-switch",
+    "title": "Push Button as a Toggle Switch (Edge Detection)",
+    "orig": "Day_10.1_PushButton_as_a_Toggle_Switch/Day_10.1_PushButton_as_a_Toggle_Switch.ino",
+    "stage": "01-digital-io",
+    "day": "Day 10.1",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "edge detection",
+      "state memory",
+      "debounce delay",
+      "INPUT_PULLUP",
+      "toggle latch"
+    ],
+    "libraries": [],
+    "path": "sketches/01-digital-io/day-10-1-toggle-switch"
+  },
+  {
+    "index": 4,
+    "slug": "day-24-1-debounced-toggle",
+    "title": "Clean Debounced Toggle Switch",
+    "orig": "Day_24.1_Toggle_Switch/Day_24.1_Toggle_Switch.ino",
+    "stage": "01-digital-io",
+    "day": "Day 24.1",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "mechanical bounce",
+      "debounce",
+      "falling edge",
+      "state machine",
+      "boolean toggle"
+    ],
+    "libraries": [],
+    "path": "sketches/01-digital-io/day-24-1-debounced-toggle"
+  },
+  {
+    "index": 5,
+    "slug": "day-13-tilt-switch",
+    "title": "Tilt Sensor LED Indicator",
+    "orig": "Day_13_Tilt_Switches_/Day_13_Tilt_Switches_.ino",
+    "stage": "01-digital-io",
+    "day": "Day 13",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "digital input",
+      "INPUT_PULLUP",
+      "binary state",
+      "conditional output"
+    ],
+    "libraries": [],
+    "path": "sketches/01-digital-io/day-13-tilt-switch"
+  },
+  {
+    "index": 6,
+    "slug": "push-buttons-no-resistor",
+    "title": "Button Without an External Resistor (INPUT_PULLUP)",
+    "orig": "Push_Buttons_without_Resistor/Push_Buttons_without_Resistor.ino",
+    "stage": "01-digital-io",
+    "day": "Standalone experiment",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "floating input",
+      "internal pull-up",
+      "active-low wiring"
+    ],
+    "libraries": [],
+    "path": "sketches/01-digital-io/push-buttons-no-resistor"
+  },
+  {
+    "index": 7,
+    "slug": "day-10-3-two-buttons-dimmable-led",
+    "title": "Two-Button Dimmable LED with Buzzer Limits",
+    "orig": "Day_10.3_Push_Buttons_with_Dimmable_LED/Day_10.3_Push_Buttons_with_Dimmable_LED.ino",
+    "stage": "01-digital-io",
+    "day": "Day 10.3",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "PWM analogWrite",
+      "external pull-up",
+      "clamping",
+      "buzzer feedback",
+      "debounce"
+    ],
+    "libraries": [],
+    "path": "sketches/01-digital-io/day-10-3-two-buttons-dimmable-led"
+  },
+  {
+    "index": 8,
+    "slug": "day-4-potentiometer-voltage-alarm",
+    "title": "Potentiometer Voltage Readout & Threshold Alarm",
+    "orig": "Day_4_Potentiometer,if statemant.ino/Day_4_Potentiometer.ino/Day_4_Potentiometer.ino.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 4",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "analogRead",
+      "ADC 0\u20131023 \u2192 0\u20135 V",
+      "if / else",
+      "Serial.print"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-4-potentiometer-voltage-alarm"
+  },
+  {
+    "index": 9,
+    "slug": "day-5-pwm-dimmable-led",
+    "title": "PWM Dimmable LED with a Potentiometer",
+    "orig": "Day_5_Dimmable_LED/Day_5_Dimmable_LED.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 5",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "PWM",
+      "analogWrite",
+      "scaling 1023 \u2192 255",
+      "analogRead"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-5-pwm-dimmable-led"
+  },
+  {
+    "index": 10,
+    "slug": "day-6-led-blink-patterns",
+    "title": "For-Loop LED Blink Patterns",
+    "orig": "Day_6_Loops/Day_6_Loops.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 6",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "for loop",
+      "nested timing",
+      "digitalWrite",
+      "delay"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-6-led-blink-patterns"
+  },
+  {
+    "index": 11,
+    "slug": "day-6-1-for-loop-counter",
+    "title": "For Loop Counter on Serial Monitor",
+    "orig": "Day_6.1_For Loops/Day_6.1_For Loops.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 6.1",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "for loop",
+      "loop variable",
+      "Serial.println"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-6-1-for-loop-counter"
+  },
+  {
+    "index": 12,
+    "slug": "day-6-2-while-loop-threshold",
+    "title": "While Loop Light Gate with Potentiometer",
+    "orig": "Day_6.2_While_Loop/Day_6.2_While_Loop.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 6.2",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "while loop",
+      "blocking loop",
+      "analog threshold",
+      "real-time sampling"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-6-2-while-loop-threshold"
+  },
+  {
+    "index": 13,
+    "slug": "day-7-serial-blink-count",
+    "title": "Blink LED N Times from Serial Input",
+    "orig": "Day_7_Reading_Numbers_From_Serial_Monitor/Day_7_Reading_Numbers_From_Serial_Monitor.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 7",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "Serial.parseInt",
+      "blocking wait for input",
+      "for loop"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-7-serial-blink-count"
+  },
+  {
+    "index": 14,
+    "slug": "day-7-2-circle-area",
+    "title": "Circle Area Calculator over Serial",
+    "orig": "Day_7.2_Area_of_Circle_on_Serial_Monitor/Day_7.2_Area_of_Circle_on_Serial_Monitor.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 7.2",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "Serial.parseFloat",
+      "float arithmetic",
+      "String messages"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-7-2-circle-area"
+  },
+  {
+    "index": 15,
+    "slug": "day-7-3-serial-name",
+    "title": "Read a Name from Serial Monitor",
+    "orig": "Day_7.3_Writing_Your_Name/Day_7.3_Writing_Your_Name.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 7.3",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "Serial.readString",
+      "String concatenation",
+      "interactive prompts"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-7-3-serial-name"
+  },
+  {
+    "index": 16,
+    "slug": "day-7-4-serial-led-colour",
+    "title": "Pick an LED Colour by Serial Command",
+    "orig": "Day_7.4_LED_and_Serial_Monitor/Day_7.4_LED_and_Serial_Monitor.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 7.4",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "String.trim",
+      "if / else if chain",
+      "case-insensitive comparison",
+      "digitalWrite"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-7-4-serial-led-colour"
+  },
+  {
+    "index": 17,
+    "slug": "day-8-serial-rgb-led",
+    "title": "Serial-Controlled RGB LED (12 Colours)",
+    "orig": "Day_8_RGB_LED/Day_8_RGB_LED/Day_8_RGB_LED.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 8",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "RGB colour mixing",
+      "PWM",
+      "equalsIgnoreCase",
+      "String commands"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-8-serial-rgb-led"
+  },
+  {
+    "index": 18,
+    "slug": "day-30-dimmable-led-functions",
+    "title": "Dimmable LED Split into Functions",
+    "orig": "Day_30_Dimmable_LED_With_Functions/Day_30_Dimmable_LED_With_Functions.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 30",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "function decomposition",
+      "parameters",
+      "return values",
+      "map()",
+      "separation of concerns"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-30-dimmable-led-functions"
+  },
+  {
+    "index": 19,
+    "slug": "day-29-grades-calculator",
+    "title": "Grades Calculator (Arrays & Sorting)",
+    "orig": "Day_29_Grades_Calculator/Day_29_Grades_Calculator.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 29",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "float arrays",
+      "bubble sort",
+      "min / max / average",
+      "Serial.parseFloat",
+      "input validation"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-29-grades-calculator"
+  },
+  {
+    "index": 20,
+    "slug": "day-9-active-buzzer-input",
+    "title": "Serial-Triggered Active Buzzer",
+    "orig": "Day_9_ Active Buzzer/Day_9_Buzzer.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 9",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "active vs passive buzzer",
+      "Serial.parseInt",
+      "threshold if"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-9-active-buzzer-input"
+  },
+  {
+    "index": 21,
+    "slug": "day-9-3-passive-buzzer-basic",
+    "title": "Passive Buzzer First Beep",
+    "orig": "Day 9.3 Passive_Buzzer/Passive_Buzzer.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 9.3",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "passive buzzer",
+      "square wave",
+      "delayMicroseconds vs delay"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-9-3-passive-buzzer-basic"
+  },
+  {
+    "index": 22,
+    "slug": "passive-buzzer-standalone",
+    "title": "Passive Buzzer Pulse Experiment",
+    "orig": "Passive_Buzzer/Passive_Buzzer.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Standalone experiment",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "passive buzzer",
+      "asymmetric duty cycle",
+      "delayMicroseconds"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/passive-buzzer-standalone"
+  },
+  {
+    "index": 23,
+    "slug": "day-9-2-active-buzzer-pot",
+    "title": "Potentiometer Threshold Alarm (Active Buzzer)",
+    "orig": "Day_9.2_Active_Buzzer_with_Potentiometer/Day_9.2_Active_Buzzer_with_Potentiometer.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 9.2",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "analogRead",
+      "if / else",
+      "threshold = 1000",
+      "active buzzer"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-9-2-active-buzzer-pot"
+  },
+  {
+    "index": 24,
+    "slug": "day-9-3-active-buzzer-two-rates",
+    "title": "Two-Speed Active Buzzer Pulses",
+    "orig": "Day_9.3_Changing_Tone_of_Active_Buzzer/Day_9.3_Changing_Tone_of_Active_Buzzer.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 9.3",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "active buzzer",
+      "for loop",
+      "pulse rate",
+      "delay"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-9-3-active-buzzer-two-rates"
+  },
+  {
+    "index": 25,
+    "slug": "day-9-4-passive-buzzer-manual-tone",
+    "title": "Manual Square-Wave Pitch with Potentiometer",
+    "orig": "Day_9.4_Passive_Buzzer_with_Potentiometer/Day_9.4_Passive_Buzzer_with_Potentiometer.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 9.4",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "delayMicroseconds",
+      "frequency from half-period",
+      "passive buzzer",
+      "analog scaling"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-9-4-passive-buzzer-manual-tone"
+  },
+  {
+    "index": 26,
+    "slug": "day-9-5-passive-buzzer-tone-fn",
+    "title": "Potentiometer Pitch with tone()",
+    "orig": "Day_9.5_Passive_Buzzer_with_Potentiometer__Deepseek_/Day_9.5_Passive_Buzzer_with_Potentiometer__Deepseek_.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 9.5",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "tone()",
+      "map()",
+      "passive buzzer",
+      "frequency 50\u20134000 Hz"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-9-5-passive-buzzer-tone-fn"
+  },
+  {
+    "index": 27,
+    "slug": "day-9-6-photoresistor-read",
+    "title": "Reading a Photoresistor (LDR)",
+    "orig": "Day_9.6_Photoresistors/Day_9.6_Photoresistors.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 9.6",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "voltage divider",
+      "LDR",
+      "analogRead",
+      "serial logging"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-9-6-photoresistor-read"
+  },
+  {
+    "index": 28,
+    "slug": "day-9-7-ldr-rgb-nightlight",
+    "title": "Light-Activated RGB Night Light",
+    "orig": "Day_9.7_Photoresistors_with_RGB_LED/Day_9.7_Photoresistors_with_RGB_LED.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 9.7",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "LDR threshold",
+      "RGB PWM",
+      "if / else if"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-9-7-ldr-rgb-nightlight"
+  },
+  {
+    "index": 29,
+    "slug": "day-9-8-ldr-buzzer-pulse",
+    "title": "Light-Controlled Buzzer Pulse",
+    "orig": "Day_9.8_Photoresistor_with_Buzzer/Day_9.8_Photoresistor_with_Buzzer.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 9.8",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "LDR",
+      "linear mapping",
+      "passive buzzer",
+      "unsigned delay safety"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-9-8-ldr-buzzer-pulse"
+  },
+  {
+    "index": 30,
+    "slug": "day-9-9-photo-buzzer-smoothed",
+    "title": "Light-to-Pitch Theremin (Change Filter)",
+    "orig": "Day_9.9_Photo_Buzzer_Deepseek/Day_9.9_Photo_Buzzer_Deepseek.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 9.9",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "map()",
+      "tone()",
+      "delta threshold",
+      "noise filtering",
+      "state memory"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-9-9-photo-buzzer-smoothed"
+  },
+  {
+    "index": 31,
+    "slug": "day-9-9-9-photo-bell",
+    "title": "Light-Controlled Bell (Timed Tone)",
+    "orig": "Day_9.9.9_Photo-Buzzer_Bell_Sound_Deepseek/Day_9.9.9_Photo-Buzzer_Bell_Sound_Deepseek.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 9.9.9",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "tone(freq, duration)",
+      "map()",
+      "LDR",
+      "non-latching sound"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-9-9-9-photo-bell"
+  },
+  {
+    "index": 32,
+    "slug": "day-31-1-passive-buzzer-serial-freq",
+    "title": "Serial Frequency Genie (Function with Return)",
+    "orig": "Day_31.1_Passive_Buzzer/Day_31.1_Passive_Buzzer.ino",
+    "stage": "02-analog-pwm-serial",
+    "day": "Day 31.1",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "user-defined function",
+      "return value",
+      "Serial.parseInt",
+      "tone() / noTone()"
+    ],
+    "libraries": [],
+    "path": "sketches/02-analog-pwm-serial/day-31-1-passive-buzzer-serial-freq"
+  },
+  {
+    "index": 33,
+    "slug": "day-11-servo-from-serial",
+    "title": "Serial-Controlled Servo Angle",
+    "orig": "Day_11_Servos/Day_11_Servos.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 11",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "Servo library",
+      "attach/write",
+      "Serial.parseInt",
+      "blocking input wait"
+    ],
+    "libraries": [
+      "Servo (built-in)"
+    ],
+    "path": "sketches/03-actuators-sensors/day-11-servo-from-serial"
+  },
+  {
+    "index": 34,
+    "slug": "day-11-joystick-read",
+    "title": "Reading a 2-Axis Joystick",
+    "orig": "Day_11_Joystick/Day_11_Joystick.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 11",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "analogRead (2 axes)",
+      "digitalRead (button)",
+      "INPUT_PULLUP",
+      "serial logging"
+    ],
+    "libraries": [],
+    "path": "sketches/03-actuators-sensors/day-11-joystick-read"
+  },
+  {
+    "index": 35,
+    "slug": "day-11-2-servo-photoresistor",
+    "title": "Light-Tracking Servo (Sun Tracker)",
+    "orig": "Day_11.2_Servos_with_Photoresistor/Day_11.2_Servos_with_Photoresistor.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 11.2",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "map analog \u2192 angle",
+      "Servo.write",
+      "LDR",
+      "proportional control"
+    ],
+    "libraries": [
+      "Servo (built-in)"
+    ],
+    "path": "sketches/03-actuators-sensors/day-11-2-servo-photoresistor"
+  },
+  {
+    "index": 36,
+    "slug": "day-11-4-joystick-two-servos",
+    "title": "2-Axis Joystick Pan-Tilt with Buzzer",
+    "orig": "Day_11.4_Joystick_with_Servos/Day_11.4_Joystick_with_Servos.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 11.4",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "two servos",
+      "2-axis analog mapping",
+      "INPUT_PULLUP",
+      "digital buzzer"
+    ],
+    "libraries": [
+      "Servo (built-in)"
+    ],
+    "path": "sketches/03-actuators-sensors/day-11-4-joystick-two-servos"
+  },
+  {
+    "index": 37,
+    "slug": "day-12-joystick-led-directions",
+    "title": "Joystick 4-Direction LED + Button Tone",
+    "orig": "Day_12_Joystick_with_LED/Day_12_Joystick_with_LED.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 12",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "threshold/decade band",
+      "if / else if",
+      "tone() with duration",
+      "noTone()"
+    ],
+    "libraries": [],
+    "path": "sketches/03-actuators-sensors/day-12-joystick-led-directions"
+  },
+  {
+    "index": 38,
+    "slug": "day-14-stepper-28byj48",
+    "title": "28BYJ-48 Stepper One Revolution per Press",
+    "orig": "Day_14_Stepper_Motors/Day_14_Stepper_Motors.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 14",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "Stepper library",
+      "steps per revolution",
+      "half-stepping",
+      "INPUT_PULLUP"
+    ],
+    "libraries": [
+      "Stepper (built-in)"
+    ],
+    "path": "sketches/03-actuators-sensors/day-14-stepper-28byj48"
+  },
+  {
+    "index": 39,
+    "slug": "day-15-1-dc-motor-basic",
+    "title": "DC Motor Forward at Full Speed",
+    "orig": "Day_15__DC_Motor/Day_15__DC_Motor.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 15",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 1,
+    "concepts": [
+      "H-bridge direction pins",
+      "PWM speed pin",
+      "motor driver"
+    ],
+    "libraries": [],
+    "path": "sketches/03-actuators-sensors/day-15-1-dc-motor-basic"
+  },
+  {
+    "index": 40,
+    "slug": "day-15-2-dc-motor-two-buttons",
+    "title": "Two-Button DC Motor Speed & Direction",
+    "orig": "Day_15_DC_Motor_with_Push_Buttons/Day_15_DC_Motor_with_Push_Buttons.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 15",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "PWM speed ramp",
+      "direction control",
+      "INPUT_PULLUP",
+      "state clamping"
+    ],
+    "libraries": [],
+    "path": "sketches/03-actuators-sensors/day-15-2-dc-motor-two-buttons"
+  },
+  {
+    "index": 41,
+    "slug": "day-16-1-dc-motor-joystick",
+    "title": "Joystick Speed & Direction DC Motor",
+    "orig": "Day_16_DC_Motor_with_Joystick/Day_16_DC_Motor_with_Joystick.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 16",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "analog dead band",
+      "proportional PWM",
+      "joystick Y-axis",
+      "H-bridge"
+    ],
+    "libraries": [],
+    "path": "sketches/03-actuators-sensors/day-16-1-dc-motor-joystick"
+  },
+  {
+    "index": 42,
+    "slug": "day-16-2-dc-motor-tilt",
+    "title": "Tilt-Switch Safety Cutoff for DC Motor",
+    "orig": "Day_16_DC_motor_with_Tilt_Switch/Day_16_DC_motor_with_Tilt_Switch.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 16 (variant)",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "tilt switch",
+      "INPUT_PULLUP",
+      "fail-safe stop",
+      "PWM speed"
+    ],
+    "libraries": [],
+    "path": "sketches/03-actuators-sensors/day-16-2-dc-motor-tilt"
+  },
+  {
+    "index": 43,
+    "slug": "day-17-shift-register-8-led",
+    "title": "74HC595 Shift Register 8-LED Chaser",
+    "orig": "Day_17_Shift_Register/Day_17_Shift_Register.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 17",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "serial-in parallel-out",
+      "shiftOut()",
+      "bit masks",
+      "latch/clock/data",
+      "pins expansion"
+    ],
+    "libraries": [],
+    "path": "sketches/03-actuators-sensors/day-17-shift-register-8-led"
+  },
+  {
+    "index": 44,
+    "slug": "day-20-dht11-lcd-weather",
+    "title": "DHT11 Temperature & Humidity on 16\u00d72 LCD",
+    "orig": "Day_20_DHT_11_Sensor/Day_20_DHT_11_Sensor.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 20",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "DHT11 single-wire sensor",
+      "LiquidCrystal 4-bit mode",
+      "Celsius/Fahrenheit",
+      "sensor warm-up"
+    ],
+    "libraries": [
+      "DHT sensor library",
+      "LiquidCrystal (built-in)"
+    ],
+    "path": "sketches/03-actuators-sensors/day-20-dht11-lcd-weather"
+  },
+  {
+    "index": 45,
+    "slug": "day-24-servo-potentiometer",
+    "title": "Potentiometer-Controlled Servo",
+    "orig": "Day_24_Servo_With_Potentiometer/Day_24_Servo_With_Potentiometer.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 24",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "Servo.write",
+      "analogRead",
+      "reverse linear mapping",
+      "constrain"
+    ],
+    "libraries": [
+      "Servo (built-in)"
+    ],
+    "path": "sketches/03-actuators-sensors/day-24-servo-potentiometer"
+  },
+  {
+    "index": 46,
+    "slug": "day-31-pir-intruder-alarm",
+    "title": "PIR Motion Intruder Alarm",
+    "orig": "Day_31_PIR_Motion_Sensor/Day_31_PIR_Motion_Sensor.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 31",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "PIR sensor",
+      "digital input",
+      "function decomposition",
+      "alarm output"
+    ],
+    "libraries": [],
+    "path": "sketches/03-actuators-sensors/day-31-pir-intruder-alarm"
+  },
+  {
+    "index": 47,
+    "slug": "day-32-dc-motor-3state",
+    "title": "3-State DC Motor Controller (Forward / Stop / Reverse)",
+    "orig": "Day_32_DC_Motor_pushbutton_Potentiometer/Day_32_DC_Motor_pushbutton_Potentiometer.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 32",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "state machine",
+      "modulo counter",
+      "rising/falling edge",
+      "map analog \u2192 PWM"
+    ],
+    "libraries": [],
+    "path": "sketches/03-actuators-sensors/day-32-dc-motor-3state"
+  },
+  {
+    "index": 48,
+    "slug": "day-33-stepper-four-buttons",
+    "title": "4-Button Stepper Quarter/Half Turn",
+    "orig": "Day_33_Stepper_Motor/Day_33_Stepper_Motor.ino",
+    "stage": "03-actuators-sensors",
+    "day": "Day 33",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "Stepper.step",
+      "quarter/half revolution",
+      "4-button control",
+      "INPUT_PULLUP"
+    ],
+    "libraries": [
+      "Stepper (built-in)"
+    ],
+    "path": "sketches/03-actuators-sensors/day-33-stepper-four-buttons"
+  },
+  {
+    "index": 49,
+    "slug": "day-18-lcd-hello",
+    "title": "First 16\u00d72 LCD Message",
+    "orig": "Day_18_LCD_Screen/Day_18_LCD_Screen.ino",
+    "stage": "04-displays-comm",
+    "day": "Day 18",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "LiquidCrystal",
+      "4-bit parallel LCD",
+      "lcd.begin",
+      "setCursor / print"
+    ],
+    "libraries": [
+      "LiquidCrystal (built-in)"
+    ],
+    "path": "sketches/04-displays-comm/day-18-lcd-hello"
+  },
+  {
+    "index": 50,
+    "slug": "day-19-lcd-calculator",
+    "title": "Serial Calculator with LCD Output",
+    "orig": "Day_19_LCD_Calculator/Day_19_LCD_Calculator.ino",
+    "stage": "04-displays-comm",
+    "day": "Day 19",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "Serial.parseFloat",
+      "String operator",
+      "if / else if",
+      "divide-by-zero guard",
+      "lcd.clear"
+    ],
+    "libraries": [
+      "LiquidCrystal (built-in)"
+    ],
+    "path": "sketches/04-displays-comm/day-19-lcd-calculator"
+  },
+  {
+    "index": 51,
+    "slug": "day-22-ir-remote-decoder",
+    "title": "IR Remote Button Decoder",
+    "orig": "Day_22_IR_Sensor/Day_22_IR_Sensor.ino",
+    "stage": "04-displays-comm",
+    "day": "Day 22",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 2,
+    "concepts": [
+      "IRremote.hpp",
+      "NEC command codes",
+      "IrReceiver.decode / resume",
+      "if / else chain"
+    ],
+    "libraries": [
+      "IRremote by Armin Joachimsmeyer"
+    ],
+    "path": "sketches/04-displays-comm/day-22-ir-remote-decoder"
+  },
+  {
+    "index": 52,
+    "slug": "day-23-ir-remote-motor",
+    "title": "IR Remote Motor Controller",
+    "orig": "Day_23_IR_Sensor_With_Motor/Day_23_IR_Sensor_With_Motor.ino",
+    "stage": "04-displays-comm",
+    "day": "Day 23",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "IRremote.hpp",
+      "H-bridge motor control",
+      "pin conflict avoidance",
+      "remote command mapping"
+    ],
+    "libraries": [
+      "IRremote by Armin Joachimsmeyer"
+    ],
+    "path": "sketches/04-displays-comm/day-23-ir-remote-motor"
+  },
+  {
+    "index": 53,
+    "slug": "day-23-radar-processing",
+    "title": "Sweeping Ultrasonic Radar + Processing Plot",
+    "orig": "Day_23_Radar/Day_23_Radar.ino",
+    "stage": "04-displays-comm",
+    "day": "Day 23",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 4,
+    "concepts": [
+      "HC-SR04 pulseIn",
+      "Servo sweep",
+      "distance formula",
+      "CSV serial protocol",
+      "tone() alarm"
+    ],
+    "libraries": [
+      "Servo (built-in)"
+    ],
+    "path": "sketches/04-displays-comm/day-23-radar-processing"
+  },
+  {
+    "index": 54,
+    "slug": "day-34-oled-graphics-primitives",
+    "title": "SSD1306 OLED Graphics Toolkit",
+    "orig": "Day_34_OLED_Display/Day_34_OLED_Display.ino",
+    "stage": "04-displays-comm",
+    "day": "Day 34",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "I2C / Wire",
+      "Adafruit_SSD1306",
+      "frame buffer",
+      "invertDisplay",
+      "drawing primitives"
+    ],
+    "libraries": [
+      "Adafruit GFX Library",
+      "Adafruit SSD1306"
+    ],
+    "path": "sketches/04-displays-comm/day-34-oled-graphics-primitives"
+  },
+  {
+    "index": 55,
+    "slug": "day-35-oled-ultrasonic-rangefinder",
+    "title": "OLED Ultrasonic Rangefinder (cm & inches)",
+    "orig": "Day_35_Ultrasonic_Sensor/Day_35_Ultrasonic_Sensor.ino",
+    "stage": "04-displays-comm",
+    "day": "Day 35",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "HC-SR04",
+      "button edge toggle",
+      "state flag",
+      "cm \u2194 inches",
+      "OLED UI"
+    ],
+    "libraries": [
+      "Adafruit GFX Library",
+      "Adafruit SSD1306"
+    ],
+    "path": "sketches/04-displays-comm/day-35-oled-ultrasonic-rangefinder"
+  },
+  {
+    "index": 56,
+    "slug": "day-36-bmp085-oled-weather",
+    "title": "BMP085 Pressure & Temperature on OLED",
+    "orig": "Day_36_Air_Pressure_Sensor/Day_36_Air_Pressure_Sensor.ino",
+    "stage": "04-displays-comm",
+    "day": "Day 36",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 3,
+    "concepts": [
+      "BMP085 I2C sensor",
+      "Adafruit_BMP085",
+      "Pascals",
+      "OLED readout"
+    ],
+    "libraries": [
+      "Adafruit GFX Library",
+      "Adafruit SSD1306",
+      "Adafruit BMP085 Library"
+    ],
+    "path": "sketches/04-displays-comm/day-36-bmp085-oled-weather"
+  },
+  {
+    "index": 57,
+    "slug": "day-37-barometric-altimeter",
+    "title": "Barometric Altimeter with Exponential Smoothing",
+    "orig": "Day_37/Day_37.ino",
+    "stage": "04-displays-comm",
+    "day": "Day 37",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 5,
+    "concepts": [
+      "barometric formula",
+      "reference pressure",
+      "exponential moving average",
+      "I2C sensor fusion",
+      "OLED UI"
+    ],
+    "libraries": [
+      "Adafruit GFX Library",
+      "Adafruit SSD1306",
+      "Adafruit BMP085 Library"
+    ],
+    "path": "sketches/04-displays-comm/day-37-barometric-altimeter"
+  },
+  {
+    "index": 58,
+    "slug": "day-25-led-matrix-scrolling-text",
+    "title": "LED Matrix Scrolling Name Banner",
+    "orig": "Day_25_LED_Matrix/Day_25_LED_Matrix.ino",
+    "stage": "05-matrix-games",
+    "day": "Day 25",
+    "board": "Arduino UNO R4 WiFi",
+    "difficulty": 2,
+    "concepts": [
+      "Arduino_LED_Matrix",
+      "ArduinoGraphics",
+      "Font_5x7",
+      "textScrollSpeed",
+      "RGB text colour"
+    ],
+    "libraries": [
+      "Arduino_LED_Matrix (built-in on R4)",
+      "ArduinoGraphics (built-in on R4)"
+    ],
+    "path": "sketches/05-matrix-games/day-25-led-matrix-scrolling-text"
+  },
+  {
+    "index": 59,
+    "slug": "day-26-led-matrix-bitmaps",
+    "title": "LED Matrix Custom Bitmaps (Smiley & Heart)",
+    "orig": "Day_26_LED_Trial/Day_26_LED_Trial.ino",
+    "stage": "05-matrix-games",
+    "day": "Day 26",
+    "board": "Arduino UNO R4 WiFi",
+    "difficulty": 2,
+    "concepts": [
+      "bit-packed frame",
+      "uint32_t bitmap",
+      "loadFrame",
+      "frame animation"
+    ],
+    "libraries": [
+      "Arduino_LED_Matrix (built-in on R4)"
+    ],
+    "path": "sketches/05-matrix-games/day-26-led-matrix-bitmaps"
+  },
+  {
+    "index": 60,
+    "slug": "day-27-bouncing-ball",
+    "title": "Bouncing Ball Frame-Buffer Animation",
+    "orig": "Day_27_Bouncing_Ball/Day_27_Bouncing_Ball.ino",
+    "stage": "05-matrix-games",
+    "day": "Day 27",
+    "board": "Arduino UNO R4 WiFi",
+    "difficulty": 3,
+    "concepts": [
+      "2D frame buffer",
+      "byte frame[8][12]",
+      "renderBitmap",
+      "velocity inversion",
+      "edge collision"
+    ],
+    "libraries": [
+      "ArduinoGraphics (built-in on R4)",
+      "Arduino_LED_Matrix (built-in on R4)"
+    ],
+    "path": "sketches/05-matrix-games/day-27-bouncing-ball"
+  },
+  {
+    "index": 61,
+    "slug": "day-28-pong-game",
+    "title": "Pong on the LED Matrix (2 Buttons + Buzzer)",
+    "orig": "Day_28_Pong_Game/Day_28_Pong_Game.ino",
+    "stage": "05-matrix-games",
+    "day": "Day 28",
+    "board": "Arduino UNO R4 WiFi",
+    "difficulty": 4,
+    "concepts": [
+      "game loop",
+      "paddle collision",
+      "score & lives",
+      "tone() sound effects",
+      "frame buffer"
+    ],
+    "libraries": [
+      "ArduinoGraphics (built-in on R4)",
+      "Arduino_LED_Matrix (built-in on R4)"
+    ],
+    "path": "sketches/05-matrix-games/day-28-pong-game"
+  },
+  {
+    "index": 62,
+    "slug": "day-28-1-ai-ping-pong-oled",
+    "title": "AI Ping Pong \u2014 5-Level Game with OLED HUD",
+    "orig": "Day_28.1_AI_Ping_Pong/Day_28.1_AI_Ping_Pong.ino",
+    "stage": "05-matrix-games",
+    "day": "Day 28.1",
+    "board": "Arduino UNO R4 WiFi",
+    "difficulty": 5,
+    "concepts": [
+      "AI opponent",
+      "state machine",
+      "millis() debouncing",
+      "5 difficulty levels",
+      "OLED HUD",
+      "graceful sensor fallback",
+      "special effects"
+    ],
+    "libraries": [
+      "ArduinoGraphics (built-in on R4)",
+      "Arduino_LED_Matrix (built-in on R4)",
+      "Adafruit GFX Library",
+      "Adafruit SSD1306"
+    ],
+    "path": "sketches/05-matrix-games/day-28-1-ai-ping-pong-oled"
+  },
+  {
+    "index": 63,
+    "slug": "day-38-wifi-udp-led",
+    "title": "WiFi UDP Single-Intensity RGB LED",
+    "orig": "Day_38_WiFi_LED/Day_38_WiFi_LED.ino",
+    "stage": "06-iot-capstones",
+    "day": "Day 38",
+    "board": "Arduino UNO R4 WiFi",
+    "difficulty": 4,
+    "concepts": [
+      "WiFiS3",
+      "WiFiUDP",
+      "UDP server",
+      "packet parsing",
+      "secrets.h hygiene"
+    ],
+    "libraries": [
+      "WiFiS3 (built-in on R4 WiFi)"
+    ],
+    "path": "sketches/06-iot-capstones/day-38-wifi-udp-led"
+  },
+  {
+    "index": 64,
+    "slug": "day-39-wifi-udp-rgb",
+    "title": "WiFi UDP Full RGB LED (r,g,b)",
+    "orig": "Day_39_WIFI_RGB_LED/Day_39_WIFI_RGB_LED.ino",
+    "stage": "06-iot-capstones",
+    "day": "Day 39",
+    "board": "Arduino UNO R4 WiFi",
+    "difficulty": 4,
+    "concepts": [
+      "WiFiS3",
+      "WiFiUDP",
+      "CSV packet parsing",
+      "constrain()",
+      "dual-mode fallback"
+    ],
+    "libraries": [
+      "WiFiS3 (built-in on R4 WiFi)"
+    ],
+    "path": "sketches/06-iot-capstones/day-39-wifi-udp-rgb"
+  },
+  {
+    "index": 65,
+    "slug": "day-40-wifi-udp-rgb-clean",
+    "title": "WiFi UDP RGB LED \u2014 Cleaned-Up Revision",
+    "orig": "Day_40_WIFI_RGB_LED_Improved/Day_40_WIFI_RGB_LED_Improved.ino",
+    "stage": "06-iot-capstones",
+    "day": "Day 40",
+    "board": "Arduino UNO R4 WiFi",
+    "difficulty": 4,
+    "concepts": [
+      "WiFiS3",
+      "WiFiUDP",
+      "String parsing",
+      "indexOf / substring",
+      "input validation"
+    ],
+    "libraries": [
+      "WiFiS3 (built-in on R4 WiFi)"
+    ],
+    "path": "sketches/06-iot-capstones/day-40-wifi-udp-rgb-clean"
+  },
+  {
+    "index": 66,
+    "slug": "day-42-r4-touch-rainbow-neopixel",
+    "title": "Capacitive-Touch Rainbow on Built-in NeoPixel",
+    "orig": "Day_42_Built_in_RGB_LED/Day_42_Built_in_RGB_LED.ino",
+    "stage": "06-iot-capstones",
+    "day": "Day 42",
+    "board": "Arduino UNO R4 WiFi",
+    "difficulty": 3,
+    "concepts": [
+      "touchRead()",
+      "Adafruit_NeoPixel",
+      "ColorHSV / gamma32",
+      "millis() timer",
+      "non-blocking timeout"
+    ],
+    "libraries": [
+      "Adafruit NeoPixel"
+    ],
+    "path": "sketches/06-iot-capstones/day-42-r4-touch-rainbow-neopixel"
+  },
+  {
+    "index": 67,
+    "slug": "day-43-r4-touch-rgb-hue",
+    "title": "Touch-Activated RGB Hue Cycle (No Library)",
+    "orig": "Day_43_RGB_Hue/Day_43_RGB_Hue.ino",
+    "stage": "06-iot-capstones",
+    "day": "Day 43",
+    "board": "Arduino UNO R4 WiFi",
+    "difficulty": 3,
+    "concepts": [
+      "manual RGB colour wheel",
+      "PWM",
+      "touchRead",
+      "modulo counter"
+    ],
+    "libraries": [],
+    "path": "sketches/06-iot-capstones/day-43-r4-touch-rgb-hue"
+  },
+  {
+    "index": 68,
+    "slug": "day-44-r4-touch-fade-rainbow",
+    "title": "Touch Rainbow with Smooth Fade-Out",
+    "orig": "Day_44_Faded_HUE_LED/Day_44_Faded_HUE_LED.ino",
+    "stage": "06-iot-capstones",
+    "day": "Day 44",
+    "board": "Arduino UNO R4 WiFi",
+    "difficulty": 4,
+    "concepts": [
+      "fade in / fade out",
+      "millis() state timer",
+      "brightness slew rate",
+      "NeoPixel HSV"
+    ],
+    "libraries": [
+      "Adafruit NeoPixel"
+    ],
+    "path": "sketches/06-iot-capstones/day-44-r4-touch-fade-rainbow"
+  },
+  {
+    "index": 69,
+    "slug": "esp32-cam-web-server",
+    "title": "ESP32-CAM WiFi Camera Web Server",
+    "orig": "ESP32_CAM/ESP32_CAM.ino",
+    "stage": "06-iot-capstones",
+    "day": "ESP32-CAM module",
+    "board": "AI-Thinker ESP32-CAM",
+    "difficulty": 5,
+    "concepts": [
+      "esp_camera",
+      "PSRAM detection",
+      "OV2640/OV3660 tuning",
+      "camera web server",
+      "WiFi credentials hygiene"
+    ],
+    "libraries": [
+      "esp_camera, esp_http_server (ESP32 Arduino core \u2014 ESP32 boards package \u2265 2.0)"
+    ],
+    "path": "sketches/06-iot-capstones/esp32-cam-web-server"
+  },
+  {
+    "index": 70,
+    "slug": "hackathon-2-planetary-defense-radar",
+    "title": "Hackathon 2 \u2014 Planetary Defense Radar",
+    "orig": "Hackathon-2/Hackathon-2.ino",
+    "stage": "06-iot-capstones",
+    "day": "Hackathon 2",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 5,
+    "concepts": [
+      "sensor fusion",
+      "HC-SR04",
+      "Servo sweep",
+      "28BYJ-48 stepper",
+      "threshold trigger",
+      "modular functions"
+    ],
+    "libraries": [
+      "Servo (built-in)",
+      "Stepper (built-in)"
+    ],
+    "path": "sketches/06-iot-capstones/hackathon-2-planetary-defense-radar"
+  },
+  {
+    "index": 71,
+    "slug": "hackathon-asteroid-impact-sim",
+    "title": "Hackathon \u2014 Asteroid Impact Simulator",
+    "orig": "Hackathon-Arduino-simulation/Hackathon-Arduino-simulation.ino",
+    "stage": "06-iot-capstones",
+    "day": "Hackathon",
+    "board": "Arduino UNO (or compatible)",
+    "difficulty": 5,
+    "concepts": [
+      "multi-sensor UI",
+      "smoothRead averaging",
+      "map / pow intensity curve",
+      "WS2812 colour ramp",
+      "OLED dashboard",
+      "tone alerts"
+    ],
+    "libraries": [
+      "Adafruit GFX Library",
+      "Adafruit SSD1306",
+      "Adafruit NeoPixel"
+    ],
+    "path": "sketches/06-iot-capstones/hackathon-asteroid-impact-sim"
+  }
+]

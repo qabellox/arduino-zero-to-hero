@@ -1,0 +1,53 @@
+# 06. Button Without an External Resistor (INPUT_PULLUP)
+
+> Part of [Arduino Zero to Hero](../../../README.md) — Stage 1 — Digital I/O & Decisions
+> Original source: `Push_Buttons_without_Resistor/Push_Buttons_without_Resistor.ino` · Standalone experiment · Difficulty **1/5**
+
+## What it does
+
+Demonstrates reading a button wired with just two wires by enabling the AVR internal pull-up resistor; prints the active-low state.
+
+## What you learn
+
+floating input, internal pull-up, active-low wiring
+
+## Hardware required
+
+- Arduino UNO (or compatible)
+- Push button only
+
+## Libraries
+
+None beyond the Arduino core
+
+Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
+
+## Pin map & wiring
+
+| Board pin | Component / signal | Connect to |
+|---|---|---|
+| `2` | Push button | Other side to GND (INPUT_PULLUP) |
+
+### Step-by-step hookup
+
+1. Connect one side of the push button to pin 2 and the other side to GND. No resistor needed.
+2. Unpressed reads `1` (HIGH via the internal pull-up); pressed reads `0` (LOW to GND).
+
+> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+
+## Upload & run
+
+1. Open `push-buttons-no-resistor.ino` in Arduino IDE (or `arduino-cli`).
+2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
+3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
+4. Compile and upload, then open Serial Monitor.
+
+**Serial Monitor:** 9600 baud — prints `Your Button is 1` / `Your Button is 0` every 500 ms.
+
+
+
+## Polishing notes (changes from the original sketch)
+
+- Replaced `INPUT` + `digitalWrite(LOW)` (which leaves the pin floating) with `INPUT_PULLUP`.
+- With active-low wiring, unpressed = `1` and pressed = `0`; documented in the pin map.
+

@@ -1,0 +1,56 @@
+# 08. Potentiometer Voltage Readout & Threshold Alarm
+
+> Part of [Arduino Zero to Hero](../../../README.md) — Stage 2 — Analog Input, PWM & Serial
+> Original source: `Day_4_Potentiometer,if statemant.ino/Day_4_Potentiometer.ino/Day_4_Potentiometer.ino.ino` · Day 4 · Difficulty **1/5**
+
+## What it does
+
+Converts the potentiometer's 10-bit ADC reading into voltage (0–5 V); above 4 V it sounds the buzzer and blinks a red LED.
+
+## What you learn
+
+analogRead, ADC 0–1023 → 0–5 V, if / else, Serial.print
+
+## Hardware required
+
+- Arduino UNO (or compatible)
+- 10 kΩ potentiometer, LED, 220 Ω resistor, breadboard, jumper wires, active buzzer
+
+## Libraries
+
+None beyond the Arduino core
+
+Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
+
+## Pin map & wiring
+
+| Board pin | Component / signal | Connect to |
+|---|---|---|
+| `A0` | 10 kΩ potentiometer wiper | Outer legs to 5 V and GND |
+| `9` | Red LED (anode via 220 Ω) | Cathode to GND |
+| `8` | Active buzzer (+) | − to GND |
+
+### Step-by-step hookup
+
+1. Wire potentiometer outer legs to 5 V and GND; wiper to A0.
+2. LED anode via 220 Ω to pin 9; cathode to GND. Active buzzer + to pin 8, − to GND.
+3. Open Serial Monitor at 9600 baud and turn the knob past 4.00 V to trigger the alarm.
+
+> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+
+## Upload & run
+
+1. Open `day-4-potentiometer-voltage-alarm.ino` in Arduino IDE (or `arduino-cli`).
+2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
+3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
+4. Compile and upload, then open Serial Monitor.
+
+**Serial Monitor:** 9600 baud — interactive prompts and live readings.
+
+'The potentiometer voltage is X.XX' streams continuously; above 4 V the buzzer turns on and the LED blinks.
+
+## Polishing notes (changes from the original sketch)
+
+- Changed the analog pin and raw ADC reading from `float` to `int` — they are integer values.
+- Added comments for the 5/1023 ADC conversion and the 4 V threshold.
+

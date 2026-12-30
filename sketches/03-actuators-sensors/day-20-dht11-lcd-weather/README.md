@@ -1,0 +1,59 @@
+# 44. DHT11 Temperature & Humidity on 16×2 LCD
+
+> Part of [Arduino Zero to Hero](../../../README.md) — Stage 3 — Actuators, Motors & Sensors
+> Original source: `Day_20_DHT_11_Sensor/Day_20_DHT_11_Sensor.ino` · Day 20 · Difficulty **3/5**
+
+## What it does
+
+Reads DHT11 humidity and temperature every 5 s and prints °C and °F on a 16×2 character LCD.
+
+## What you learn
+
+DHT11 single-wire sensor, LiquidCrystal 4-bit mode, Celsius/Fahrenheit, sensor warm-up
+
+## Hardware required
+
+- Arduino UNO (or compatible)
+- DHT11 sensor (with 4.7 kΩ pull-up if bare), 16×2 HD44780 LCD, 10 kΩ contrast pot, 220 Ω backlight resistor
+
+## Libraries
+
+`DHT sensor library`, `LiquidCrystal (built-in)`
+
+Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES.md](../../../LIBRARIES.md)).
+
+## Pin map & wiring
+
+| Board pin | Component / signal | Connect to |
+|---|---|---|
+| `2` | DHT11 DATA | DHT11 VCC → 5 V, GND → GND; 4.7 kΩ pull-up from DATA to 5 V if needed |
+| `7` | LCD RS | LCD VSS → GND, VDD → 5 V |
+| `8` | LCD E | LCD V0 → 10 kΩ contrast pot wiper |
+| `9` | LCD D4 | LCD D5 → pin 10 |
+| `10` | LCD D5 | LCD D6 → pin 11 |
+| `11` | LCD D6 | LCD D7 → pin 12 |
+| `12` | LCD D7 | LCD LED+ via 220 Ω to 5 V, LED− to GND |
+
+### Step-by-step hookup
+
+1. DHT11: VCC → 5 V, GND → GND, DATA → pin 2 (add 4.7 kΩ DATA→5 V for a bare sensor).
+2. LCD in 4-bit mode: RS → 7, E → 8, D4–D7 → 9–12; V0 to a 10 kΩ contrast potentiometer; backlight anode via 220 Ω to 5 V.
+3. Wait 5 s for the DHT11 to stabilise; line 1 shows humidity, line 2 shows °C and °F.
+
+> **Safety:** power motors, WS2812 strips and high-current loads from an external supply sized for the load, never from an Arduino I/O pin. Tie all grounds together (Arduino GND ↔ external supply GND). Double-check polarity before powering.
+
+## Upload & run
+
+1. Open `day-20-dht11-lcd-weather.ino` in Arduino IDE (or `arduino-cli`).
+2. Select **Tools → Board → Arduino UNO (or compatible)** and the correct COM/port.
+3. If `secrets.h` is present, copy `secrets.example.h` → `secrets.h` and fill in your own WiFi credentials. **Never commit real credentials.**
+4. Compile and upload, then open Serial Monitor.
+
+**Serial Monitor:** No Serial output — results go to the LCD.
+
+
+
+## Polishing notes (changes from the original sketch)
+
+- Documented the DHT11 pull-up resistor, LCD contrast potentiometer and 5 s warm-up (`delay(timeDelay)` in setup).
+
