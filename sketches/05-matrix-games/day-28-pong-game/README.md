@@ -36,6 +36,8 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 
 > Vector source: [`wiring.svg`](wiring.svg) (identical sheet, scales without blurring) · Machine-readable pin/netlist data: [`wiring.json`](wiring.json) — usable to rebuild the circuit in free tools such as Wokwi, Tinkercad Circuits or Fritzing (see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
+> Schematic not rendering? [Open the full schematic index](https://qabellox.github.io/arduino-zero-to-hero/schematics.html) — all 71 sheets drawn inline on one page.
+
 ### Step-by-step hookup
 
 1. Button 1 between pin 8 and GND (move paddle up); button 2 between pin 7 and GND (move paddle down).

@@ -42,7 +42,9 @@ day-1-traffic-buttons/
 └── wiring.json                 ← machine-readable netlist (Wokwi/Tinkercad/Fritzing)
 ```
 
-1. Read the project's `README.md` **pin map** and `wiring.svg` before touching a wire.
+1. Read the project's `README.md` **pin map** and the schematic before touching a wire.
+   If a preview will not open for you, every sheet is drawn on one page:
+   <https://qabellox.github.io/arduino-zero-to-hero/schematics.html>.
 2. Wire the circuit **with the board unplugged**, then plug it in.
 3. Open the `.ino`, press **Upload** (→ button), then **Tools → Serial Monitor** at the
    baud rate printed in the README (usually 9600).

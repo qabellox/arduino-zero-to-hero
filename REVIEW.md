@@ -130,7 +130,7 @@ that would have made the suite ignorable:
 
 ## 3. Missing tests — **Fixed**
 
-There were none. There are now **61 tests** (`python -m pytest tests -q`), and they
+There were none. There are now **72 tests** (`python -m pytest tests -q`), and they
 target the things that actually break:
 
 - `tests/test_schematic.py` — geometry invariants on the drawing engine: valid XML,
@@ -197,7 +197,25 @@ the same paragraph. `tools/rasterize_schematics.py` regenerates the previews, it
 needing Node, and `structure.artifacts` fails the build when a project is missing a
 preview, when a PNG no longer matches its sheet, or when a README does not embed it.
 
-### 4.5 Onboarding
+### 4.5 The PNG preview was still the wrong shape — **Fixed**
+
+Switching the embed to PNG fixed GitHub, but a raster file is still a binary that
+must be *served* — a viewer that hands it back as a download, or a decoder that
+dislikes palette PNGs, still shows nothing useful.
+
+`docs/schematics.html` removes the failure mode instead of working around it: all
+71 sheets are inlined as SVG markup inside one HTML page, so there is no image
+request, no content type and no decoder between the reader and the drawing. It is
+generated from the committed `wiring.svg` files (`tools/build_gallery.py`), gated by
+`freshness.gallery` in QA and by 9 tests, published by GitHub Pages at
+<https://qabellox.github.io/arduino-zero-to-hero/schematics.html>, and linked from
+every project README ("Schematic not rendering?"), the root README and the site.
+
+Three formats now cover three different failure modes, each documented where a
+reader will meet it: `wiring.png` for a README, `wiring.svg` for a vector source,
+the gallery page for anything that will not decode an image at all.
+
+### 4.6 Onboarding
 
 New: **[QUICKSTART.md](QUICKSTART.md)** (install → pick a sketch → upload → a table of
 the nine failures people actually hit), **[tools/README.md](tools/README.md)** (the data
@@ -224,7 +242,7 @@ lives.
 ## 6. How to verify this review
 
 ```bash
-python -m pytest tests -q            # 61 tests
+python -m pytest tests -q            # 72 tests
 python tools/qa.py --strict          # 10 rule families over 71 projects
 python tools/render_schematics.py --check
 python tools/build_docs.py --check
