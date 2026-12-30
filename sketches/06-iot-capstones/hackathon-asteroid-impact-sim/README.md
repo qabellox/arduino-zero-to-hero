@@ -35,7 +35,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A0` | Size potentiometer wiper | Outer legs to 5 V and GND |
 | `A1` | Velocity potentiometer wiper | Outer legs to 5 V and GND |
 
-**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#hackathon-asteroid-impact-sim)** — drawn inline in the browser, nothing to download.
+**[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/06-iot-capstones/hackathon-asteroid-impact-sim/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#hackathon-asteroid-impact-sim).
 
 > Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 

@@ -34,7 +34,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `11` | LCD D6 | — |
 | `12` | LCD D7 | — |
 
-**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-18-lcd-hello)** — drawn inline in the browser, nothing to download.
+**[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/04-displays-comm/day-18-lcd-hello/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-18-lcd-hello).
 
 > Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 

@@ -190,15 +190,17 @@ def net_colour(pin, component="", connection=""):
 
 
 # ------------------------------------------------------------------ primitives
-def _wire(x1, y1, x2, y2, colour=SIG, width=2.4, dash=None):
+def _wire(x1, y1, x2, y2, colour=SIG, width=2.4, dash=None, cls=""):
     d = f' stroke-dasharray="{dash}"' if dash else ""
-    return (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+    c = f' class="{cls}"' if cls else ""
+    return (f'<line{c} x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
             f'stroke="{colour}" stroke-width="{width}" stroke-linecap="round"{d}/>')
 
 
-def _poly(points, fill="none", stroke=INK, width=1.8):
+def _poly(points, fill="none", stroke=INK, width=1.8, cls=""):
     pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    return (f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" '
+    c = f' class="{cls}"' if cls else ""
+    return (f'<polygon{c} points="{pts}" fill="{fill}" stroke="{stroke}" '
             f'stroke-width="{width}" stroke-linejoin="round"/>')
 
 
@@ -283,7 +285,7 @@ def _sym_led(x, y, colour=SIG, ref="D1", value=None):
     out = [
         _wire(x + 8, y, bx, y, colour, 2.4),
         _terminal(x + 8, y),
-        _poly([(bx, y - 16), (bx, y + 16), (bx + 30, y)], "none", INK, 2.2),
+        _poly([(bx, y - 16), (bx, y + 16), (bx + 30, y)], "none", INK, 2.2, "emit"),
         _wire(bx + 30, y - 17, bx + 30, y + 17, INK, 2.6),
         _wire(bx + 30, y, bx + 58, y, colour, 2.4),
         # emission arrows
@@ -334,9 +336,12 @@ def _sym_button(x, y, colour=SIG, ref="SW1", value=None):
     out = [
         _wire(x + 8, y, a, y, colour, 2.4), _terminal(x + 8, y),
         _circle(a, y, 3.6, PAPER, INK, 1.8), _circle(b, y, 3.6, PAPER, INK, 1.8),
+        # contact bar + plunger: the interactive pages push this down when pressed
+        '<g class="act">',
         _wire(a + 6, y - 12, b + 2, y - 12, INK, 2.2),          # contact bar
         _wire(a + 20, y - 22, a + 20, y - 12, INK, 2.0),        # plunger
         _wire(a + 12, y - 22, a + 28, y - 22, INK, 2.0),
+        '</g>',
         _wire(b, y, x + 98, y, colour, 2.4),
         _designator(a + 20, y + 30, ref, value),
     ]
@@ -350,8 +355,10 @@ def _sym_pot(x, y, colour=SIG, ref="VR1", value=None):
         _wire(x + 8, y, bx, y, colour, 2.4), _terminal(x + 8, y),
         _rect(bx, y - 11, 56, 22, PAPER, INK, 1.8, 1.5),
         _wire(bx + 56, y, x + 100, y, colour, 2.4),
+        '<g class="act">',
         _wire(bx + 28, y - 26, bx + 28, y - 11, INK, 2.0),
         _poly([(bx + 28, y - 8), (bx + 22, y - 18), (bx + 34, y - 18)], INK, INK, 1),
+        '</g>',
         _designator(bx + 28, y + 30, ref, value),
     ]
     return "".join(out)
@@ -522,8 +529,10 @@ def _sym_touch(x, y, colour=SIG, ref="E1", value=None):
     return "".join([
         _wire(x + 8, y, bx, y, colour, 2.4), _terminal(x + 8, y),
         _rect(bx, y - 16, 48, 32, "#fde68a", "#b45309", 1.8, 4),
+        '<g class="act">',
         _path(f"M {bx + 24:.0f} {y - 24:.0f} a 9 9 0 0 1 9 9", "none", "#b45309", 1.8),
         _path(f"M {bx + 55:.0f} {y - 6:.0f} l 10 0 l 4 16 l -14 0 z", PAPER, "#b45309", 1.5),
+        '</g>',
         _wire(bx + 48, y, x + 100, y, colour, 2.4),
         _designator(bx + 24, y + 32, ref, value),
     ])
@@ -537,8 +546,10 @@ def _sym_joystick(x, y, colour=SIG, ref="VR2", value="X/Y"):
         _rect(bx, y - 22, 66, 44, "#f1f5f9", INK, 1.8, 3),
         _rect(bx + 12, y - 12, 42, 12, PAPER, INK, 1.2, 1),
         _rect(bx + 12, y + 2, 42, 12, PAPER, INK, 1.2, 1),
+        '<g class="act">',
         _wire(bx + 33, y - 22, bx + 33, y - 30, INK, 2.2),
         _circle(bx + 33, y - 32, 4, "#94a3b8", INK, 1.2),
+        '</g>',
         _wire(bx + 66, y, x + 104, y, colour, 2.4),
         _designator(bx + 33, y + 40, ref, value),
     ])
@@ -730,10 +741,12 @@ def _board(colour, top, bottom, rows, board_name):
                              "#bfe3ea", 1, "3 3"))
         previous_group = group
         pad_y[pin] = y
+        out.append(f'<g class="pad" data-pin="{_esc(_clip(pin, 14))}">')
         out.append(f'<rect x="{STRIP_X + 2.5:.1f}" y="{y - 6:.1f}" width="{STRIP_W - 5}" '
                    f'height="12" rx="1.5" fill="{GOLD}" stroke="#8a6b12" stroke-width="0.8"/>')
         out.append(f'<text x="{LABEL_R}" y="{y + 4:.0f}" text-anchor="end" '
                    f'class="mono padlabel">{_esc(_clip(pin, 14))}</text>')
+        out.append('</g>')
     return "".join(out), pad_y
 
 
@@ -778,6 +791,7 @@ def build_svg(netlist):
         '.leg{font-size:11.5px;fill:' + MUTED + '}'
         '.padlabel{font-size:12px;font-weight:700;fill:#ffffff}'
         '.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
+        '.row,.pad,.sym,.emit,.act,.net-wire{transition:stroke-width .15s ease-out}'
         '</style></defs>')
 
     # ---- paper + header
@@ -821,7 +835,10 @@ def build_svg(netlist):
 
         counts = {}
         seen_family = set()
+        add = out.append
         for i, entry in enumerate(pins_sorted):
+            row_out = []
+            add = row_out.append
             pin = entry.get("pin", "")
             comp = entry.get("component", "")
             conn = entry.get("connection", "")
@@ -839,7 +856,7 @@ def build_svg(netlist):
             ref = None if not first else f"{prefix}{counts[prefix]}"
 
             # ---- wire from the header pad to the part
-            add(_wire(WIRE_X0 + 6, y, SYM_X, y, colour, 2.6))
+            add(_wire(WIRE_X0 + 6, y, SYM_X, y, colour, 2.6, cls="net-wire"))
             add(_dot(WIRE_X0 + 6, y, colour, 3.0))
 
             # ---- inline series resistor
@@ -860,6 +877,7 @@ def build_svg(netlist):
                 add(_text(NAME_X, y + 16, _clip(conn, 54), 11.5, MUTED, "start"))
 
             # ---- the part
+            add('<g class="sym">')
             if kind == "power":
                 add(_sym_power(SYM_X, y, colour, None,
                                _clip(_power_value(pin, comp, conn), 8)))
@@ -869,6 +887,7 @@ def build_svg(netlist):
             else:
                 signal_name = " ".join(comp.split()[len(fam.split()):]).strip(" :-—")
                 add(_sym_pad(SYM_X, y, signal_name or _clip(comp, 18), colour))
+            add('</g>')
 
             # ---- return path / open end
             if kind == "power":
@@ -880,6 +899,14 @@ def build_svg(netlist):
             elif first:
                 add(_wire(SYM_X + SYM_W, y, SYM_X + SYM_W + 16, y, colour, 2.2))
                 add(_dot(SYM_X + SYM_W + 16, y, colour, 3.0))
+
+            out.append(
+                f'<g class="row" data-i="{i}" data-pin="{_esc(_clip(pin, 14))}" '
+                f'data-kind="{kind}" data-fam="{_esc(fam)}" data-ref="{ref or ""}" '
+                f'data-name="{_esc(_clip(comp, 60))}" data-conn="{_esc(_clip(conn, 60))}" '
+                f'data-y="{y}" data-grounded="{1 if is_grounded(conn, comp) else 0}">'
+                + "".join(row_out) + '</g>')
+            add = out.append
 
     # ---- legend
     ly = frame_top + body_h + 60

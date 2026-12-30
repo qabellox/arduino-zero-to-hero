@@ -33,7 +33,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `A5` | BMP085 SCL (shared I2C) | BMP085 I2C address 0x77 |
 | `3` | Set-base button | Other side to GND (INPUT_PULLUP) |
 
-**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-37-barometric-altimeter)** — drawn inline in the browser, nothing to download.
+**[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/04-displays-comm/day-37-barometric-altimeter/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-37-barometric-altimeter).
 
 > Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 

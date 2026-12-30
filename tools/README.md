@@ -37,6 +37,7 @@ tooling deliberately works from committed data only:
 | `python tools/rasterize_schematics.py` | Node.js + resvg/sharp | re-renders the PNG previews |
 | `python tools/build_stage_indexes.py` | no | rebuilds the six stage indexes |
 | `python tools/build_gallery.py` | no | rebuilds `docs/schematics.html` (all sheets inline) |
+| `python tools/build_interactive.py` | no | rebuilds the 71 per-project pages in `docs/sketches/<stage>/<slug>/` |
 | `python tools/build_site.py` | no | rebuilds the GitHub Pages site |
 | `python tools/build_docs.py` | no | rebuilds the root documents from `manifest.json` + `tools/data/source_inventory.json` |
 | `python tools/build_repo.py` | **yes** (`ARDUINO_SOURCE`) | regenerates the sketches themselves from the originals |
@@ -48,6 +49,7 @@ committed file that no longer matches its generator fails the build:
 python tools/render_schematics.py --check
 python tools/rasterize_schematics.py --check
 python tools/build_gallery.py --check
+python tools/build_interactive.py --check
 python tools/build_stage_indexes.py --check
 python tools/build_site.py --check
 python tools/build_docs.py --check

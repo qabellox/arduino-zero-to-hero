@@ -32,7 +32,7 @@ Install missing libraries with **Tools → Manage Libraries…** (see [LIBRARIES
 | `74HC595 Q0–Q7` | 8 LEDs via 220 Ω | Each output to an LED anode; cathodes to GND |
 | `74HC595 VCC/GND` | 5 V / GND | Pin 16 → 5 V, pin 8 → GND, pin 13 (OE) → GND, pin 10 (SRCLR) → 5 V |
 
-**[Open this schematic as a live page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-17-shift-register-8-led)** — drawn inline in the browser, nothing to download.
+**[Open this circuit — interactive](https://qabellox.github.io/arduino-zero-to-hero/sketches/03-actuators-sensors/day-17-shift-register-8-led/)** · press the buttons, trace a net, drag parts around. [All 71 sheets on one page](https://qabellox.github.io/arduino-zero-to-hero/schematics.html#day-17-shift-register-8-led).
 
 > Files in this folder: [`wiring.svg`](wiring.svg) (vector source) · [`wiring.png`](wiring.png) (raster preview) · [`wiring.json`](wiring.json) (netlist, usable in Wokwi, Tinkercad Circuits or Fritzing — see [WIRING_GUIDE.md](../../../WIRING_GUIDE.md)).
 
