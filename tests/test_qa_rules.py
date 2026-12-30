@@ -100,3 +100,10 @@ def test_repository_passes_its_own_qa():
     """The whole point: the committed repository must be clean."""
     rep = qa.check()
     assert rep.errors() == [], "\n".join(r["message"] for r in rep.errors())
+
+
+def test_line_claims_match_the_sketches():
+    """SHOWCASE.md quotes sketch sizes; the rule must agree with the files."""
+    rep = qa.Report()
+    qa.check_line_claims(rep)
+    assert rep.errors() == [], "\n".join(r["message"] for r in rep.errors())

@@ -586,6 +586,24 @@ def collect_texts():
     return texts
 
 
+def check_line_claims(rep):
+    """SHOWCASE.md quotes the size of specific sketches; keep every quote true."""
+    path = os.path.join(ROOT, "SHOWCASE.md")
+    if not os.path.isfile(path):
+        return
+    text = open(path, encoding="utf-8").read()
+    for m in re.finditer(r"`(sketches/[\w\-./]+)` · \*\*(\d+) lines?\*\*", text):
+        folder, claimed = m.group(1), int(m.group(2))
+        ino = os.path.join(ROOT, *folder.split("/"), os.path.basename(folder) + ".ino")
+        if not os.path.isfile(ino):
+            rep.error("docs.claims", f"SHOWCASE.md quotes {folder} but that sketch does not exist")
+            continue
+        actual = sum(1 for _ in open(ino, encoding="utf-8"))
+        if actual != claimed:
+            rep.error("docs.claims",
+                      f"SHOWCASE.md says {os.path.basename(folder)} is {claimed} lines, it is {actual}")
+
+
 def check():
     rep = Report()
     manifest = check_manifest(rep)
@@ -593,6 +611,7 @@ def check():
     for m in manifest:
         check_project(rep, m, texts)
     check_credentials(rep, texts)
+    check_line_claims(rep)
     check_links(rep, texts)
     check_variants(rep)
     check_freshness(rep)

@@ -14,7 +14,7 @@ An A-to-Z, project-driven Arduino curriculum rebuilt from **71 original student 
 |---|---|
 | Canonical polished sketches | **71** |
 | Schematic sheets & netlists | **71 `wiring.svg` (CAD-style, generated) + 71 `wiring.json`** |
-| Automated checks | **71 sketches × 9 rule families** in `tools/qa.py` + 52 unit tests, run in CI |
+| Automated checks | **71 projects × 10 rule families** in `tools/qa.py` + 53 unit tests, run in CI |
 | Learning stages | **6** (difficulty 1 → 5) |
 | Target boards | Arduino UNO, Arduino UNO R4 WiFi, AI-Thinker ESP32-CAM |
 | Companion desktop visualizers | 2 Processing `.pde` radar plots |

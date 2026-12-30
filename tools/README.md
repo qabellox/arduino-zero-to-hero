@@ -81,6 +81,8 @@ its schematic, its catalog entry or the pins in the sketch.
 - **links** — every relative Markdown and image link resolves
 - **freshness** — docs, site, stage indexes, schematics and catalog entries match their
   generators
+- **docs** — the seven-section README skeleton in every project, no dangling
+  fragments, and every "N lines" claim in `SHOWCASE.md` matches the sketch
 - **hygiene** — no vendored `libraries/`, no build artefacts
 
 Exit codes: `0` clean, `1` errors (or warnings with `--strict`). Findings have three

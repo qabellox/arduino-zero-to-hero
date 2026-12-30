@@ -109,7 +109,7 @@ The new suite is a rule engine over ten families (`python tools/qa.py --list`):
 | `secrets` | no credential-like strings, no committed `secrets.h`, `secrets.example.h` required beside every WiFi sketch |
 | `links` | every relative Markdown and image link resolves |
 | `freshness` | README, ROADMAP, audit docs, stage indexes, the Pages site, all 71 schematics **and** the catalog↔`wiring.json` pin lists equal their generators |
-| `docs` | the seven-section README skeleton present and in order; no dangling fragments |
+| `docs` | the seven-section README skeleton present and in order; no dangling fragments; every "N lines" claim in `SHOWCASE.md` matches the sketch |
 | `hygiene` | no vendored libraries, no build artefacts |
 
 Findings carry three severities: `error`, `warning`, and `note` (informational, never
@@ -130,7 +130,7 @@ that would have made the suite ignorable:
 
 ## 3. Missing tests — **Fixed**
 
-There were none. There are now **52 tests** (`python -m pytest tests -q`), and they
+There were none. There are now **53 tests** (`python -m pytest tests -q`), and they
 target the things that actually break:
 
 - `tests/test_schematic.py` — geometry invariants on the drawing engine: valid XML,
@@ -145,7 +145,8 @@ target the things that actually break:
   offsets, `#define` chain resolution, constructor pin tracing, dynamic-pin detection,
   board families, pin-string parsing, the PWM pin sets, plus an integration test that
   the whole repository passes its own QA.
-- `tests/test_generators.py` — the document helpers.
+- `tests/test_generators.py` — the document helpers, including the parts-line cleanup
+  that stopped each README from repeating its own board name.
 
 CI (`.github/workflows/qa.yml`) runs the tests, `qa.py --strict`, and all four
 generators in `--check` mode on every push and PR.
@@ -209,7 +210,7 @@ lives.
 ## 6. How to verify this review
 
 ```bash
-python -m pytest tests -q            # 52 tests
+python -m pytest tests -q            # 53 tests
 python tools/qa.py --strict          # 10 rule families over 71 projects
 python tools/render_schematics.py --check
 python tools/build_docs.py --check

@@ -5,7 +5,7 @@ Each capstone below is a real, polished sketch from this repository with an exac
 ---
 
 ## 1. Sweeping Ultrasonic Radar + Processing Plot
-`sketches/04-displays-comm/day-23-radar-processing` · **98 lines** · Arduino UNO
+`sketches/04-displays-comm/day-23-radar-processing` · **96 lines** · Arduino UNO
 
 ```mermaid
 flowchart LR
@@ -21,7 +21,7 @@ flowchart LR
 - **Why it stands out:** the desktop plot is driven entirely by the microcontroller's serial stream — the same pattern used in real radar and telemetry tools.
 
 ## 2. Barometric Altimeter with Exponential Smoothing
-`sketches/04-displays-comm/day-37-barometric-altimeter` · **145 lines** · Arduino UNO
+`sketches/04-displays-comm/day-37-barometric-altimeter` · **180 lines** · Arduino UNO
 
 ```mermaid
 flowchart LR
